@@ -1,39 +1,76 @@
-# Dependencias
-/node_modules
-/.pnp
+# ============================================================================
+# DEPENDENCIAS
+# ============================================================================
+node_modules/
+.pnp
 .pnp.js
+.yarn/
 
-# Producción
-/build
-/dist
+# ============================================================================
+# BUILD / PRODUCCIÓN
+# ============================================================================
+dist/
+build/
 
-# Variables de entorno - NUNCA subir a Git
+# ============================================================================
+# VARIABLES DE ENTORNO — NUNCA subir a Git
+# ============================================================================
+# Los valores de ejemplo documentados viven en docs/setup/env.example
 .env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-server/.env
+.env.*
+!.env*.example
+*.local
 
-# Logs
+# ============================================================================
+# CACHÉ DE HERRAMIENTAS
+# ============================================================================
+.cache/
+.vite/
+.eslintcache
+.parcel-cache
+.turbo/
+
+# ============================================================================
+# COBERTURA / TESTS
+# ============================================================================
+coverage/
+
+# ============================================================================
+# LOGS Y TEMPORALES
+# ============================================================================
+logs/
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-logs/
-*.log
-
-# Misc
-.DS_Store
-Thumbs.db
-
-# Archivos temporales
+pnpm-debug.log*
 *.tmp
 *.temp
+*.bak
+*.orig
+*.swp
+*~
 
-# Certificados SSL (si los tienes localmente)
+# ============================================================================
+# SISTEMA OPERATIVO / EDITORES
+# ============================================================================
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+
+# ============================================================================
+# SECRETOS / CERTIFICADOS — nunca en Git
+# ============================================================================
 *.pem
 *.key
 *.crt
+*.p12
+*.pfx
 
-# Notas locales para agentes (ver repo clonado)
+# ============================================================================
+# LOCAL
+# ============================================================================
+# Notas locales para agentes de IA (viven solo en tu copia del repo)
 /AGENTS.md
