@@ -61,6 +61,13 @@ export const SKILLS_ICONS = {
   apacheSpark: 'skills/apacheSpark.png',
   git: 'skills/git.png',
   github: 'certificates/github-foundations.svg',
+  pandas: 'skills/pandas.png',
+  fastapi: 'skills/fastapi.svg',
+  restApi: 'skills/braces.svg',
+  typescript: 'skills/typescript.svg',
+  figma: 'skills/figma.svg',
+  googlesheets: 'skills/googlesheets.svg',
+  serverless: 'skills/serverless.svg',
 };
 
 // ----------------------------------------------------------------------------
