@@ -50,8 +50,8 @@ export const translations = {
       },
     },
     projects: {
-      tag: 'Work',
-      title: 'Proyectos Destacados',
+      tag: 'Open Source',
+      title: 'Proyectos Personales',
       viewDetail: 'Ver Detalle',
     },
     github: {
@@ -175,8 +175,8 @@ export const translations = {
       },
     },
     projects: {
-      tag: 'Work',
-      title: 'Featured Projects',
+      tag: 'Open Source',
+      title: 'Personal Projects',
       viewDetail: 'View Detail',
     },
     github: {
