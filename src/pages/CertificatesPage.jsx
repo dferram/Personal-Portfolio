@@ -2,6 +2,7 @@ import { CERTIFICATES_DATA } from '@/data/certificatesData';
 import { useI18n } from '@/i18n/I18nProvider';
 import { getLocalizedValue } from '@/i18n/utils';
 import { motion } from 'framer-motion';
+import PageHeader from '@/components/PageHeader';
 
 export default function CertificatesPage() {
   const { t, language } = useI18n();
@@ -36,22 +37,7 @@ export default function CertificatesPage() {
 
       <div className="relative z-10 mx-auto max-w-6xl">
         {/* Header */}
-        <header className="text-center mb-20">
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.7, ease: "easeOut" }}
-          >
-            <h1 className="inline-block text-4xl font-black text-foreground md:text-6xl tracking-tight">
-              {title}
-            </h1>
-            {subtitle && (
-              <p className="mt-5 text-base text-muted md:text-xl font-medium max-w-2xl mx-auto">
-                {subtitle}
-              </p>
-            )}
-          </motion.div>
-        </header>
+        <PageHeader title={title} subtitle={subtitle} />
 
         <motion.div 
           className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3"

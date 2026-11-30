@@ -11,6 +11,7 @@ import { motion } from 'framer-motion';
 import { EXPERIENCES_DATA } from '@/data/experiencesData';
 import { useI18n } from '@/i18n/I18nProvider';
 import { getLocalizedValue } from '@/i18n/utils';
+import PageHeader from '@/components/PageHeader';
 
 const SCROLL_KEY = 'experiences:scrollY';
 
@@ -46,22 +47,7 @@ export default function ExperiencesPage() {
 
       <div className="relative z-10 mx-auto max-w-6xl">
         {/* Header */}
-        <header className="text-center mb-20">
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.7, ease: 'easeOut' }}
-          >
-            <h1 className="inline-block text-4xl font-black text-foreground md:text-6xl tracking-tight">
-              {title}
-            </h1>
-            {subtitle && (
-              <p className="mt-5 text-base text-muted md:text-xl font-medium max-w-2xl mx-auto">
-                {subtitle}
-              </p>
-            )}
-          </motion.div>
-        </header>
+        <PageHeader title={title} subtitle={subtitle} />
 
         {EXPERIENCES_DATA.length > 0 ? (
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
@@ -118,7 +104,7 @@ function ExperienceCard({ experience, language, index, onOpen, t }) {
           <img
             src={experience.logo}
             alt={localizedTitle}
-            className={`h-24 w-auto max-w-[65%] object-contain transition-transform duration-700 group-hover:scale-110 relative z-10 ${experience.logoWhite ? 'brightness-0 invert' : ''}`}
+            className={`${experience.logoBig ? 'h-32 md:h-36 max-w-[80%]' : 'h-24 max-w-[65%]'} w-auto object-contain transition-transform duration-700 group-hover:scale-110 relative z-10 ${experience.logoWhite ? 'brightness-0 invert' : ''}`}
             loading="lazy"
           />
         ) : photos[0] && (
