@@ -3,7 +3,6 @@ import ContributionWall3D from './ContributionWall3D';
 import { motion } from 'framer-motion';
 import { useI18n } from '@/i18n/I18nProvider';
 import { useTheme } from '@/context/ThemeContext';
-import { FaExternalLinkAlt } from 'react-icons/fa';
 
 export default function GitHubStats({ username = 'dferram' }) {
   const { t } = useI18n();
@@ -56,12 +55,12 @@ export default function GitHubStats({ username = 'dferram' }) {
   const wallColors = [emptyColor, ...gradient];
 
   return (
-    <section id="github" className="relative py-24 bg-primary overflow-hidden">
-      <div className="relative z-10 mx-auto max-w-7xl px-6">
+    <section id="github" className="relative py-16 bg-primary overflow-hidden">
+      <div className="relative z-10 mx-auto max-w-6xl px-6">
 
         {/* Header */}
         <motion.div
-          className="mb-12 space-y-4"
+          className="mb-10 space-y-4"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true, margin: '-80px' }}
@@ -80,7 +79,7 @@ export default function GitHubStats({ username = 'dferram' }) {
 
         {/* Contributions Wall */}
         <motion.div
-          className="p-8 rounded-2xl bg-primary-dark/50 border border-white/5 shadow-2xl overflow-x-auto"
+          className="p-8 rounded-2xl bg-primary-dark/50 border border-white/5 shadow-2xl overflow-hidden"
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true, margin: '-60px' }}
@@ -94,19 +93,6 @@ export default function GitHubStats({ username = 'dferram' }) {
             visible={calVisible}
           />
         </motion.div>
-
-        {/* Profile link */}
-        <div className="mt-8 text-center">
-          <a
-            href={`https://github.com/${username}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-accent hover:underline font-bold"
-          >
-            {t('github.viewAll')} <FaExternalLinkAlt size={12} />
-          </a>
-        </div>
-
       </div>
     </section>
   );
