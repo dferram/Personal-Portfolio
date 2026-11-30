@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { useI18n } from '@/i18n/I18nProvider';
 import { JOURNEY_DATA } from '@/data/journeyData';
 import { motion, useScroll, useSpring } from 'framer-motion';
+import PageHeader from '@/components/PageHeader';
 
 export default function JourneyPage() {
   const { t, language } = useI18n();
@@ -29,32 +30,22 @@ export default function JourneyPage() {
 
       <div className="relative z-10 mx-auto max-w-6xl">
         {/* Header */}
-        <header className="text-center mb-24">
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.7, ease: "easeOut" }}
-          >
-            <h1 className="inline-block text-4xl font-black text-foreground md:text-6xl tracking-tight">
-              {title}
-            </h1>
-          </motion.div>
-        </header>
+        <PageHeader title={title} className="mb-24" />
 
         {/* Timeline Container */}
         <div ref={ref} className="relative pb-16">
 
           {/* Main vertical line - Mobile */}
-          <div className="md:hidden absolute left-6 top-0 bottom-0 w-[3px] bg-accent/30 rounded-full" />
+          <div className="md:hidden absolute left-6 top-0 bottom-0 w-[3px] bg-accent/15 rounded-full" />
           <motion.div
-            className="md:hidden absolute left-6 top-0 bottom-0 w-[3px] bg-accent rounded-full shadow-[0_0_12px_rgba(var(--color-accent-rgb),0.6)] z-0"
+            className="md:hidden absolute left-6 top-0 bottom-0 w-[3px] rounded-full bg-gradient-to-b from-accent-light via-accent to-accent-dark shadow-[0_0_12px_rgba(var(--color-accent-rgb),0.6)] z-0"
             style={{ scaleY, transformOrigin: "top" }}
           />
 
           {/* Main vertical line - Desktop */}
-          <div className="hidden md:block absolute left-1/2 -ml-[1.5px] top-0 bottom-0 w-[3px] bg-accent/30 rounded-full" />
+          <div className="hidden md:block absolute left-1/2 -ml-[1.5px] top-0 bottom-0 w-[3px] bg-accent/15 rounded-full" />
           <motion.div
-            className="hidden md:block absolute left-1/2 -ml-[1.5px] top-0 bottom-0 w-[3px] bg-accent rounded-full shadow-[0_0_12px_rgba(var(--color-accent-rgb),0.6)] z-0"
+            className="hidden md:block absolute left-1/2 -ml-[1.5px] top-0 bottom-0 w-[3px] rounded-full bg-gradient-to-b from-accent-light via-accent to-accent-dark shadow-[0_0_12px_rgba(var(--color-accent-rgb),0.6)] z-0"
             style={{ scaleY, transformOrigin: "top" }}
           />
 
@@ -65,27 +56,29 @@ export default function JourneyPage() {
               const itemTitle = item.title[language] || item.title.es;
               const itemRole = item.role[language] || item.role.es;
               const itemDate = item.date[language] || item.date.es;
-              const itemDesc = item.description[language] || item.description.es;
+              const itemDesc = item.description?.[language] || item.description?.es;
+              const itemMarker = item.marker?.[language] || item.marker?.es;
+              const itemMarkerSub = item.markerSub?.[language] || item.markerSub?.es;
 
               return (
                 <div key={item.id} className="relative w-full group">
 
-                  {/* Timeline Dot (Mobile: left, Desktop: center) */}
+                  {/* Timeline node (Mobile: left, Desktop: center) — ring + core */}
                   <div className="absolute left-6 md:left-1/2 transform -translate-x-1/2 top-16 md:top-1/2 md:-translate-y-1/2 z-20 flex items-center justify-center">
-                    {/* Glowing pulse effect */}
                     <motion.div
-                      className="absolute w-12 h-12 rounded-full bg-accent/20"
-                      animate={{ scale: [1, 1.4, 1], opacity: [0.6, 0, 0.6] }}
+                      className="absolute w-14 h-14 rounded-full bg-accent/15"
+                      animate={{ scale: [1, 1.35, 1], opacity: [0.7, 0, 0.7] }}
                       transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut", delay: index * 0.2 }}
                     />
-                    {/* Core dot */}
                     <motion.div
                       initial={{ scale: 0 }}
                       whileInView={{ scale: 1 }}
                       transition={{ type: "spring", stiffness: 400, damping: 15 }}
                       viewport={{ once: true, margin: "-100px" }}
-                      className="w-5 h-5 rounded-full bg-primary border-[4px] border-accent shadow-[0_0_15px_rgba(var(--color-accent-rgb),0.8)] relative z-10"
-                    />
+                      className="relative z-10 flex h-7 w-7 items-center justify-center rounded-full bg-primary border-[3px] border-accent shadow-[0_0_15px_rgba(var(--color-accent-rgb),0.8)]"
+                    >
+                      <span className="h-2 w-2 rounded-full bg-accent" />
+                    </motion.div>
                   </div>
 
                   {/* Desktop Connectors */}
@@ -124,18 +117,22 @@ export default function JourneyPage() {
 
                   {/* Layout Container */}
                   <div className="flex flex-col md:flex-row w-full justify-between items-center">
-                    
-                    {/* Desktop Left Area */}
-                    <div className="hidden md:flex w-[calc(50%-4rem)] justify-end">
-                      {!isEven && (
+
+                    {/* Desktop Left Area — card or marker */}
+                    <div className="hidden md:flex w-[calc(50%-4rem)] items-center justify-end">
+                      {!isEven ? (
                         <TimelineCard className="ml-auto" item={item} title={itemTitle} role={itemRole} date={itemDate} desc={itemDesc} isLeft={true} />
+                      ) : (
+                        <TimelineMarker marker={itemMarker} sub={itemMarkerSub} align="right" />
                       )}
                     </div>
 
-                    {/* Desktop Right Area */}
-                    <div className="hidden md:flex w-[calc(50%-4rem)] justify-start">
-                      {isEven && (
+                    {/* Desktop Right Area — card or marker */}
+                    <div className="hidden md:flex w-[calc(50%-4rem)] items-center justify-start">
+                      {isEven ? (
                         <TimelineCard className="mr-auto" item={item} title={itemTitle} role={itemRole} date={itemDate} desc={itemDesc} isLeft={false} />
+                      ) : (
+                        <TimelineMarker marker={itemMarker} sub={itemMarkerSub} align="left" />
                       )}
                     </div>
 
@@ -155,6 +152,34 @@ export default function JourneyPage() {
   );
 }
 
+function TimelineMarker({ marker, sub, align }) {
+  if (!marker) return null;
+  return (
+    <motion.div
+      initial={{ opacity: 0, x: align === 'right' ? -20 : 20 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      transition={{ duration: 0.7, ease: 'easeOut', delay: 0.15 }}
+      viewport={{ once: true, margin: '-100px' }}
+      className={`flex items-center gap-4 ${align === 'right' ? 'flex-row' : 'flex-row-reverse'}`}
+    >
+      <div className={`flex flex-col ${align === 'right' ? 'items-end' : 'items-start'}`}>
+        {sub && (
+          <span className="mb-1 text-sm font-bold uppercase tracking-[0.3em] text-accent">
+            {sub}
+          </span>
+        )}
+        <span
+          className="text-6xl lg:text-7xl font-black tracking-tight leading-none text-transparent select-none"
+          style={{ WebkitTextStroke: '2px var(--color-accent)' }}
+        >
+          {marker}
+        </span>
+      </div>
+      <span className="h-[3px] w-8 rounded-full bg-accent/70" />
+    </motion.div>
+  );
+}
+
 function TimelineCard({ item, title, role, date, desc, isLeft, className = '' }) {
   return (
     <motion.div
@@ -165,13 +190,13 @@ function TimelineCard({ item, title, role, date, desc, isLeft, className = '' })
       transition={{ duration: 0.8, type: "spring", stiffness: 70, damping: 20 }}
       viewport={{ once: true, margin: "-100px" }}
     >
-      <div className="group flex flex-col overflow-hidden rounded-2xl bg-primary border border-muted shadow-clean transition-all duration-500 hover:-translate-y-3 hover:shadow-clean-lg hover:border-accent/40 relative z-30">
+      <div className="group flex flex-col overflow-hidden rounded-3xl bg-primary border border-black/10 shadow-clean transition-all duration-500 hover:-translate-y-3 hover:shadow-clean-lg hover:border-accent/40 relative z-30">
 
         {/* Hover accent gradient top border */}
         <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-accent-light via-accent to-accent-dark opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-40" />
 
         {/* Card Header w/ Image */}
-        <div className={`relative h-48 w-full overflow-hidden flex items-center justify-center p-8 border-b border-muted ${item.invertLogo ? 'bg-accent' : 'bg-white'}`}>
+        <div className={`relative h-48 w-full overflow-hidden flex items-center justify-center p-8 border-b border-black/10 ${item.invertLogo ? 'bg-accent' : 'bg-white'}`}>
           <motion.img
             src={item.imageUrl}
             alt={title}
@@ -196,9 +221,11 @@ function TimelineCard({ item, title, role, date, desc, isLeft, className = '' })
             </span>
           </div>
 
-          <p className="text-base text-muted leading-relaxed font-medium">
-            {desc}
-          </p>
+          {desc && (
+            <p className="text-base text-muted leading-relaxed font-medium">
+              {desc}
+            </p>
+          )}
         </div>
       </div>
     </motion.div>
