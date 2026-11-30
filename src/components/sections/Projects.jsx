@@ -6,14 +6,14 @@ import { PROJECTS_DATA } from '@/data/projects';
 import { getImagePath } from '@/utils/paths';
 
 const fadeUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 40 },
-  whileInView: { opacity: 1, y: 0 },
+  initial: { opacity: 0 },
+  whileInView: { opacity: 1 },
   viewport: { once: true, margin: '-80px' },
   transition: { duration: 0.6, ease: [0.25, 0.1, 0.25, 1], delay },
 });
 
 const cardVariants = {
-  hidden: { opacity: 0, scale: 0.95 },
+  hidden: { opacity: 0 },
   visible: (i) => ({
     opacity: 1,
     scale: 1,
@@ -22,7 +22,9 @@ const cardVariants = {
 };
 
 const getRepoLogo = (repoName) => {
-  const name = repoName.toLowerCase();
+  const name = repoName.toLowerCase().replace(/[-_\s]/g, '');
+  if (name.includes('heimdall')) return getImagePath('/logos/nasa.png');
+  if (name.includes('archconfig')) return getImagePath('/logos/arch-linux.svg');
   if (name.includes('honatu')) return getImagePath('/logos/honatu.png');
   if (name.includes('aniei')) return getImagePath('/logos/aniei.png');
   if (name.includes('visionfeast')) return getImagePath('/logos/visionfeast.png');
@@ -30,14 +32,15 @@ const getRepoLogo = (repoName) => {
   if (name.includes('taskkey')) return getImagePath('/logos/taskkey.png');
   if (name.includes('fuzzy')) return getImagePath('/logos/fuzzymed.png');
   if (name.includes('leetcode')) return getImagePath('/logos/leetcode.png');
-  if (name.includes('github-course')) return getImagePath('/logos/sac-github-course.png');
+  if (name.includes('githubcourse')) return getImagePath('/logos/sac-github-course.png');
   if (name.includes('devpal')) return getImagePath('/logos/devpal.png');
   
   return getImagePath('/logos/github.png');
 };
 
 export default function Projects() {
-  const { t } = useI18n();
+  const { t, language } = useI18n();
+  const isEs = language === 'es';
   const sectionTag = t('projects.tag');
   const sectionTitle = t('projects.title');
   const sectionDescription = t('projects.description');
@@ -57,9 +60,30 @@ export default function Projects() {
         // Filter out forks and sort by stars/updated
         data = data.filter(r => !r.fork);
         
+        // Heimdall is a fork of the team repo but a flagship project — include it explicitly
+        if (!data.some(r => r.name.toLowerCase() === 'heimdall')) {
+          try {
+            const heimdallRes = await fetch('https://api.github.com/repos/dferram/Heimdall');
+            if (heimdallRes.ok) data.unshift(await heimdallRes.json());
+          } catch { /* best-effort — keep the main list */ }
+        }
+        
         setRepos(data);
       } catch (error) {
         console.error('Error loading projects:', error);
+        // Offline fallback: render cards from local project data
+        setRepos(
+          PROJECTS_DATA.filter((p) => p.links?.github && p.links.github !== '#').map((p) => ({
+            id: p.id,
+            name: p.title?.en ?? p.id,
+            html_url: p.links.github,
+            __local: p,
+            stargazers_count: null,
+            language: null,
+            topics: p.technologies?.slice(0, 3) ?? [],
+            homepage: p.links?.demo ?? p.links?.visit_store ?? null,
+          }))
+        );
       } finally {
         setLoading(false);
       }
@@ -106,8 +130,9 @@ export default function Projects() {
               className="flex overflow-x-auto gap-8 pb-8 snap-x snap-mandatory scrollbar-hide px-4 md:px-12"
             >
               {repos.map((repo, i) => {
-                const localMatch = PROJECTS_DATA.find(p => p.links?.github?.toLowerCase() === repo.html_url.toLowerCase() || p.id === repo.name.toLowerCase());
+                const localMatch = repo.__local ?? PROJECTS_DATA.find(p => p.links?.github?.toLowerCase() === repo.html_url.toLowerCase() || p.id === repo.name.toLowerCase());
                 const ogImageUrl = localMatch?.images?.hero || localMatch?.images?.gallery?.[0] || getRepoLogo(repo.name);
+                const demoUrl = repo.homepage || localMatch?.links?.demo || localMatch?.links?.visit_store;
                 
                 // Color intermedio único para que logos claros y oscuros sean visibles (sin cambios por modo oscuro)
                 const bgClass = 'bg-gray-300';
@@ -134,20 +159,26 @@ export default function Projects() {
                         }}
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
-                      <div className="absolute top-4 right-4 flex gap-2 pointer-events-none">
-                         <span className="flex items-center gap-1 bg-black/60 backdrop-blur-md px-2 py-1 rounded-md text-xs font-bold text-white border border-white/10">
-                            <FaStar className="text-accent" /> {repo.stargazers_count}
-                         </span>
-                      </div>
+                      {repo.stargazers_count != null && (
+                        <div className="absolute top-4 right-4 flex gap-2 pointer-events-none">
+                           <span className="flex items-center gap-1 bg-black/60 backdrop-blur-md px-2 py-1 rounded-md text-xs font-bold text-white border border-white/10">
+                              <FaStar className="text-accent" /> {repo.stargazers_count}
+                           </span>
+                        </div>
+                      )}
                     </div>
                     
                     <div className="flex flex-col gap-4 p-6 h-[260px]">
                       <div>
                         <h3 className="text-xl font-bold text-foreground line-clamp-1 hover:text-accent transition-colors">
-                          <a href={repo.html_url} target="_blank" rel="noopener noreferrer">{repo.name}</a>
+                          <a href={repo.html_url} target="_blank" rel="noopener noreferrer">
+                            {repo.__local ? (isEs ? localMatch?.title?.es : localMatch?.title?.en) ?? repo.name : repo.name}
+                          </a>
                         </h3>
                         <p className="mt-3 text-sm leading-relaxed text-muted line-clamp-3 min-h-[4.5rem]">
-                          {repo.description || 'Sin descripción disponible.'}
+                          {repo.__local
+                            ? (isEs ? localMatch?.overview?.es : localMatch?.overview?.en)
+                            : (repo.description || 'Sin descripción disponible.')}
                         </p>
                       </div>
                       
@@ -173,9 +204,9 @@ export default function Projects() {
                         >
                           <FaGithub size={18} /> Repo
                         </a>
-                        {repo.homepage && (
+                        {demoUrl && (
                           <a
-                            href={repo.homepage}
+                            href={demoUrl}
                             target="_blank"
                             rel="noopener noreferrer"
                             className="flex items-center gap-2 text-sm font-bold uppercase tracking-wider text-foreground hover:text-accent transition-colors"

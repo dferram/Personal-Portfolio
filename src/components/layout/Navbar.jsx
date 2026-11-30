@@ -121,14 +121,14 @@ export default function Navbar() {
         pointerEvents: navVisible ? 'auto' : 'none',
       }}
     >
-      <div className="flex w-full items-center justify-between px-4 py-4 md:px-6">
-        <Link to="/" className="text-2xl font-bold hover:text-accent transition-colors z-50" style={{ color: 'var(--color-header-text)' }}>
-          {brand}
+      <div className="grid w-full grid-cols-[1fr_auto_1fr] items-center px-4 py-3 md:px-8">
+        <Link to="/" className="w-max text-xl font-extrabold tracking-tight transition-colors z-50" style={{ color: 'var(--color-header-text)' }}>
+          {brand}<span className="text-accent">.</span>
         </Link>
 
         {/* Desktop Menu */}
-        <div className="hidden items-center gap-8 md:flex">
-          <div className="flex gap-8">
+        <div className="hidden items-center lg:flex">
+          <div className="flex items-center gap-1 rounded-full border border-accent/20 bg-primary-dark/70 px-2 py-1.5 shadow-sm">
             {links.map((item) => {
               const label = item.label ?? item;
               const href = item.href ?? `#${String(label).toLowerCase().replace(' ', '-')}`;
@@ -140,7 +140,7 @@ export default function Navbar() {
                 : location.pathname === href || location.pathname.startsWith(href + '/');
 
               const commonClasses =
-                'relative text-xs md:text-sm font-semibold uppercase tracking-[0.2em] transition duration-300 ease-out hover:text-accent py-1';
+                'relative rounded-full px-3.5 py-1.5 text-[13px] font-semibold uppercase tracking-[0.12em] transition-colors duration-300 ease-out hover:text-accent';
               const linkStyle = { color: isActive ? 'var(--color-accent)' : 'var(--color-header-text)' };
 
               const destination = isAnchor ? { pathname: '/', hash } : href;
@@ -163,22 +163,33 @@ export default function Navbar() {
 
               return (
                 <Link key={label} to={destination} className={commonClasses} style={linkStyle} onClick={handleClick}>
-                  {label}
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-active-pill"
+                      className="absolute inset-0 rounded-full bg-accent/15 border border-accent/30"
+                      transition={{ type: 'spring', stiffness: 350, damping: 30 }}
+                    />
+                  )}
+                  <span className="relative z-10">{label}</span>
                 </Link>
               );
             })}
           </div>
 
-          <div className="flex items-center gap-2 rounded-full border border-accent/30 bg-primary-dark px-2 py-1 text-xs font-semibold uppercase tracking-[0.2em]" style={{ color: 'var(--color-header-text)' }}>
+        </div>
+
+        {/* Language Switcher */}
+        <div className="hidden items-center justify-end lg:flex">
+          <div className="flex items-center gap-1 rounded-full border border-accent/20 bg-primary-dark/70 px-1.5 py-1 text-[11px] font-semibold uppercase tracking-[0.15em] shadow-sm" style={{ color: 'var(--color-header-text)' }}>
             {LANG_OPTIONS.map((lang) => (
               <button
                 key={lang}
                 type="button"
                 onClick={() => setLanguage(lang)}
                 aria-pressed={language === lang}
-                className={`rounded-full px-3 py-1.5 transition duration-300 ${
+                className={`rounded-full px-3 py-1 transition duration-300 ${
                   language === lang
-                    ? 'bg-accent text-white'
+                    ? 'bg-accent text-white shadow-sm'
                     : 'text-muted hover:text-foreground'
                 }`}
               >
@@ -186,12 +197,11 @@ export default function Navbar() {
               </button>
             ))}
           </div>
-
         </div>
 
         {/* Mobile Toggle Button */}
         <button
-          className="md:hidden z-50 p-2 focus:outline-none"
+          className="lg:hidden z-50 p-2 focus:outline-none justify-self-end"
           style={{ color: 'var(--color-header-text)' }}
           onClick={() => setIsMenuOpen(!isMenuOpen)}
           aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
@@ -207,7 +217,7 @@ export default function Navbar() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.2 }}
-              className="absolute top-0 left-0 w-full h-screen flex flex-col items-center justify-center gap-8 md:hidden shadow-lg"
+              className="absolute top-0 left-0 w-full h-screen flex flex-col items-center justify-center gap-8 lg:hidden shadow-lg"
               style={{ backgroundColor: 'var(--color-header-bg)', paddingTop: '80px' }}
             >
               <div className="flex flex-col items-center gap-8 w-full px-6">

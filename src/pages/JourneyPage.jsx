@@ -31,8 +31,8 @@ export default function JourneyPage() {
         {/* Header */}
         <header className="text-center mb-24">
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
             transition={{ duration: 0.7, ease: "easeOut" }}
           >
             <h1 className="inline-block text-4xl font-black text-foreground md:text-6xl tracking-tight">
@@ -160,8 +160,8 @@ function TimelineCard({ item, title, role, date, desc, isLeft, className = '' })
     <motion.div
       className={`relative w-full max-w-[500px] ${className}`}
       style={{ perspective: 1200 }}
-      initial={{ opacity: 0, x: isLeft ? -50 : 50, y: 30, rotateY: isLeft ? 10 : -10 }}
-      whileInView={{ opacity: 1, x: 0, y: 0, rotateY: 0 }}
+      initial={{ opacity: 0, x: isLeft ? -50 : 50, rotateY: isLeft ? 10 : -10 }}
+      whileInView={{ opacity: 1, x: 0, rotateY: 0 }}
       transition={{ duration: 0.8, type: "spring", stiffness: 70, damping: 20 }}
       viewport={{ once: true, margin: "-100px" }}
     >
@@ -171,11 +171,11 @@ function TimelineCard({ item, title, role, date, desc, isLeft, className = '' })
         <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-accent-light via-accent to-accent-dark opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-40" />
 
         {/* Card Header w/ Image */}
-        <div className="relative h-48 w-full overflow-hidden bg-white flex items-center justify-center p-8 border-b border-muted">
+        <div className={`relative h-48 w-full overflow-hidden flex items-center justify-center p-8 border-b border-muted ${item.invertLogo ? 'bg-accent' : 'bg-white'}`}>
           <motion.img
             src={item.imageUrl}
             alt={title}
-            className="max-h-full max-w-full object-contain filter drop-shadow-sm transition-transform duration-700 group-hover:scale-110 relative z-10"
+            className={`max-h-full max-w-full object-contain filter drop-shadow-sm transition-transform duration-700 group-hover:scale-110 relative z-10 ${item.invertLogo ? 'brightness-0 invert' : ''}`}
           />
           {/* Subtle inner overlay on hover */}
           <div className="absolute inset-0 bg-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />

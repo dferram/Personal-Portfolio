@@ -20,6 +20,7 @@ export const JOURNEY_DATA = [
       en: 'Internship in software development and technology.',
     },
     imageUrl: getImagePath('/work/colgate-palmolive.png'), // Work images are in public/work
+    invertLogo: true, // El logo se muestra en blanco sobre fondo cafe
   },
   {
     id: 'razo-connect',

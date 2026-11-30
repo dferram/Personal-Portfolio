@@ -6,18 +6,17 @@ import { useI18n } from '@/i18n/I18nProvider';
 import { getImagePath } from '@/utils/paths';
 
 const fadeUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 40 },
-  whileInView: { opacity: 1, y: 0 },
+  initial: { opacity: 0 },
+  whileInView: { opacity: 1 },
   viewport: { once: true, margin: '-80px' },
-  transition: { duration: 0.6, ease: [0.25, 0.1, 0.25, 1], delay },
+  transition: { duration: 0.7, ease: 'easeOut', delay },
 });
 
 const linkVariants = {
-  hidden: { opacity: 0, y: 24 },
+  hidden: { opacity: 0 },
   visible: (i) => ({
     opacity: 1,
-    y: 0,
-    transition: { duration: 0.45, ease: [0.25, 0.1, 0.25, 1], delay: i * 0.08 },
+    transition: { duration: 0.5, ease: 'easeOut', delay: i * 0.08 },
   }),
 };
 
@@ -53,17 +52,6 @@ export default function Contact() {
 
   return (
     <section id="contacto" className="relative py-24 bg-primary">
-      {/* Spiderman easter egg — drops in from the top edge */}
-      <motion.img
-        src={getImagePath('spiderman.gif')}
-        alt=""
-        aria-hidden="true"
-        initial={{ opacity: 0, y: -40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-40px' }}
-        transition={{ duration: 0.9, ease: [0.25, 0.1, 0.25, 1], delay: 0.3 }}
-        className="pointer-events-none absolute top-0 right-4 z-0 hidden w-32 drop-shadow-xl sm:block md:right-16 md:w-40 lg:right-28"
-      />
       <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center gap-8 px-6 text-center">
         <motion.div className="flex flex-col items-center gap-4" {...fadeUp(0)}>
           {tag && <span className="text-sm font-bold uppercase tracking-[0.3em] text-accent">{tag}</span>}
