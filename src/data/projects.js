@@ -2,7 +2,6 @@
 // ARCHIVO DE DATOS: PROYECTOS
 // ============================================================================
 import { processImagePaths } from '@/utils/paths';
-import { PROJECT_IMAGES } from '@/data/config';
 // Aquí defines todos los proyectos que aparecerán en tu portafolio.
 // Cada proyecto es un objeto con información en español (es) e inglés (en).
 //
@@ -87,10 +86,6 @@ const projectsDataRaw = [
     links: {
       github: "https://github.com/dferram/ANIEI-Data-Analysis-SPARK-SQL-",
     },
-    images: {
-      hero:    `/images/${PROJECT_IMAGES.aniei.hero}`,
-      gallery: PROJECT_IMAGES.aniei.gallery.map(img => `/images/${img}`),
-    },
   },
   {
     id: "razo-connect",
@@ -167,10 +162,6 @@ const projectsDataRaw = [
       visit_store: "https://razo.com.mx/",
       instagram: "https://www.instagram.com/razoconnect/",
     },
-    images: {
-      hero:    `/images/${PROJECT_IMAGES.razoconnect.hero}`,
-      gallery: PROJECT_IMAGES.razoconnect.gallery.map(img => `/images/${img}`),
-    },
   },
   {
     id: "task-key",
@@ -229,10 +220,6 @@ const projectsDataRaw = [
     technologies: ["Python", "Backend", "API"],
     links: {
       github: "#",
-    },
-    images: {
-      hero:    `/images/${PROJECT_IMAGES.taskkey.hero}`,
-      gallery: PROJECT_IMAGES.taskkey.gallery.map(img => `/images/${img}`),
     },
   },
 ];
@@ -350,18 +337,19 @@ export const PROJECTS_DATA = processImagePaths(projectsDataRaw);
     // certificate: "URL del certificado",  // Si ganaste un premio o certificado
   },
   
-  // Imágenes del proyecto
+  // Imágenes del proyecto (opcional)
+  // Si no agregas imágenes, la tarjeta usa el logo de public/logos/
   images: {
     // Imagen principal (la más importante, aparece primero)
-    // Coloca la imagen en: public/images/nombre-proyecto.png
-    hero: "/images/tu-proyecto-principal.png",
+    // Coloca la imagen en: public/images/projects/nombre-proyecto.png
+    hero: "/images/projects/tu-proyecto-principal.png",
     
     // Galería de imágenes adicionales (opcional)
     // Muestra diferentes vistas o funcionalidades de tu proyecto
     gallery: [
-      "/images/tu-proyecto-vista1.png",
-      "/images/tu-proyecto-vista2.png",
-      "/images/tu-proyecto-vista3.png",
+      "/images/projects/tu-proyecto-vista1.png",
+      "/images/projects/tu-proyecto-vista2.png",
+      "/images/projects/tu-proyecto-vista3.png",
       // Agrega todas las capturas que quieras mostrar
     ],
   },

@@ -16,20 +16,11 @@ export default function ViewExperience() {
 
   const experience = EXPERIENCES_DATA.find((e) => e.id === id);
 
-  if (!experience) {
-    return (
-      <div className="flex min-h-screen items-center justify-center bg-primary">
-        <h1 className="text-2xl font-bold text-foreground">Experiencia no encontrada</h1>
-        <button onClick={() => navigate('/experiencias')} className="btn-glass ml-4 px-6 py-2">Volver</button>
-      </div>
-    );
-  }
-
   const allPhotos = useMemo(() => {
     const photos = [];
-    if (experience.images?.hero) photos.push(experience.images.hero);
-    if (experience.images?.gallery) photos.push(...experience.images.gallery);
-    if (photos.length === 0 && experience.imageUrl) photos.push(experience.imageUrl);
+    if (experience?.images?.hero) photos.push(experience.images.hero);
+    if (experience?.images?.gallery) photos.push(...experience.images.gallery);
+    if (photos.length === 0 && experience?.imageUrl) photos.push(experience.imageUrl);
     return photos;
   }, [experience]);
 
@@ -135,6 +126,15 @@ export default function ViewExperience() {
   const handleResetPhotos = () => {
     setSwipedPhotos(new Set());
   };
+
+  if (!experience) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-primary">
+        <h1 className="text-2xl font-bold text-foreground">Experiencia no encontrada</h1>
+        <button onClick={() => navigate('/experiencias')} className="btn-glass ml-4 px-6 py-2">Volver</button>
+      </div>
+    );
+  }
 
   const localizedTitle = getLocalizedValue(experience.title, language);
 

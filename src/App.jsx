@@ -1,6 +1,6 @@
 import React from 'react';
 import { Routes, Route } from 'react-router-dom';
-import Navbar from '@/components/Navbar';
+import Navbar from '@/components/layout/Navbar';
 import PortfolioHome from '@/pages/HomePortfolio';
 import CertificatesPage from '@/pages/CertificatesPage';
 import ExperiencesPage from '@/pages/ExperiencesPage';

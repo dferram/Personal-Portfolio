@@ -95,17 +95,43 @@ export const translations = {
 
 **Target:** `src/data/config.js`
 
-All static assets (images, icons, vectors) should be placed in the `public/images/` directory. Map the file names in the configuration file to inject them into the UI components:
+Static assets live under `public/` organized by type:
+
+```text
+public/
+├── images/
+│   ├── profile/        # Your profile photo
+│   ├── skills/         # Technology icons
+│   ├── certificates/   # Certificate badges
+│   └── experiences/    # Photo galleries per experience (or Cloudinary)
+├── logos/              # Project logos (fallback for repo cards)
+├── work/               # Company logos
+└── cv/                 # PDF resume
+```
+
+Map the file paths (relative to `public/images/`) in the configuration file:
 
 ```javascript
-export const PROFILE_PHOTO = 'profile-photo.png'; 
+export const PROFILE_PHOTO = 'profile/foto.png'; 
 
 export const SKILLS_ICONS = {
-  react: 'react-icon.png',
-  nodejs: 'nodejs-icon.png',
+  react: 'skills/react.png',
+  nodejs: 'skills/nodeJS.png',
 };
 
 ```
+
+#### Experience galleries (CDN)
+
+Experience photos can be served from **Cloudinary** instead of the repo. This keeps the repository light and serves auto-optimized images (`f_auto`, `q_auto`).
+
+1. Create a free Cloudinary account and an **unsigned upload preset** (Settings → Upload).
+2. Copy `.env.example` to `.env` and set `VITE_CLOUDINARY_CLOUD_NAME` + `CLOUDINARY_UPLOAD_PRESET`.
+3. Run `npm run upload:images` — uploads `public/images/experiences/` and regenerates `src/data/imageManifest.json`.
+4. Define `VITE_CLOUDINARY_CLOUD_NAME` in your build environment (GitHub: repo **Variables**, Vercel: env vars).
+5. Once verified, you can remove `public/images/experiences/` from the repo.
+
+If the variable is not set, galleries fall back to local files in `public/images/experiences/`.
 
 ### Data Modules
 
@@ -153,19 +179,28 @@ Your live environment will be accessible at: `https://YOUR-USERNAME.github.io/Pe
 
 ```text
 ├── public/
-│   └── images/              # Static assets (photos, icons)
+│   ├── images/              # profile/ skills/ certificates/ experiences/
+│   ├── logos/               # Project logos
+│   ├── work/                # Company logos
+│   └── cv/                  # Resume PDF
+├── scripts/
+│   └── upload-images.mjs    # Cloudinary upload + manifest generator
 ├── src/
-│   ├── components/          # Reusable React components
+│   ├── components/
+│   │   ├── layout/          # Navbar
+│   │   └── sections/        # Hero, About, Projects, CurrentRole, GitHubStats, Contact
+│   ├── context/             # ThemeContext
 │   ├── data/
 │   │   ├── config.js        # Global asset mapping
+│   │   ├── experienceFolders.js  # Experience ID → folder map
+│   │   ├── imageManifest.json    # Cloudinary public_ids (generated)
 │   │   ├── projects.js      # Projects data model
 │   │   ├── skillsData.js    # Tech stack data model
 │   │   └── ...              # Other data modules
-│   ├── i18n/
-│   │   └── translations.js  # Multilingual string dictionaries
-│   └── styles/
-│       └── themes/
-│           └── index.js     # Global design tokens and themes
+│   ├── i18n/                # Provider + translations
+│   ├── pages/               # Route-level pages
+│   ├── styles/themes/       # Global design tokens and themes
+│   └── utils/               # Path helpers
 └── README.md
 
 ```

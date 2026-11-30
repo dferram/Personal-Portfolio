@@ -32,6 +32,10 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          # Variable de repo (no secreta): Settings → Secrets and variables →
+          # Actions → Variables → VITE_CLOUDINARY_CLOUD_NAME
+          VITE_CLOUDINARY_CLOUD_NAME: ${{ vars.VITE_CLOUDINARY_CLOUD_NAME }}
 
       - name: Setup Pages
         uses: actions/configure-pages@v4
