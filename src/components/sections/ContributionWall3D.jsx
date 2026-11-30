@@ -14,7 +14,13 @@ const MAX_BAR = 72;
 const DAYS = 7;
 const TILT_RANGE = [0.3, 1.15];
 const ZOOM_RANGE = [0.45, 3];
-const DEFAULT_VIEW = { yaw: Math.PI / 4, tilt: 0.72, userZoom: 1, panX: 0, panY: 0 };
+const DEFAULT_VIEW = { yaw: 0.94, tilt: 0.5, userZoom: 1, panX: 0, panY: 0 };
+const EDGE_PAD = 8;     // px bleed margin on sides/top
+const BOTTOM_PAD = 16;  // small breathing room between labels and canvas edge
+const MIN_CANVAS_H = 300;
+const MAX_CANVAS_H = 640;
+const VIEW_FIELDS = ['yaw', 'tilt', 'userZoom', 'panX', 'panY'];
+const VIEW_LERP = 0.16; // per-frame damping factor — smooths every camera move
 
 const hex2rgb = (hex) => {
   const c = hex.replace('#', '');
@@ -46,7 +52,7 @@ export default function ContributionWall3D({ username, colors, muted, visible })
   const [days, setDays] = useState(null);
   const [total, setTotal] = useState(0);
   const [failed, setFailed] = useState(false);
-  const [events, setEvents] = useState({ status: 'loading', map: {}, minDay: null });
+  const [events, setEvents] = useState({ status: 'idle', map: {}, minDay: null });
   const [commitData, setCommitData] = useState({}); // {dateKey: {status, commits}}
   const [selected, setSelected] = useState(null); // cube object
   const wrapRef = useRef(null);
@@ -54,6 +60,7 @@ export default function ContributionWall3D({ username, colors, muted, visible })
   const tipRef = useRef(null);
 
   const viewRef = useRef({ ...DEFAULT_VIEW, panX: 0, panY: 0 });
+  const targetRef = useRef({ ...DEFAULT_VIEW, panX: 0, panY: 0 });
   const refs = useRef({}); // shared mutable state for the render loop
   const markRef = useRef(null); // schedules a repaint
 
@@ -79,9 +86,26 @@ export default function ContributionWall3D({ username, colors, muted, visible })
     return () => ctrl.abort();
   }, [username]);
 
-  // ---- Public events (recent ~90 days, public repos only) for day details ----
+  // ---- Public events (recent ~90 days, public repos only) for day details.
+  // Lazy: fetched only on the first day click — 3 requests/visit otherwise
+  // would burn through the 60 req/h unauthenticated limit. Cached 1h.
+  const eventsRequested = useRef(false);
   useEffect(() => {
+    if (!selected || eventsRequested.current) return;
+    eventsRequested.current = true;
+
     let alive = true;
+    const CK = `gh_events_${username}`;
+    try {
+      const cached = JSON.parse(localStorage.getItem(CK) || 'null');
+      if (cached && Date.now() - cached.ts < 3600e3) {
+        queueMicrotask(() =>
+          setEvents({ status: 'done', map: cached.map, minDay: cached.minDay })
+        );
+        return () => { alive = false; };
+      }
+    } catch { /* corrupt cache — refetch */ }
+
     (async () => {
       const map = {};
       try {
@@ -137,13 +161,17 @@ export default function ContributionWall3D({ username, colors, muted, visible })
       if (alive) {
         const keys = Object.keys(map).sort();
         // minDay = bottom of the contiguous coverage window (pages come newest-first)
-        setEvents({ status: 'done', map, minDay: keys[0] ?? null });
+        const minDay = keys[0] ?? null;
+        try {
+          localStorage.setItem(CK, JSON.stringify({ ts: Date.now(), map, minDay }));
+        } catch { /* quota */ }
+        setEvents({ status: 'done', map, minDay });
       }
     })();
     return () => {
       alive = false;
     };
-  }, [username]);
+  }, [selected, username]);
 
   // Lazily search real public commits for the selected day. The Search API
   // indexes pushes much faster than the events feed and preserves each
@@ -157,6 +185,17 @@ export default function ContributionWall3D({ username, colors, muted, visible })
     fetchedDays.current.add(key);
 
     let alive = true;
+    const CK = `gh_c_${username}_${key}`;
+    try {
+      const cached = JSON.parse(localStorage.getItem(CK) || 'null');
+      if (cached && Date.now() - cached.ts < 864e5) {
+        queueMicrotask(() =>
+          setCommitData(d => ({ ...d, [key]: { status: 'done', commits: cached.commits } }))
+        );
+        return () => { alive = false; };
+      }
+    } catch { /* corrupt cache — refetch */ }
+
     queueMicrotask(() =>
       setCommitData(d => ({ ...d, [key]: { status: 'loading', commits: [] } }))
     );
@@ -174,6 +213,9 @@ export default function ContributionWall3D({ username, colors, muted, visible })
         const commits = (Array.isArray(data.items) ? data.items : [])
           .filter(c => c.commit?.committer?.date?.slice(0, 10) === key)
           .map(c => ({ repo: c.repository?.name }));
+        try {
+          localStorage.setItem(CK, JSON.stringify({ ts: Date.now(), commits }));
+        } catch { /* quota */ }
         setCommitData(d => ({ ...d, [key]: { status: 'done', commits } }));
       })
       .catch(() => {
@@ -262,6 +304,7 @@ export default function ContributionWall3D({ username, colors, muted, visible })
     const ctx = canvas.getContext('2d');
     const R = refs.current;
     const view = viewRef.current;
+    const target = targetRef.current;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     let raf = 0;
@@ -272,7 +315,7 @@ export default function ContributionWall3D({ username, colors, muted, visible })
 
     const resize = () => {
       const w = wrap.clientWidth;
-      const h = 460;
+      const h = 560;
       canvas.style.width = `${w}px`;
       canvas.style.height = `${h}px`;
       canvas.width = Math.max(1, Math.round(w * dpr));
@@ -280,6 +323,7 @@ export default function ContributionWall3D({ username, colors, muted, visible })
       R.cssW = w;
       R.cssH = h;
       R.base = null; // refit on next draw
+      R.vf = null;
       mark();
     };
     const ro = new ResizeObserver(resize);
@@ -289,6 +333,9 @@ export default function ContributionWall3D({ username, colors, muted, visible })
     // Projection: grid point -> screen point (rotation around the grid center)
     const proj = (gx, gy, z) => {
       const m = R.model;
+      if (!R.base && m) R.base = fitBase(m, R.cssW, R.cssH);
+      const b = R.base;
+      if (!b) return [0, 0];
       const gcx = (m?.weeks ?? 53) / 2;
       const gcy = DAYS / 2;
       const dx = gx - gcx;
@@ -297,35 +344,68 @@ export default function ContributionWall3D({ username, colors, muted, visible })
       const sin = Math.sin(view.yaw);
       const rx = dx * cos - dy * sin;
       const ry = dx * sin + dy * cos;
-      const s = R.base * view.userZoom;
+      const f = R.vf ?? b;
+      const s = f.s * view.userZoom;
       return [
-        R.cssW / 2 + rx * ISO_W * s + view.panX,
-        R.cssH * 0.58 + ry * ISO_D * view.tilt * s - z * s + view.panY,
+        R.cssW / 2 + (rx * ISO_W - f.cx) * s + view.panX,
+        b.ay + (ry * ISO_D * view.tilt - z - f.cy) * s + view.panY,
       ];
     };
 
-    const fitBase = (m, w, h) => {
+    // Projection-space bounding box of the whole wall at a given yaw/tilt.
+    // Uses every cube's real top corners — actual heights, not a hypothetical
+    // MAX_BAR — so the box stays tight (no phantom headroom).
+    const extents = (m, yaw, tilt) => {
       const gcx = m.weeks / 2;
       const gcy = DAYS / 2;
-      const cs = Math.cos(Math.PI / 4);
-      const sn = Math.sin(Math.PI / 4);
-      const pts = [
-        [-1, -1, 0],
-        [m.weeks, -1, 0],
-        [m.weeks, DAYS, 0],
-        [-1, DAYS, 0],
-        [gcx, gcy, MAX_BAR],
-        [gcx, gcy, -6],
-      ].map(([gx, gy, z]) => {
+      const cs = Math.cos(yaw);
+      const sn = Math.sin(yaw);
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      const push = (gx, gy, z) => {
         const rx = (gx - gcx) * cs - (gy - gcy) * sn;
         const ry = (gx - gcx) * sn + (gy - gcy) * cs;
-        return [rx * ISO_W, ry * ISO_D * 0.72 - z];
-      });
-      const xs = pts.map(p => p[0]);
-      const ys = pts.map(p => p[1]);
-      const extW = Math.max(...xs) - Math.min(...xs);
-      const extH = Math.max(...ys) - Math.min(...ys) + 44; // room for labels + footer hint
-      return Math.min((w - 40) / extW, (h - 40) / extH);
+        const px = rx * ISO_W;
+        const py = ry * ISO_D * tilt - z;
+        if (px < minX) minX = px;
+        if (px > maxX) maxX = px;
+        if (py < minY) minY = py;
+        if (py > maxY) maxY = py;
+      };
+      for (const [gx, gy] of [
+        [-1, -1], [m.weeks, -1], [m.weeks, DAYS], [-1, DAYS],
+        [0, -0.9], [m.weeks, -0.9], [0, DAYS + 0.9], [m.weeks, DAYS + 0.9],
+      ]) push(gx, gy, 0);
+      push(gcx, gcy, -6);
+      for (const c of m.cubes) {
+        const f = FOOT;
+        push(c.x - f, c.y - f, c.h);
+        push(c.x + f, c.y - f, c.h);
+        push(c.x + f, c.y + f, c.h);
+        push(c.x - f, c.y + f, c.h);
+      }
+      return { minX, maxX, minY, maxY: maxY + 44 }; // +44 room for labels
+    };
+
+    const fitBase = (m, w, h) => {
+      const e = extents(m, view.yaw, view.tilt);
+      const extW = e.maxX - e.minX;
+      const extH = e.maxY - e.minY;
+      // Width-bound scale → the canvas takes exactly the height the wall needs
+      let s = (w - 2 * EDGE_PAD) / extW;
+      const targetH = Math.min(Math.max(Math.round(extH * s + EDGE_PAD + BOTTOM_PAD), MIN_CANVAS_H), MAX_CANVAS_H);
+      if (targetH !== R.cssH) {
+        canvas.style.height = `${targetH}px`;
+        canvas.height = Math.max(1, Math.round(targetH * dpr));
+        R.cssH = targetH;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0); // canvas resize resets the transform
+      }
+      s = Math.min(s, (R.cssH - EDGE_PAD - BOTTOM_PAD) / extH);
+      return {
+        s,
+        cx: (e.minX + e.maxX) / 2,
+        cy: (e.minY + e.maxY) / 2,
+        ay: (EDGE_PAD + R.cssH - BOTTOM_PAD) / 2, // center of the usable region
+      };
     };
 
     const fillQuad = (pts, color) => {
@@ -426,17 +506,29 @@ export default function ContributionWall3D({ username, colors, muted, visible })
 
       const now = performance.now();
 
-      // View-reset tween
-      if (R.tween) {
-        const tw = R.tween;
-        const p = Math.min(1, (now - tw.t0) / tw.dur);
-        const e = 1 - Math.pow(1 - p, 3);
-        view.yaw = tw.from.yaw + normAngle(tw.to.yaw - tw.from.yaw) * e;
-        view.tilt = tw.from.tilt + (tw.to.tilt - tw.from.tilt) * e;
-        view.userZoom = tw.from.userZoom + (tw.to.userZoom - tw.from.userZoom) * e;
-        view.panX = tw.from.panX + (tw.to.panX - tw.from.panX) * e;
-        view.panY = tw.from.panY + (tw.to.panY - tw.from.panY) * e;
-        if (p >= 1) R.tween = null;
+      // Damped catch-up: the rendered view eases toward the interaction target
+      let catching = false;
+      for (const f of VIEW_FIELDS) {
+        const d = f === 'yaw' ? normAngle(target[f] - view[f]) : target[f] - view[f];
+        if (Math.abs(d) > 1e-4) {
+          view[f] += d * VIEW_LERP;
+          catching = true;
+        } else {
+          view[f] = target[f];
+        }
+      }
+      R.catching = catching;
+
+      // Refit scale+center for the live view: rotating changes the bounding
+      // box, so the wall eases in/out instead of clipping at the edges
+      if (!R.vf || R.vf.yaw !== view.yaw || R.vf.tilt !== view.tilt || R.vf.m !== m || R.vf.w !== R.cssW) {
+        const e = extents(m, view.yaw, view.tilt);
+        R.vf = {
+          yaw: view.yaw, tilt: view.tilt, m, w: R.cssW,
+          s: Math.min((R.cssW - 2 * EDGE_PAD) / (e.maxX - e.minX), (R.cssH - EDGE_PAD - BOTTOM_PAD) / (e.maxY - e.minY)),
+          cx: (e.minX + e.maxX) / 2,
+          cy: (e.minY + e.maxY) / 2,
+        };
       }
 
       const cos = Math.cos(view.yaw);
@@ -485,7 +577,9 @@ export default function ContributionWall3D({ username, colors, muted, visible })
         ctx.textBaseline = 'top';
         for (const mo of m.months) {
           const p = proj(mo.x, edge, 0);
-          ctx.fillText(mo.label, p[0], p[1] + 10);
+          const half = ctx.measureText(mo.label).width / 2;
+          const lx = Math.min(Math.max(p[0], half + 2), w - half - 2);
+          ctx.fillText(mo.label, lx, p[1] + 10);
         }
       }
     };
@@ -493,7 +587,7 @@ export default function ContributionWall3D({ username, colors, muted, visible })
     function frame() {
       raf = 0;
       draw();
-      if (R.animating || R.tween) mark();
+      if (R.animating || R.catching) mark();
     }
 
     // ---- Interaction ----
@@ -548,21 +642,19 @@ export default function ContributionWall3D({ username, colors, muted, visible })
         dragMoved += Math.abs(dx) + Math.abs(dy);
         if (pointers.size === 1) {
           if (panMode) {
-            view.panX += dx;
-            view.panY += dy;
+            target.panX += dx;
+            target.panY += dy;
           } else {
-            view.yaw += dx * 0.007;
-            view.tilt = clamp(view.tilt + dy * 0.005, TILT_RANGE);
+            target.yaw += dx * 0.007;
+            target.tilt = clamp(target.tilt + dy * 0.005, TILT_RANGE);
           }
-          R.tween = null;
           mark();
         } else if (pointers.size === 2 && pinchPrev) {
           const cur = pinchInfo();
-          view.userZoom = clamp(view.userZoom * (cur.d / pinchPrev.d), ZOOM_RANGE);
-          view.panX += cur.cx - pinchPrev.cx;
-          view.panY += cur.cy - pinchPrev.cy;
+          target.userZoom = clamp(target.userZoom * (cur.d / pinchPrev.d), ZOOM_RANGE);
+          target.panX += cur.cx - pinchPrev.cx;
+          target.panY += cur.cy - pinchPrev.cy;
           pinchPrev = cur;
-          R.tween = null;
           mark();
         }
         return;
@@ -600,26 +692,8 @@ export default function ContributionWall3D({ username, colors, muted, visible })
       mark();
     };
 
-    const onWheel = e => {
-      e.preventDefault();
-      view.userZoom = clamp(view.userZoom * Math.exp(-e.deltaY * 0.0012), ZOOM_RANGE);
-      R.tween = null;
-      mark();
-    };
-
     const onDblClick = () => {
-      R.tween = {
-        t0: performance.now(),
-        dur: 400,
-        from: {
-          yaw: view.yaw,
-          tilt: view.tilt,
-          userZoom: view.userZoom,
-          panX: view.panX,
-          panY: view.panY,
-        },
-        to: { ...DEFAULT_VIEW },
-      };
+      Object.assign(target, DEFAULT_VIEW);
       mark();
     };
 
@@ -628,7 +702,6 @@ export default function ContributionWall3D({ username, colors, muted, visible })
     canvas.addEventListener('pointerup', onUp);
     canvas.addEventListener('pointercancel', onUp);
     canvas.addEventListener('pointerleave', onLeave);
-    canvas.addEventListener('wheel', onWheel, { passive: false });
     canvas.addEventListener('dblclick', onDblClick);
 
     return () => {
@@ -639,7 +712,6 @@ export default function ContributionWall3D({ username, colors, muted, visible })
       canvas.removeEventListener('pointerup', onUp);
       canvas.removeEventListener('pointercancel', onUp);
       canvas.removeEventListener('pointerleave', onLeave);
-      canvas.removeEventListener('wheel', onWheel);
       canvas.removeEventListener('dblclick', onDblClick);
     };
   }, []);
@@ -669,7 +741,7 @@ export default function ContributionWall3D({ username, colors, muted, visible })
     detailDone && publicCount > 0 ? Math.max(0, selected.count - publicCount) : 0;
 
   return (
-    <div ref={wrapRef} className="relative min-w-[720px] max-w-5xl mx-auto">
+    <div ref={wrapRef} className="relative max-w-5xl mx-auto">
       <canvas ref={canvasRef} className="block w-full" style={{ touchAction: 'none', cursor: 'grab' }} />
 
       {/* Loading / error overlays — the canvas stays mounted so its setup effect always runs */}
