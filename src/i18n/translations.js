@@ -81,6 +81,7 @@ export const translations = {
     },
     contact: {
       tag: 'Contacto',
+      title: '¿Trabajamos juntos?',
       links: { linkedin: 'LinkedIn', github: 'GitHub', cv: 'Mi CV', email: 'Email' },
     },
     viewProject: {
@@ -206,6 +207,7 @@ export const translations = {
     },
     contact: {
       tag: 'Contact',
+      title: "Let's work together",
       links: { linkedin: 'LinkedIn', github: 'GitHub', cv: 'My CV', email: 'Email' },
     },
     viewProject: {
