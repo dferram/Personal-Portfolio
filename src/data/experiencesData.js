@@ -4,15 +4,15 @@
 import { processImagePaths } from '@/utils/paths';
 import { EXPERIENCE_IMAGES } from '@/data/config';
 import logoGdg from '@/assets/brands/google-developers.svg';
-import logoGemini from '@/assets/brands/gemini.svg';
+import logoGemini from '@/assets/brands/build-with-ai.png';
 import logoMxtw from '@/assets/brands/mxtw.svg';
 import logoSac from '@/assets/brands/sac-github-course.png';
-import logoAws from '@/assets/brands/aws.svg';
+import logoAws from '@/assets/brands/aws-summit.svg';
 import logoUaq from '@/assets/brands/uaq.svg';
 import logoFigma from '@/assets/brands/figma.svg';
 import logoDevin from '@/assets/brands/devin.svg';
 import logoNasa from '@/assets/brands/nasa.png';
-import logoClaude from '@/assets/brands/claude.svg';
+import logoClaude from '@/assets/brands/claude-plane.png';
 import logoColgate from '@/assets/brands/colgate-palmolive.png';
 // Este archivo contiene todas las experiencias (viajes, hackathones, conferencias, 
 // voluntariados, etc.) que se mostrarán en la sección "Experiencias" del portafolio.
@@ -184,8 +184,8 @@ const experiencesDataRaw = [
     logo: logoGdg,
     
     title: {
-      es: 'GDG Qro',
-      en: 'GDG Qro',
+      es: 'Google Developer Group',
+      en: 'Google Developer Group',
     },
     
     date: {
@@ -372,8 +372,8 @@ const experiencesDataRaw = [
     logo: logoAws,
     
     title: {
-      es: 'AWS Summit',
-      en: 'AWS Summit',
+      es: 'AWS Summit 2026',
+      en: 'AWS Summit 2026',
     },
     
     date: {
@@ -568,6 +568,7 @@ const experiencesDataRaw = [
   {
     id: 'claude-aerospace-2026',
     logo: logoClaude,
+    logoBig: true,
 
     title: {
       es: 'Claude for Aerospace',
