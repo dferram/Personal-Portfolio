@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { GitHubCalendar } from 'react-github-calendar';
+import ContributionWall3D from './ContributionWall3D';
 import {
   Tooltip, ResponsiveContainer, PieChart, Pie, Cell, Legend
 } from 'recharts';
@@ -16,6 +16,7 @@ export default function GitHubStats({ username = 'dferram' }) {
   const [loading, setLoading] = useState(true);
   const [languageData, setLanguageData] = useState([]);
   const [isExpanded, setIsExpanded] = useState(false);
+  const [calVisible, setCalVisible] = useState(false);
 
   // Colores dinámicos basados en el tema
   const theme = currentTheme;
@@ -104,11 +105,7 @@ export default function GitHubStats({ username = 'dferram' }) {
 
   const gradient = buildGradient(accentColor, theme['accent-light'], isDarkTheme);
   const emptyColor = isDarkTheme ? '#161b22' : '#ebedf0';
-  
-  const calendarTheme = {
-    light: [emptyColor, ...gradient],
-    dark: [emptyColor, ...gradient],
-  };
+  const wallColors = [emptyColor, ...gradient];
 
   // Colores personalizados para Streak Stats basados en el tema activo
   const getStreakCustomParams = () => {
@@ -163,8 +160,8 @@ export default function GitHubStats({ username = 'dferram' }) {
         {/* Header */}
         <motion.div
           className="mb-12 space-y-4"
-          initial={{ opacity: 0, y: 40 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
         >
@@ -182,24 +179,18 @@ export default function GitHubStats({ username = 'dferram' }) {
         {/* Contributions Wall */}
         <motion.div
           className="mb-12 p-8 rounded-2xl bg-primary-dark/50 border border-white/5 shadow-2xl overflow-x-auto"
-          initial={{ opacity: 0, y: 32 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
           viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.65, ease: [0.25, 0.1, 0.25, 1], delay: 0.1 }}
+          transition={{ duration: 0.7, ease: 'easeOut', delay: 0.1 }}
+          onViewportEnter={() => setCalVisible(true)}
         >
-          <div className="min-w-[800px] flex justify-center">
-            <GitHubCalendar 
-              username={username}
-              theme={calendarTheme}
-              fontSize={14}
-              blockSize={14}
-              blockMargin={5}
-              loading={loading}
-              labels={{
-                totalCount: `contribuciones en el último año`,
-              }}
-            />
-          </div>
+          <ContributionWall3D
+            username={username}
+            colors={wallColors}
+            muted={theme.muted}
+            visible={calVisible}
+          />
         </motion.div>
 
         {/* CTA Button to Expand */}
@@ -293,8 +284,8 @@ export default function GitHubStats({ username = 'dferram' }) {
 
                   {/* Streak Stats */}
                   <motion.div 
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
+                    initial={{ opacity: 0 }}
+                    whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}
                     className="p-8 rounded-2xl bg-primary-dark/50 border border-white/5 shadow-2xl flex flex-col items-center justify-center"
                   >
