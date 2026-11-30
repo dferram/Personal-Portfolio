@@ -16,6 +16,10 @@ export const EXPERIENCE_FOLDERS = {
   'aws-summit-2026': 'aws-summit-26',
   'google-build-with-ai': 'google-build-with-ai',
   'github-course': 'github-course',
+  'nasa-space-apps-2026': 'nasa-space-apps-2026',
+  'devin-qro-2026': 'devin-qro',
+  'claude-aerospace-2026': 'claude-aerospace',
+  'colgate': 'colgate',
 };
 
 // Prefijo de los public_id en Cloudinary:

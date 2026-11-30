@@ -29,6 +29,80 @@ import { processImagePaths } from '@/utils/paths';
 
 const projectsDataRaw = [
   {
+    id: "heimdall",
+    title: {
+      es: "Heimdall",
+      en: "Heimdall",
+    },
+    subtitle: {
+      es: "NASA Space Apps Challenge — Top 12 de 97 equipos",
+      en: "NASA Space Apps Challenge — Top 12 of 97 teams",
+    },
+    status: {
+      es: "Terminado",
+      en: "Completed",
+    },
+    isOngoing: false,
+    year: "2026",
+    duration: {
+      es: "48 horas",
+      en: "48 hours",
+    },
+    team: {
+      es: "5 desarrolladores",
+      en: "5 developers",
+    },
+    role: {
+      es: "Desarrollador Full-Stack Líder",
+      en: "Lead Full-Stack Developer",
+    },
+    overview: {
+      es: "Dashboard interactivo impulsado por IA que resume, clasifica, compara e interpreta décadas de experimentos de combustión en microgravedad de la base de datos NASA PSI, para apoyar la seguridad contra incendios en la exploración espacial tripulada. Desarrollado para el NASA Space Apps Challenge Querétaro 2026, donde el equipo obtuvo el puesto 12 de 97 equipos.",
+      en: "AI-driven interactive dashboard that summarizes, ranks, compares, and interprets decades of microgravity combustion experiments from the NASA PSI database to support fire safety in human space exploration. Built for the NASA Space Apps Challenge Querétaro 2026, where the team placed 12th out of 97 teams.",
+    },
+    objectives: {
+      es: [
+        "Unificar más de 23 investigaciones verificadas de NASA PSI en un catálogo navegable con datos experimentales reales.",
+        "Predecir la duración de combustión de gotas en microgravedad mediante el modelo validado KNN FLEX v3 (FireHazR).",
+        "Clasificar investigaciones por relevancia para escenarios de misión (ISS, base lunar, base marciana, traje EVA) con desglose transparente por factor.",
+      ],
+      en: [
+        "Unify 23+ verified NASA PSI investigations into a browsable catalog backed by real experimental data.",
+        "Predict microgravity droplet burn duration using the validated KNN FLEX v3 model (FireHazR).",
+        "Rank investigations by relevance to mission scenarios (ISS, lunar base, Mars base, EVA suit) with transparent per-factor breakdowns.",
+      ],
+    },
+    responsibilities: {
+      es: [
+        "Desarrollo del copiloto agéntico con streaming SSE, function calling y cadena de failover multi-proveedor (Gemini → Groq/OpenAI-compatible → Devin).",
+        "Pipeline de ingesta de tablas experimentales PSI con proveniencia por serie y condiciones físicamente acotadas.",
+        "Integración del predictor FireHazR con compuertas de cobertura y abstención verificable, sin fabricar resultados.",
+        "Sistema solar 3D interactivo con Three.js/React Three Fiber y motor de audio sintetizado con Web Audio API.",
+      ],
+      en: [
+        "Built the agentic copilot with SSE streaming, function calling, and a multi-provider failover chain (Gemini → Groq/OpenAI-compatible → Devin).",
+        "PSI experimental-table ingestion pipeline with per-series provenance and physically bounded conditions.",
+        "Integrated the FireHazR predictor with coverage gates and verifiable abstention — never fabricating results.",
+        "Interactive 3D solar system with Three.js/React Three Fiber and a Web Audio API synthesized sound engine.",
+      ],
+    },
+    technologies: [
+      "React 19",
+      "Three.js",
+      "Node.js",
+      "Express 5",
+      "Python",
+      "FastAPI",
+      "MongoDB",
+      "Gemini",
+      "NASA PSI",
+    ],
+    links: {
+      github: "https://github.com/dferram/Heimdall",
+      demo: "https://heimdall.earth",
+    },
+  },
+  {
     id: "analisis-spark-sql",
     title: {
       es: "Análisis de Datos con Spark y SQL",
