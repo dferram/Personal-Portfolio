@@ -33,10 +33,10 @@ import { CERTIFICATE_IMAGES } from '@/data/config';
 
 const certificatesDataRaw = [
   {
-    id: 'AWS-Cloud-Foundations',
+    id: 'aws-foundations',
     title: {
-      es: 'AWS Academy Cloud Foundations',
-      en: 'AWS Academy Cloud Foundations',
+      es: 'AWS Foundations',
+      en: 'AWS Foundations',
     },
     issuer: {
       es: 'Amazon Web Services (AWS)',
@@ -46,39 +46,103 @@ const certificatesDataRaw = [
       es: 'Mayo 2026',
       en: 'May 2026',
     },
-    imageUrl: `/images/${CERTIFICATE_IMAGES.awsCloudFoundations}`,
+    imageUrl: `/images/${CERTIFICATE_IMAGES.awsFoundations}`,
   },
   {
-    id: 'Google-Build-With-AI',
+    id: 'develop-solutions-azure',
     title: {
-      es: 'Google Build with AI',
-      en: 'Google Build with AI',
+      es: 'Develop Solutions for Microsoft Azure',
+      en: 'Develop Solutions for Microsoft Azure',
     },
     issuer: {
-      es: 'Google',
-      en: 'Google',
+      es: 'Microsoft',
+      en: 'Microsoft',
     },
     date: {
-      es: 'Abril 2026',
-      en: 'April 2026',
+      es: '2026',
+      en: '2026',
     },
-    imageUrl: `/images/${CERTIFICATE_IMAGES.googleBuildWithAI}`,
+    imageUrl: `/images/${CERTIFICATE_IMAGES.developAzure}`,
   },
   {
-    id: 'google-cloud-developer',
+    id: 'data-integration-adf',
     title: {
-      es: 'Google Cloud Developer',
-      en: 'Google Cloud Developer',
+      es: 'Data Integration at Scale — Azure Data Factory / Synapse',
+      en: 'Data Integration at Scale — Azure Data Factory / Synapse',
+    },
+    issuer: {
+      es: 'Microsoft',
+      en: 'Microsoft',
+    },
+    date: {
+      es: '2026',
+      en: '2026',
+    },
+    imageUrl: `/images/${CERTIFICATE_IMAGES.dataIntegrationADF}`,
+  },
+  {
+    id: 'create-ml-models',
+    title: {
+      es: 'Create Machine Learning Models',
+      en: 'Create Machine Learning Models',
+    },
+    issuer: {
+      es: 'Microsoft',
+      en: 'Microsoft',
+    },
+    date: {
+      es: '2026',
+      en: '2026',
+    },
+    imageUrl: `/images/${CERTIFICATE_IMAGES.createMLModels}`,
+  },
+  {
+    id: 'github-foundations',
+    title: {
+      es: 'GitHub Foundations',
+      en: 'GitHub Foundations',
+    },
+    issuer: {
+      es: 'GitHub',
+      en: 'GitHub',
+    },
+    date: {
+      es: '2026',
+      en: '2026',
+    },
+    imageUrl: `/images/${CERTIFICATE_IMAGES.githubFoundations}`,
+  },
+  {
+    id: 'gcp-professional-data-engineer',
+    title: {
+      es: 'Google Cloud Professional Data Engineer',
+      en: 'Google Cloud Professional Data Engineer',
     },
     issuer: {
       es: 'Google Cloud',
       en: 'Google Cloud',
     },
     date: {
-      es: 'Agosto 2026',
-      en: 'August 2026',
+      es: 'En progreso',
+      en: 'In progress',
     },
-    imageUrl: 'https://upload.wikimedia.org/wikipedia/commons/5/51/Google_Cloud_logo.svg',
+    imageUrl: `/images/${CERTIFICATE_IMAGES.gcpDataEngineer}`,
+  },
+  {
+    id: 'aws-cloud-developer',
+    title: {
+      es: 'AWS Cloud Developer',
+      en: 'AWS Cloud Developer',
+    },
+    issuer: {
+      es: 'Amazon Web Services (AWS)',
+      en: 'Amazon Web Services (AWS)',
+    },
+    date: {
+      es: 'En progreso',
+      en: 'In progress',
+    },
+    imageUrl: `/images/${CERTIFICATE_IMAGES.awsCloudDeveloper}`,
   },
 ];
 
