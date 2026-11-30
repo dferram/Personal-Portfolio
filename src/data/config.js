@@ -116,9 +116,15 @@ const buildEntry = (files) => ({
 export const EXPERIENCE_IMAGES = Object.fromEntries(
   Object.entries(EXPERIENCE_FOLDERS).map(([id, folder]) => {
     const files = imageManifest[folder] || [];
+    // Un filename con '/' referencia otra carpeta (el asset quedó subido ahí
+    // pero pertenece a esta experiencia — ej. fotos de college que viven en
+    // friends-of-figma/). Sin '/' se resuelve dentro de su propia carpeta.
     const resolve = CLOUDINARY_CLOUD_NAME
-      ? (file) => cloudUrl(`${CLOUDINARY_PREFIX}/${folder}/${cloudinaryStem(file)}`)
-      : (file) => `/images/experiences/${folder}/${file}`;
+      ? (file) => {
+          const rel = file.includes('/') ? file : `${folder}/${file}`;
+          return cloudUrl(`${CLOUDINARY_PREFIX}/${cloudinaryStem(rel)}`);
+        }
+      : (file) => `/images/experiences/${file.includes('/') ? file : `${folder}/${file}`}`;
     return [id, buildEntry(files.map(resolve))];
   })
 );
