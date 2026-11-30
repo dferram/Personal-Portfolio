@@ -128,7 +128,7 @@ Experience photos can be served from **Cloudinary** instead of the repo. This ke
 1. Create a free Cloudinary account and grab your **API key/secret** (Settings → API Keys). An unsigned upload preset also works as an alternative.
 2. Copy `docs/setup/env.example` to `.env` and set `VITE_CLOUDINARY_CLOUD_NAME` plus your API credentials (`CLOUDINARY_API_KEY` + `CLOUDINARY_API_SECRET`).
 3. Run `npm run upload:images` — uploads `public/images/experiences/` and regenerates `src/data/imageManifest.json`.
-4. Define `VITE_CLOUDINARY_CLOUD_NAME` in your build environment (GitHub: repo **Variables**, Vercel: env vars).
+4. Define `VITE_CLOUDINARY_CLOUD_NAME` in your build environment (GitHub: repo **Variables**).
 5. Once verified, you can remove `public/images/experiences/` from the repo.
 
 If the variable is not set, galleries fall back to local files in `public/images/experiences/`.
