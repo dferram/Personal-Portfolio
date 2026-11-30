@@ -34,3 +34,6 @@ Thumbs.db
 *.pem
 *.key
 *.crt
+
+# Notas locales para agentes (ver repo clonado)
+/AGENTS.md

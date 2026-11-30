@@ -12,7 +12,7 @@
 //
 //   Subir a Cloudinary y regenerar el manifest:
 //     1. Crea una cuenta gratuita en https://cloudinary.com
-//     2. Copia .env.example a .env y rellena:
+//     2. Copia docs/setup/env.example a .env y rellena:
 //          VITE_CLOUDINARY_CLOUD_NAME=tu_cloud_name
 //          CLOUDINARY_API_KEY=...
 //          CLOUDINARY_API_SECRET=...        (subida firmada)
@@ -116,7 +116,7 @@ async function main() {
       'Faltan credenciales. Define VITE_CLOUDINARY_CLOUD_NAME más una de:\n' +
       '  - CLOUDINARY_API_KEY + CLOUDINARY_API_SECRET (subida firmada)\n' +
       '  - CLOUDINARY_UPLOAD_PRESET (subida unsigned)\n' +
-      'en .env o como variables de entorno. Ver .env.example'
+      'en .env o como variables de entorno. Ver docs/setup/env.example'
     );
     process.exit(1);
   }
