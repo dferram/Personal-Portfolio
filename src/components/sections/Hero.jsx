@@ -132,26 +132,23 @@ export default function Hero() {
           style={{ opacity: infoOpacity, y: infoY }}
         >
           {/* Colgate badge */}
-          <motion.div
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
-            className="group relative inline-flex items-center gap-2 rounded-full border border-accent/30 bg-primary-dark/80 px-4 py-1.5 text-sm md:text-base font-semibold text-foreground backdrop-blur-md overflow-hidden shadow-clean"
+          <div
+            className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-primary-dark/80 px-4 py-1.5 text-sm md:text-base font-semibold text-foreground backdrop-blur-md shadow-clean"
           >
-            <div className="absolute inset-0 bg-gradient-to-r from-accent/0 via-accent/10 to-accent/0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-in-out" />
-            <span className="relative rounded-md bg-accent px-1.5 py-1 flex items-center">
+            <span className="rounded-md bg-accent px-1.5 py-1 flex items-center">
               <img
                 src={getImagePath('/work/colgate-palmolive.png')}
                 alt="Colgate-Palmolive"
                 className="h-4 w-auto object-contain brightness-0 invert"
               />
             </span>
-            <span className="relative">
+            <span>
               {language === 'es'
                 ? 'Intern Procurement Data Analyst en '
                 : 'Intern Procurement Data Analyst at '}
               <span className="font-bold text-accent">Colgate-Palmolive</span>
             </span>
-          </motion.div>
+          </div>
 
           {/* Name */}
           <h1 className="text-5xl font-black text-foreground md:text-7xl leading-tight">
