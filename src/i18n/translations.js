@@ -67,6 +67,10 @@ export const translations = {
       viewMore: 'Ver más métricas',
       stars: 'Estrellas',
       forks: 'Forks',
+      less: 'Menos',
+      more: 'Más',
+      lastYear: 'contribuciones en el último año',
+      wallError: 'No se pudieron cargar las contribuciones.',
     },
     contact: {
       tag: 'Contacto',
@@ -94,11 +98,11 @@ export const translations = {
     experiences: {
       title: 'Mis Experiencias',
       subtitle: 'Viajes, hackathones y conferencias.',
-      categories: { travel: 'Viaje', hackathon: 'Hackathon', conference: 'Conferencia', workshop: 'Taller', other: 'Otro' },
+      categories: { travel: 'Viaje', hackathon: 'Hackathon', conference: 'Conferencia', workshop: 'Taller', internship: 'Práctica Profesional', other: 'Otro' },
       instagram: { viewButton: 'Ver en Instagram', relatedPost: 'Publicación relacionada' },
     },
     viewExperience: {
-      backToExperiences: '← Volver a Experiencias',
+      backToExperiences: '← Volver',
       notFoundTitle: 'Experiencia no encontrada',
       notFoundDescription: 'No pudimos encontrar la experiencia.',
       gallery: 'Galería',
@@ -181,6 +185,10 @@ export const translations = {
       viewMore: 'View full metrics',
       stars: 'Stars',
       forks: 'Forks',
+      less: 'Less',
+      more: 'More',
+      lastYear: 'contributions in the last year',
+      wallError: 'Could not load contributions.',
     },
     contact: {
       tag: 'Contact',
@@ -208,11 +216,11 @@ export const translations = {
     experiences: {
       title: 'My Experiences',
       subtitle: 'Trips, hackathons, and conferences.',
-      categories: { travel: 'Travel', hackathon: 'Hackathon', conference: 'Conference', workshop: 'Workshop', other: 'Other' },
+      categories: { travel: 'Travel', hackathon: 'Hackathon', conference: 'Conference', workshop: 'Workshop', internship: 'Internship', other: 'Other' },
       instagram: { viewButton: 'View on Instagram', relatedPost: 'Related post' },
     },
     viewExperience: {
-      backToExperiences: '← Back to Experiences',
+      backToExperiences: '← Back',
       notFoundTitle: 'Experience not found',
       notFoundDescription: 'We could not find the experience.',
       gallery: 'Gallery',
