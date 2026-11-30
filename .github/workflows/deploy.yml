@@ -37,6 +37,11 @@ jobs:
           # Actions → Variables → VITE_CLOUDINARY_CLOUD_NAME
           VITE_CLOUDINARY_CLOUD_NAME: ${{ vars.VITE_CLOUDINARY_CLOUD_NAME }}
 
+      # GitHub Pages no tiene fallback SPA: sin 404.html, cualquier refresh o
+      # URL directa (/experiencias, /experiencia/x, ...) muestra el 404 de GH.
+      - name: Add SPA fallback (404.html)
+        run: cp dist/index.html dist/404.html
+
       - name: Setup Pages
         uses: actions/configure-pages@v4
 
