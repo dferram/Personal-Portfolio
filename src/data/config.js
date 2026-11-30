@@ -23,10 +23,11 @@ import imageManifest from '@/data/imageManifest.json';
 // ----------------------------------------------------------------------------
 // CDN (Cloudinary)
 // ----------------------------------------------------------------------------
-// Si defines VITE_CLOUDINARY_CLOUD_NAME, los assets marcados se sirven desde
-// Cloudinary con optimización automática. Si no, se usan los archivos locales
-// de public/. Ver README → Asset Management → CDN.
-const CLOUDINARY_CLOUD_NAME = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
+// Si defines VITE_CLOUDINARY_CLOUD_NAME se usa ese cloud name; si no, el
+// default de abajo. Los assets marcados se sirven desde Cloudinary con
+// optimización automática. Ver README → Asset Management → CDN.
+const CLOUDINARY_CLOUD_NAME =
+  import.meta.env.VITE_CLOUDINARY_CLOUD_NAME || 'usn9paiw';
 
 const cloudUrl = (publicId, transforms = 'f_auto,q_auto') =>
   `https://res.cloudinary.com/${CLOUDINARY_CLOUD_NAME}/image/upload/${transforms}/${publicId}`;
