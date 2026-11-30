@@ -128,21 +128,6 @@ export default function About() {
                 />
               </div>
             </div>
-
-            {/* Spiderman GIF */}
-            <motion.div 
-              className="w-full max-w-[200px] md:max-w-[250px] flex justify-center -mt-8 z-10"
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-            >
-              <img 
-                src={getImagePath('spiderman.gif')}
-                alt="Spiderman" 
-                className="w-full h-auto drop-shadow-xl"
-              />
-            </motion.div>
           </motion.div>
 
         </div>
