@@ -96,7 +96,8 @@ function ExperienceCard({ experience, language, index, onOpen, t }) {
     if (experience.images?.hero) p.push(experience.images.hero);
     if (experience.images?.gallery) p.push(...experience.images.gallery);
     if (p.length === 0 && experience.imageUrl) p.push(experience.imageUrl);
-    return [...new Set(p)].slice(0, 2);
+    // Shuffle → la foto de portada y la del rincón cambian en cada visita
+    return [...new Set(p)].sort(() => Math.random() - 0.5);
   }, [experience]);
 
   return (
@@ -111,17 +112,16 @@ function ExperienceCard({ experience, language, index, onOpen, t }) {
       {/* Hover accent gradient top border */}
       <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-accent-light via-accent to-accent-dark opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-40" />
 
-      {/* Photo area — hero + una foto "asomando" detrás */}
-      <div className="relative h-52 w-full overflow-hidden bg-primary-dark border-b border-muted">
-        {photos[1] && (
+      {/* Cover — logo del organizador (o foto random si no hay) */}
+      <div className={`relative h-52 w-full overflow-hidden border-b border-muted ${experience.logo ? `${experience.logoBg ?? 'bg-white'} flex items-center justify-center` : 'bg-primary-dark'}`}>
+        {experience.logo ? (
           <img
-            src={photos[1]}
-            alt=""
-            className="absolute -bottom-2 -right-2 w-24 h-24 rotate-[8deg] rounded-md border-2 border-white object-cover shadow-lg z-0"
+            src={experience.logo}
+            alt={localizedTitle}
+            className={`h-24 w-auto max-w-[65%] object-contain transition-transform duration-700 group-hover:scale-110 relative z-10 ${experience.logoWhite ? 'brightness-0 invert' : ''}`}
             loading="lazy"
           />
-        )}
-        {photos[0] && (
+        ) : photos[0] && (
           <img
             src={photos[0]}
             alt={localizedTitle}
@@ -142,8 +142,9 @@ function ExperienceCard({ experience, language, index, onOpen, t }) {
         <p className="text-sm text-muted leading-relaxed line-clamp-3 flex-1">
           {localizedDesc}
         </p>
-        <span className="mt-4 text-xs font-bold uppercase tracking-widest text-accent">
-          {language === 'es' ? 'Ver más →' : 'See more →'}
+        <span className="mt-4 inline-flex w-fit items-center gap-2 rounded-full border border-accent/30 px-4 py-2 text-[11px] font-bold uppercase tracking-widest text-accent transition-all duration-300 group-hover:border-accent group-hover:bg-accent group-hover:text-white group-hover:shadow-md">
+          {language === 'es' ? 'Ver más' : 'See more'}
+          <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
         </span>
       </div>
     </motion.article>

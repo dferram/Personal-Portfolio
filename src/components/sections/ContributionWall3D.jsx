@@ -1,18 +1,20 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useI18n } from '@/i18n/I18nProvider';
+import { FaTimes } from 'react-icons/fa';
 
 const API_URL = 'https://github-contributions-api.jogruber.de/v4/';
 
-// Isometric grid metrics
-const TILE_W = 10.5;          // half-width of a tile (grid step on screen x)
-const TILE_H = 4;             // half-height of a tile — flatter slope for a wider skyline band
-const CUBE_W = TILE_W * 0.84; // cube footprint — slightly smaller than the tile to leave gaps
-const CUBE_H = TILE_H * 0.84;
-const SLAB_H = 3;             // height of days without contributions
+// Isometric projection metrics
+const ISO_W = 14.85; // horizontal pixels per grid unit (at 45° yaw)
+const ISO_D = 5.66;  // vertical pixels per grid unit (at 45° yaw)
+const FOOT = 0.42;   // half footprint of a bar in grid units (leaves a gap)
+const SLAB_H = 3;    // height of days without contributions
 const MIN_BAR = 8;
 const MAX_BAR = 72;
 const DAYS = 7;
-const MARGIN = { x: 26, top: 18, bottom: 34 };
+const TILT_RANGE = [0.3, 1.15];
+const ZOOM_RANGE = [0.45, 3];
+const DEFAULT_VIEW = { yaw: Math.PI / 4, tilt: 0.72, userZoom: 1, panX: 0, panY: 0 };
 
 const hex2rgb = (hex) => {
   const c = hex.replace('#', '');
@@ -29,19 +31,33 @@ const shade = (hex, factor) =>
     .map(v => Math.max(0, Math.min(255, Math.round(v * factor))).toString(16).padStart(2, '0'))
     .join('');
 
-// Grid-space point -> isometric screen point
-const iso = (gx, gy) => [(gx - gy) * TILE_W, (gx + gy) * TILE_H];
-
 const localeOf = (language) => (language === 'es' ? 'es-ES' : 'en-US');
+
+const clamp = (v, [lo, hi]) => Math.max(lo, Math.min(hi, v));
+
+const normAngle = (a) => {
+  while (a > Math.PI) a -= 2 * Math.PI;
+  while (a < -Math.PI) a += 2 * Math.PI;
+  return a;
+};
 
 export default function ContributionWall3D({ username, colors, muted, visible }) {
   const { t, language } = useI18n();
   const [days, setDays] = useState(null);
   const [total, setTotal] = useState(0);
   const [failed, setFailed] = useState(false);
+  const [events, setEvents] = useState({ status: 'loading', map: {}, minDay: null });
+  const [commitData, setCommitData] = useState({}); // {dateKey: {status, commits}}
+  const [selected, setSelected] = useState(null); // cube object
   const wrapRef = useRef(null);
+  const canvasRef = useRef(null);
   const tipRef = useRef(null);
 
+  const viewRef = useRef({ ...DEFAULT_VIEW, panX: 0, panY: 0 });
+  const refs = useRef({}); // shared mutable state for the render loop
+  const markRef = useRef(null); // schedules a repaint
+
+  // ---- Contribution data ----
   useEffect(() => {
     const ctrl = new AbortController();
     queueMicrotask(() => {
@@ -63,10 +79,117 @@ export default function ContributionWall3D({ username, colors, muted, visible })
     return () => ctrl.abort();
   }, [username]);
 
+  // ---- Public events (recent ~90 days, public repos only) for day details ----
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      const map = {};
+      try {
+        for (let page = 1; page <= 3; page++) {
+          const res = await fetch(
+            `https://api.github.com/users/${username}/events/public?per_page=100&page=${page}`
+          );
+          if (!res.ok) break;
+          const list = await res.json();
+          if (!Array.isArray(list) || list.length === 0) break;
+
+          for (const ev of list) {
+            const key = ev.created_at?.slice(0, 10);
+            if (!key) continue;
+            const e = (map[key] ||= {
+              prs: [],
+              issues: [],
+              other: 0,
+              nonContrib: 0,
+            });
+            const full = ev.repo?.name;
+            const repo = full?.split('/')[1] ?? full;
+
+            switch (ev.type) {
+              case 'PullRequestEvent':
+                e.prs.push({
+                  repo,
+                  action: ev.payload?.action,
+                  title: ev.payload?.pull_request?.title,
+                });
+                break;
+              case 'IssuesEvent':
+                e.issues.push({
+                  repo,
+                  action: ev.payload?.action,
+                  title: ev.payload?.issue?.title,
+                });
+                break;
+              case 'PullRequestReviewEvent':
+                e.other++;
+                break;
+              // Event types that do not count as contributions on the graph
+              // (stars, deletes, creates, comments, forks, releases, wiki…)
+              default:
+                e.nonContrib++;
+            }
+          }
+          if (list.length < 100) break;
+        }
+      } catch {
+        /* rate-limited or offline — the panel still shows the daily count */
+      }
+      if (alive) {
+        const keys = Object.keys(map).sort();
+        // minDay = bottom of the contiguous coverage window (pages come newest-first)
+        setEvents({ status: 'done', map, minDay: keys[0] ?? null });
+      }
+    })();
+    return () => {
+      alive = false;
+    };
+  }, [username]);
+
+  // Lazily search real public commits for the selected day. The Search API
+  // indexes pushes much faster than the events feed and preserves each
+  // commit's local date (with its stored UTC offset), which is exactly how
+  // the contribution graph buckets days.
+  const fetchedDays = useRef(new Set());
+  useEffect(() => {
+    if (!selected || !days?.length) return;
+    const key = selected.key;
+    if (fetchedDays.current.has(key)) return;
+    fetchedDays.current.add(key);
+
+    let alive = true;
+    queueMicrotask(() =>
+      setCommitData(d => ({ ...d, [key]: { status: 'loading', commits: [] } }))
+    );
+
+    const t0 = Date.parse(`${key}T00:00:00Z`);
+    const fmt = t => new Date(t).toISOString().slice(0, 10);
+    const range = `${fmt(t0 - 864e5)}..${fmt(t0 + 864e5)}`; // cover every UTC offset
+
+    fetch(
+      `https://api.github.com/search/commits?q=author:${username}+committer-date:${range}&per_page=100`
+    )
+      .then(res => (res.ok ? res.json() : Promise.reject(new Error(String(res.status)))))
+      .then(data => {
+        if (!alive) return;
+        const commits = (Array.isArray(data.items) ? data.items : [])
+          .filter(c => c.commit?.committer?.date?.slice(0, 10) === key)
+          .map(c => ({ repo: c.repository?.name }));
+        setCommitData(d => ({ ...d, [key]: { status: 'done', commits } }));
+      })
+      .catch(() => {
+        fetchedDays.current.delete(key); // allow retry on the next click
+        if (alive) setCommitData(d => ({ ...d, [key]: { status: 'error', commits: [] } }));
+      });
+
+    return () => {
+      alive = false;
+    };
+  }, [selected, days, username]);
+
   const model = useMemo(() => {
     if (!days?.length) return null;
 
-    const locale = language === 'es' ? 'es-ES' : 'en-US';
+    const locale = localeOf(language);
     const padStart = new Date(`${days[0].date}T00:00:00`).getDay();
     const weeks = Math.ceil((padStart + days.length) / DAYS);
     const maxCount = Math.max(1, ...days.map(d => d.count));
@@ -103,21 +226,297 @@ export default function ContributionWall3D({ username, colors, muted, visible })
       }
     });
 
-    // Painter's algorithm: draw back rows first so front cubes occlude correctly
-    cubes.sort((a, b) => a.x + a.y - (b.x + b.y));
-
-    return { cubes, months, weeks, locale };
+    return { cubes, months, weeks };
   }, [days, colors, language]);
 
-  const cubesJsx = useMemo(() => {
-    if (!model) return null;
+  // Sync render-loop state
+  useEffect(() => {
+    const R = refs.current;
+    R.model = model;
+    R.colors = colors;
+    R.muted = muted;
+    R.lang = language;
+    markRef.current?.();
+  }, [model, colors, muted, language]);
 
-    // Tooltip is updated via ref (no re-render) so hovering stays cheap
+  useEffect(() => {
+    refs.current.selected = selected?.key ?? null;
+    markRef.current?.();
+  }, [selected]);
+
+  // Reveal animation starts when the wall is on screen and data is ready
+  useEffect(() => {
+    const R = refs.current;
+    R.visible = visible;
+    if (visible && model && R.animStart == null) {
+      R.animStart = performance.now();
+    }
+    markRef.current?.();
+  }, [visible, model]);
+
+  // ---- Canvas render + interaction ----
+  useEffect(() => {
+    const wrap = wrapRef.current;
+    const canvas = canvasRef.current;
+    if (!wrap || !canvas) return;
+    const ctx = canvas.getContext('2d');
+    const R = refs.current;
+    const view = viewRef.current;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    let raf = 0;
+    const mark = () => {
+      if (!raf) raf = requestAnimationFrame(frame);
+    };
+    markRef.current = mark;
+
+    const resize = () => {
+      const w = wrap.clientWidth;
+      const h = 460;
+      canvas.style.width = `${w}px`;
+      canvas.style.height = `${h}px`;
+      canvas.width = Math.max(1, Math.round(w * dpr));
+      canvas.height = Math.max(1, Math.round(h * dpr));
+      R.cssW = w;
+      R.cssH = h;
+      R.base = null; // refit on next draw
+      mark();
+    };
+    const ro = new ResizeObserver(resize);
+    ro.observe(wrap);
+    resize();
+
+    // Projection: grid point -> screen point (rotation around the grid center)
+    const proj = (gx, gy, z) => {
+      const m = R.model;
+      const gcx = (m?.weeks ?? 53) / 2;
+      const gcy = DAYS / 2;
+      const dx = gx - gcx;
+      const dy = gy - gcy;
+      const cos = Math.cos(view.yaw);
+      const sin = Math.sin(view.yaw);
+      const rx = dx * cos - dy * sin;
+      const ry = dx * sin + dy * cos;
+      const s = R.base * view.userZoom;
+      return [
+        R.cssW / 2 + rx * ISO_W * s + view.panX,
+        R.cssH * 0.58 + ry * ISO_D * view.tilt * s - z * s + view.panY,
+      ];
+    };
+
+    const fitBase = (m, w, h) => {
+      const gcx = m.weeks / 2;
+      const gcy = DAYS / 2;
+      const cs = Math.cos(Math.PI / 4);
+      const sn = Math.sin(Math.PI / 4);
+      const pts = [
+        [-1, -1, 0],
+        [m.weeks, -1, 0],
+        [m.weeks, DAYS, 0],
+        [-1, DAYS, 0],
+        [gcx, gcy, MAX_BAR],
+        [gcx, gcy, -6],
+      ].map(([gx, gy, z]) => {
+        const rx = (gx - gcx) * cs - (gy - gcy) * sn;
+        const ry = (gx - gcx) * sn + (gy - gcy) * cs;
+        return [rx * ISO_W, ry * ISO_D * 0.72 - z];
+      });
+      const xs = pts.map(p => p[0]);
+      const ys = pts.map(p => p[1]);
+      const extW = Math.max(...xs) - Math.min(...xs);
+      const extH = Math.max(...ys) - Math.min(...ys) + 44; // room for labels + footer hint
+      return Math.min((w - 40) / extW, (h - 40) / extH);
+    };
+
+    const fillQuad = (pts, color) => {
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0], pts[0][1]);
+      for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+      ctx.closePath();
+      ctx.fillStyle = color;
+      ctx.fill();
+    };
+
+    const strokeQuad = (pts, color, width) => {
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0], pts[0][1]);
+      for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+      ctx.closePath();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.stroke();
+    };
+
+    // Visible faces of a cube: top + the two side faces facing the camera
+    const cubeFaces = (c, hh) => {
+      const f = FOOT;
+      const x0 = c.x - f, x1 = c.x + f, y0 = c.y - f, y1 = c.y + f;
+      const A = proj(x0, y0, hh), B = proj(x1, y0, hh);
+      const C = proj(x1, y1, hh), D = proj(x0, y1, hh);
+      const A0 = proj(x0, y0, 0), B0 = proj(x1, y0, 0);
+      const C0 = proj(x1, y1, 0), D0 = proj(x0, y1, 0);
+      const xDir = Math.sin(view.yaw) >= 0 ? 1 : -1;
+      const yDir = Math.cos(view.yaw) >= 0 ? 1 : -1;
+      return {
+        xFace: xDir > 0 ? [B, C, C0, B0] : [A, D, D0, A0],
+        yFace: yDir > 0 ? [C, D, D0, C0] : [A, B, B0, A0],
+        top: [A, B, C, D],
+      };
+    };
+
+    const drawCube = (c, hh) => {
+      const base = R.colors[c.level];
+      const faces = cubeFaces(c, hh);
+      fillQuad(faces.xFace, shade(base, 0.5));
+      fillQuad(faces.yFace, shade(base, 0.72));
+      fillQuad(faces.top, shade(base, 1.08));
+      if (R.hover === c.key) {
+        ctx.globalAlpha = 0.22;
+        fillQuad(faces.xFace, '#ffffff');
+        fillQuad(faces.yFace, '#ffffff');
+        fillQuad(faces.top, '#ffffff');
+        ctx.globalAlpha = 1;
+      }
+      if (R.selected === c.key) {
+        const lw = 1.6;
+        strokeQuad(faces.xFace, R.colors[3], lw);
+        strokeQuad(faces.yFace, R.colors[3], lw);
+        strokeQuad(faces.top, R.colors[3], lw);
+      }
+    };
+
+    const inQuad = (px, py, q) => {
+      let sign = 0;
+      for (let i = 0; i < 4; i++) {
+        const a = q[i];
+        const b = q[(i + 1) % 4];
+        const cr = (b[0] - a[0]) * (py - a[1]) - (b[1] - a[1]) * (px - a[0]);
+        if (cr !== 0) {
+          const s = cr > 0 ? 1 : -1;
+          if (sign === 0) sign = s;
+          else if (s !== sign) return false;
+        }
+      }
+      return true;
+    };
+
+    const hitTest = (px, py) => {
+      if (!R.visible) return null;
+      const sorted = R.sorted;
+      if (!sorted) return null;
+      for (let i = sorted.length - 1; i >= 0; i--) {
+        const c = sorted[i];
+        const faces = cubeFaces(c, c.hh ?? c.h);
+        if (inQuad(px, py, faces.top) || inQuad(px, py, faces.xFace) || inQuad(px, py, faces.yFace)) {
+          return c;
+        }
+      }
+      return null;
+    };
+
+    const draw = () => {
+      const w = R.cssW;
+      const h = R.cssH;
+      if (!w || !h) return;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+      const m = R.model;
+      if (!m) return;
+      if (!R.base) R.base = fitBase(m, w, h);
+
+      const now = performance.now();
+
+      // View-reset tween
+      if (R.tween) {
+        const tw = R.tween;
+        const p = Math.min(1, (now - tw.t0) / tw.dur);
+        const e = 1 - Math.pow(1 - p, 3);
+        view.yaw = tw.from.yaw + normAngle(tw.to.yaw - tw.from.yaw) * e;
+        view.tilt = tw.from.tilt + (tw.to.tilt - tw.from.tilt) * e;
+        view.userZoom = tw.from.userZoom + (tw.to.userZoom - tw.from.userZoom) * e;
+        view.panX = tw.from.panX + (tw.to.panX - tw.from.panX) * e;
+        view.panY = tw.from.panY + (tw.to.panY - tw.from.panY) * e;
+        if (p >= 1) R.tween = null;
+      }
+
+      const cos = Math.cos(view.yaw);
+      const sin = Math.sin(view.yaw);
+
+      // Ground slab
+      const gp = [
+        proj(-1, -1, 0),
+        proj(m.weeks, -1, 0),
+        proj(m.weeks, DAYS, 0),
+        proj(-1, DAYS, 0),
+      ];
+      ctx.globalAlpha = 0.08;
+      fillQuad(gp, R.muted);
+      ctx.globalAlpha = 0.2;
+      strokeQuad(gp, R.muted, 1);
+      ctx.globalAlpha = 1;
+
+      // Painter's order by depth along the view direction
+      const sorted = m.cubes
+        .slice()
+        .sort((a, b) => a.x * sin + a.y * cos - (b.x * sin + b.y * cos));
+      R.sorted = sorted;
+
+      let animating = false;
+      if (R.visible) {
+        for (const c of sorted) {
+          let k = 1;
+          if (R.animStart != null) {
+            const p = Math.min(1, Math.max(0, (now - R.animStart - (c.x * 30 + c.y * 10)) / 550));
+            k = 1 - Math.pow(1 - p, 3);
+            if (p < 1) animating = true;
+          }
+          c.hh = c.h * k;
+          drawCube(c, c.hh);
+        }
+      }
+      R.animating = animating;
+
+      // Month labels on the long edge facing the camera
+      if (Math.abs(cos) >= 0.35) {
+        const edge = cos >= 0 ? DAYS + 0.9 : -0.9;
+        ctx.font = '600 11px Inter, sans-serif';
+        ctx.fillStyle = R.muted;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        for (const mo of m.months) {
+          const p = proj(mo.x, edge, 0);
+          ctx.fillText(mo.label, p[0], p[1] + 10);
+        }
+      }
+    };
+
+    function frame() {
+      raf = 0;
+      draw();
+      if (R.animating || R.tween) mark();
+    }
+
+    // ---- Interaction ----
+    const pointers = new Map();
+    let dragMoved = 0;
+    let downAt = 0;
+    let panMode = false;
+    let pinchPrev = null;
+
+    const pinchInfo = () => {
+      const [a, b] = [...pointers.values()];
+      return {
+        d: Math.hypot(a.x - b.x, a.y - b.y),
+        cx: (a.x + b.x) / 2,
+        cy: (a.y + b.y) / 2,
+      };
+    };
+
     const showTip = (e, c) => {
       const el = tipRef.current;
-      const rect = wrapRef.current?.getBoundingClientRect();
-      if (!el || !rect) return;
-      el.textContent = `${c.count} ${language === 'es' ? 'contribuciones' : 'contributions'} · ${c.date.toLocaleDateString(model.locale, { day: 'numeric', month: 'short', year: 'numeric' })}`;
+      const rect = wrap.getBoundingClientRect();
+      if (!el) return;
+      el.textContent = `${c.count} ${R.lang === 'es' ? 'contribuciones' : 'contributions'} · ${c.date.toLocaleDateString(localeOf(R.lang), { day: 'numeric', month: 'short', year: 'numeric' })}`;
       el.style.left = `${e.clientX - rect.left}px`;
       el.style.top = `${e.clientY - rect.top - 8}px`;
       el.style.opacity = '1';
@@ -126,99 +525,166 @@ export default function ContributionWall3D({ username, colors, muted, visible })
       if (tipRef.current) tipRef.current.style.opacity = '0';
     };
 
-    return model.cubes.map(c => {
-      const cx = (c.x - c.y) * TILE_W;
-      const cy = (c.x + c.y) * TILE_H;
-      const base = colors[c.level];
+    const onDown = e => {
+      canvas.setPointerCapture(e.pointerId);
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pointers.size === 1) {
+        dragMoved = 0;
+        downAt = performance.now();
+        panMode = e.shiftKey || e.button === 1;
+      }
+      if (pointers.size === 2) pinchPrev = pinchInfo();
+      canvas.style.cursor = 'grabbing';
+      hideTip();
+    };
 
-      const topPts = `${cx},${cy - CUBE_H - c.h} ${cx + CUBE_W},${cy - c.h} ${cx},${cy + CUBE_H - c.h} ${cx - CUBE_W},${cy - c.h}`;
-      const leftPts = `${cx},${cy + CUBE_H - c.h} ${cx - CUBE_W},${cy - c.h} ${cx - CUBE_W},${cy} ${cx},${cy + CUBE_H}`;
-      const rightPts = `${cx + CUBE_W},${cy - c.h} ${cx},${cy + CUBE_H - c.h} ${cx},${cy + CUBE_H} ${cx + CUBE_W},${cy}`;
+    const onMove = e => {
+      const p = pointers.get(e.pointerId);
+      if (p) {
+        const dx = e.clientX - p.x;
+        const dy = e.clientY - p.y;
+        p.x = e.clientX;
+        p.y = e.clientY;
+        dragMoved += Math.abs(dx) + Math.abs(dy);
+        if (pointers.size === 1) {
+          if (panMode) {
+            view.panX += dx;
+            view.panY += dy;
+          } else {
+            view.yaw += dx * 0.007;
+            view.tilt = clamp(view.tilt + dy * 0.005, TILT_RANGE);
+          }
+          R.tween = null;
+          mark();
+        } else if (pointers.size === 2 && pinchPrev) {
+          const cur = pinchInfo();
+          view.userZoom = clamp(view.userZoom * (cur.d / pinchPrev.d), ZOOM_RANGE);
+          view.panX += cur.cx - pinchPrev.cx;
+          view.panY += cur.cy - pinchPrev.cy;
+          pinchPrev = cur;
+          R.tween = null;
+          mark();
+        }
+        return;
+      }
 
-      return (
-        <g
-          key={c.key}
-          className={visible ? 'cw3d-cube' : 'cw3d-hidden'}
-          style={{ '--d': `${c.x * 30 + c.y * 10}ms` }}
-          onMouseEnter={e => showTip(e, c)}
-          onMouseMove={e => showTip(e, c)}
-          onMouseLeave={hideTip}
-        >
-          <title>{`${c.date.toLocaleDateString(model.locale, { day: 'numeric', month: 'short', year: 'numeric' })}: ${c.count}`}</title>
-          <polygon points={leftPts} fill={shade(base, 0.72)} />
-          <polygon points={rightPts} fill={shade(base, 0.5)} />
-          <polygon points={topPts} fill={shade(base, 1.08)} />
-        </g>
-      );
-    });
-  }, [model, colors, visible, language]);
+      // Hover (no button pressed)
+      const rect = canvas.getBoundingClientRect();
+      const hit = hitTest(e.clientX - rect.left, e.clientY - rect.top);
+      const key = hit?.key ?? null;
+      if (key !== (R.hover ?? null)) {
+        R.hover = key;
+        canvas.style.cursor = hit ? 'pointer' : 'grab';
+        mark();
+      }
+      if (hit) showTip(e, hit);
+      else hideTip();
+    };
 
-  if (failed) {
-    return (
-      <div className="min-w-[720px] h-[280px] flex items-center justify-center text-muted text-sm">
-        {t('github.wallError')}
-      </div>
-    );
-  }
+    const onUp = e => {
+      pointers.delete(e.pointerId);
+      if (pointers.size < 2) pinchPrev = null;
+      if (pointers.size === 0) {
+        canvas.style.cursor = 'grab';
+        if (dragMoved < 6 && performance.now() - downAt < 500) {
+          const rect = canvas.getBoundingClientRect();
+          const hit = hitTest(e.clientX - rect.left, e.clientY - rect.top);
+          setSelected(hit ?? null);
+        }
+      }
+    };
 
-  if (!model) {
-    return (
-      <div className="min-w-[720px] h-[380px] flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-accent"></div>
-      </div>
-    );
-  }
+    const onLeave = () => {
+      R.hover = null;
+      hideTip();
+      mark();
+    };
 
-  // Ground slab (parallelogram padded half a tile around the grid)
-  const ground = [
-    iso(-1, -1),
-    iso(model.weeks, -1),
-    iso(model.weeks, DAYS),
-    iso(-1, DAYS),
-  ].map(p => p.join(',')).join(' ');
+    const onWheel = e => {
+      e.preventDefault();
+      view.userZoom = clamp(view.userZoom * Math.exp(-e.deltaY * 0.0012), ZOOM_RANGE);
+      R.tween = null;
+      mark();
+    };
 
-  const minX = -8 * TILE_W;
-  const maxX = (model.weeks + 1) * TILE_W;
-  const maxY = (model.weeks + DAYS) * TILE_H;
-  const viewBox = `${minX - MARGIN.x} ${-MAX_BAR - MARGIN.top} ${maxX - minX + MARGIN.x * 2} ${maxY + MAX_BAR + MARGIN.top + MARGIN.bottom}`;
+    const onDblClick = () => {
+      R.tween = {
+        t0: performance.now(),
+        dur: 400,
+        from: {
+          yaw: view.yaw,
+          tilt: view.tilt,
+          userZoom: view.userZoom,
+          panX: view.panX,
+          panY: view.panY,
+        },
+        to: { ...DEFAULT_VIEW },
+      };
+      mark();
+    };
+
+    canvas.addEventListener('pointerdown', onDown);
+    canvas.addEventListener('pointermove', onMove);
+    canvas.addEventListener('pointerup', onUp);
+    canvas.addEventListener('pointercancel', onUp);
+    canvas.addEventListener('pointerleave', onLeave);
+    canvas.addEventListener('wheel', onWheel, { passive: false });
+    canvas.addEventListener('dblclick', onDblClick);
+
+    return () => {
+      ro.disconnect();
+      if (raf) cancelAnimationFrame(raf);
+      canvas.removeEventListener('pointerdown', onDown);
+      canvas.removeEventListener('pointermove', onMove);
+      canvas.removeEventListener('pointerup', onUp);
+      canvas.removeEventListener('pointercancel', onUp);
+      canvas.removeEventListener('pointerleave', onLeave);
+      canvas.removeEventListener('wheel', onWheel);
+      canvas.removeEventListener('dblclick', onDblClick);
+    };
+  }, []);
+
+  const selEvents = selected ? events.map[selected.key] : null;
+  const selCommits = selected ? commitData[selected.key] : null;
+  const contribsLabel = language === 'es' ? 'contribuciones' : 'contributions';
+
+  // Public accounting for the day: commits (search API) + PRs/issues/reviews
+  // (events feed). The remainder is what GitHub would label "private".
+  const pubCommits = selCommits?.commits ?? [];
+  const commitGroups = Object.entries(
+    pubCommits.reduce((acc, c) => {
+      acc[c.repo] = (acc[c.repo] ?? 0) + 1;
+      return acc;
+    }, {})
+  ).sort((a, b) => b[1] - a[1]);
+  const publicCount =
+    pubCommits.length +
+    (selEvents?.prs.length ?? 0) +
+    (selEvents?.issues.length ?? 0) +
+    (selEvents?.other ?? 0);
+  const detailDone = events.status === 'done' && selCommits?.status === 'done';
+  const insideWindow =
+    selected != null && events.minDay != null && selected.key >= events.minDay;
+  const unaccounted =
+    detailDone && publicCount > 0 ? Math.max(0, selected.count - publicCount) : 0;
 
   return (
     <div ref={wrapRef} className="relative min-w-[720px] max-w-5xl mx-auto">
-      <svg
-        viewBox={viewBox}
-        className="w-full h-auto block"
-        role="img"
-        aria-label={`${total} ${t('github.lastYear')}`}
-      >
-        <polygon
-          points={ground}
-          fill={muted}
-          fillOpacity="0.08"
-          stroke={muted}
-          strokeOpacity="0.18"
-          strokeWidth="1"
-          strokeLinejoin="round"
-        />
+      <canvas ref={canvasRef} className="block w-full" style={{ touchAction: 'none', cursor: 'grab' }} />
 
-        {cubesJsx}
+      {/* Loading / error overlays — the canvas stays mounted so its setup effect always runs */}
+      {!model && !failed && (
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-accent"></div>
+        </div>
+      )}
+      {failed && (
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center text-muted text-sm">
+          {t('github.wallError')}
+        </div>
+      )}
 
-        {model.months.map(m => {
-          const [lx, ly] = iso(m.x, DAYS - 0.5);
-          return (
-            <text
-              key={`${m.label}-${m.x}`}
-              x={lx}
-              y={ly + 16}
-              textAnchor="middle"
-              fontSize="11"
-              fill={muted}
-            >
-              {m.label}
-            </text>
-          );
-        })}
-      </svg>
-
+      {/* Hover tooltip */}
       <div
         ref={tipRef}
         className="pointer-events-none absolute z-20 -translate-x-1/2 -translate-y-full px-2.5 py-1 rounded-lg text-xs font-semibold whitespace-nowrap opacity-0"
@@ -231,23 +697,131 @@ export default function ContributionWall3D({ username, colors, muted, visible })
         }}
       />
 
-      <div className="flex items-center justify-between gap-4 px-2 mt-1 text-xs">
-        <span className="text-muted">
-          <span className="font-bold text-foreground">{total.toLocaleString(localeOf(language))}</span>{' '}
-          {t('github.lastYear')}
-        </span>
-        <span className="flex items-center gap-1.5 text-muted">
-          {t('github.less')}
-          {colors.map(c => (
-            <span
-              key={c}
-              className="inline-block w-[11px] h-[11px] rounded-[3px]"
-              style={{ backgroundColor: c }}
-            />
-          ))}
-          {t('github.more')}
-        </span>
-      </div>
+      {/* Day detail panel */}
+      {selected && (
+        <div className="absolute top-3 right-3 z-30 w-[290px] max-w-[82%] animate-fadeInScale rounded-2xl border border-black/10 bg-primary/95 backdrop-blur-md p-5 shadow-2xl">
+          <div className="flex items-start justify-between gap-3">
+            <div className="min-w-0">
+              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-muted">
+                {selected.date.toLocaleDateString(localeOf(language), {
+                  weekday: 'long',
+                  day: 'numeric',
+                  month: 'long',
+                  year: 'numeric',
+                })}
+              </p>
+              <p className="mt-1 text-3xl font-black text-foreground leading-none">
+                {selected.count}{' '}
+                <span className="text-sm font-bold text-muted">{contribsLabel}</span>
+              </p>
+            </div>
+            <button
+              onClick={() => setSelected(null)}
+              className="shrink-0 rounded-lg p-1.5 text-muted hover:bg-black/5 hover:text-foreground transition-colors"
+              aria-label="Close"
+            >
+              <FaTimes size={13} />
+            </button>
+          </div>
+
+          <div className="mt-4 max-h-[280px] overflow-y-auto space-y-3 pr-1 text-xs">
+            {(!selCommits || selCommits.status === 'loading') && (
+              <p className="text-muted">{t('github.loadingActivity')}</p>
+            )}
+            {selCommits?.status === 'error' && (
+              <p className="text-muted">{t('github.rateLimited')}</p>
+            )}
+
+            {commitGroups.length > 0 && (
+              <div>
+                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-accent mb-1.5">
+                  Commits ({pubCommits.length})
+                </p>
+                <ul className="space-y-1.5">
+                  {commitGroups.map(([repo, n]) => (
+                    <li key={repo} className="leading-snug">
+                      <span className="font-bold text-foreground">{repo}</span>
+                      <span className="text-muted">
+                        {' '}— {n} commit{n !== 1 ? 's' : ''}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {selEvents?.prs.length > 0 && (
+              <div>
+                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-accent mb-1.5">
+                  Pull Requests
+                </p>
+                <ul className="space-y-1.5">
+                  {selEvents.prs.slice(0, 4).map((p, i) => (
+                    <li key={i} className="leading-snug">
+                      <span className="font-bold text-foreground">{p.repo}</span>
+                      <span className="text-muted"> — {p.action}: {p.title}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {selEvents?.issues.length > 0 && (
+              <div>
+                <p className="text-[10px] font-black uppercase tracking-[0.2em] text-accent mb-1.5">
+                  Issues
+                </p>
+                <ul className="space-y-1.5">
+                  {selEvents.issues.slice(0, 4).map((p, i) => (
+                    <li key={i} className="leading-snug">
+                      <span className="font-bold text-foreground">{p.repo}</span>
+                      <span className="text-muted"> — {p.action}: {p.title}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {selEvents?.other > 0 && (
+              <p className="text-muted">
+                {t('github.moreEvents').replace('{n}', selEvents.other)}
+              </p>
+            )}
+
+            {detailDone && publicCount === 0 && (
+              <p className="text-muted leading-relaxed">
+                {insideWindow ? t('github.privateOnly') : t('github.noPublicDetail')}
+              </p>
+            )}
+            {unaccounted > 0 && (
+              <p className="rounded-lg bg-black/5 px-2.5 py-1.5 text-muted italic">
+                {t(insideWindow ? 'github.privateMore' : 'github.privateUncertain').replace('{n}', unaccounted)}
+              </p>
+            )}
+          </div>
+        </div>
+      )}
+
+      {model && (
+        <div className="flex items-center justify-between gap-4 px-2 mt-1 text-xs">
+          <span className="text-muted">
+            <span className="font-bold text-foreground">{total.toLocaleString(localeOf(language))}</span>{' '}
+            {t('github.lastYear')}
+          </span>
+          <span className="hidden sm:block text-muted/70 text-[11px]">{t('github.hint')}</span>
+          <span className="flex items-center gap-1.5 text-muted">
+            {t('github.less')}
+            {colors.map(c => (
+              <span
+                key={c}
+                className="inline-block w-[11px] h-[11px] rounded-[3px]"
+                style={{ backgroundColor: c }}
+              />
+            ))}
+            {t('github.more')}
+          </span>
+        </div>
+      )}
     </div>
   );
 }

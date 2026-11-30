@@ -3,6 +3,17 @@
 // ============================================================================
 import { processImagePaths } from '@/utils/paths';
 import { EXPERIENCE_IMAGES } from '@/data/config';
+import logoGdg from '@/assets/brands/google-developers.svg';
+import logoGemini from '@/assets/brands/gemini.svg';
+import logoMxtw from '@/assets/brands/mxtw.svg';
+import logoSac from '@/assets/brands/sac-github-course.png';
+import logoAws from '@/assets/brands/aws.svg';
+import logoUaq from '@/assets/brands/uaq.svg';
+import logoFigma from '@/assets/brands/figma.svg';
+import logoDevin from '@/assets/brands/devin.svg';
+import logoNasa from '@/assets/brands/nasa.png';
+import logoClaude from '@/assets/brands/claude.svg';
+import logoColgate from '@/assets/brands/colgate-palmolive.png';
 // Este archivo contiene todas las experiencias (viajes, hackathones, conferencias, 
 // voluntariados, etc.) que se mostrarán en la sección "Experiencias" del portafolio.
 //
@@ -108,6 +119,7 @@ import { EXPERIENCE_IMAGES } from '@/data/config';
 const experiencesDataRaw = [
   {
     id: 'cdmx-tech-week-2025',
+    logo: logoMxtw,
     
     title: {
       es: 'CDMX Tech Week',
@@ -169,6 +181,7 @@ const experiencesDataRaw = [
   
   {
     id: 'gdg-queretaro-devfest-2025',
+    logo: logoGdg,
     
     title: {
       es: 'GDG Qro',
@@ -228,6 +241,7 @@ const experiencesDataRaw = [
 
   {
     id: 'google-build-with-ai-2026',
+    logo: logoGemini,
     
     title: {
       es: 'Google Build with AI',
@@ -293,6 +307,7 @@ const experiencesDataRaw = [
 
   {
     id: 'sac-git-github-course-2026',
+    logo: logoSac,
     
     title: {
       es: 'Git & GitHub',
@@ -354,6 +369,7 @@ const experiencesDataRaw = [
 
   {
     id: 'aws-summit-2026',
+    logo: logoAws,
     
     title: {
       es: 'AWS Summit',
@@ -409,6 +425,7 @@ const experiencesDataRaw = [
   
   {
     id: 'college',
+    logo: logoUaq,
     title: { es: 'Universidad', en: 'College' },
     date: { es: '2022 - 2026', en: '2022 - 2026' },
     location: { es: 'Querétaro, México', en: 'Querétaro, Mexico' },
@@ -426,6 +443,7 @@ const experiencesDataRaw = [
 
   {
     id: 'friends-of-figma',
+    logo: logoFigma,
     title: { es: 'Friends of Figma', en: 'Friends of Figma' },
     date: { es: '2025 - Presente', en: '2025 - Present' },
     location: { es: 'Querétaro, México', en: 'Querétaro, Mexico' },
@@ -443,6 +461,7 @@ const experiencesDataRaw = [
 
   {
     id: 'devin-qro-2026',
+    logo: logoDevin,
 
     title: {
       es: 'Devin Workshop',
@@ -494,6 +513,7 @@ const experiencesDataRaw = [
 
   {
     id: 'nasa-space-apps-2026',
+    logo: logoNasa,
 
     title: {
       es: 'NASA Space Apps Challenge',
@@ -547,6 +567,7 @@ const experiencesDataRaw = [
 
   {
     id: 'claude-aerospace-2026',
+    logo: logoClaude,
 
     title: {
       es: 'Claude for Aerospace',
@@ -598,6 +619,7 @@ const experiencesDataRaw = [
 
   {
     id: 'colgate',
+    logo: logoColgate,
 
     title: {
       es: 'Colgate-Palmolive',

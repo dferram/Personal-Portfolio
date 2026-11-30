@@ -2,8 +2,7 @@ import { motion } from 'framer-motion';
 import { useI18n } from '@/i18n/I18nProvider';
 import { getImagePath } from '@/utils/paths';
 import { colpalProjects } from '@/data/colpalProjects';
-import { useRef } from 'react';
-import { FaArrowLeft, FaArrowRight, FaStar } from 'react-icons/fa';
+import { FaStar } from 'react-icons/fa';
 import { SiJavascript, SiGoogleappsscript, SiGooglesheets, SiSap } from 'react-icons/si';
 import { TbSql } from 'react-icons/tb';
 
@@ -25,19 +24,6 @@ const STACK = [
 export default function CurrentRole() {
   const { language } = useI18n();
   const isEs = language === 'es';
-  const carouselRef = useRef(null);
-
-  const scrollLeft = () => {
-    if (carouselRef.current) {
-      carouselRef.current.scrollBy({ left: -370, behavior: 'smooth' });
-    }
-  };
-
-  const scrollRight = () => {
-    if (carouselRef.current) {
-      carouselRef.current.scrollBy({ left: 370, behavior: 'smooth' });
-    }
-  };
 
   const tagline     = isEs ? 'Empleo actual' : 'Current position';
   const roleLabel   = isEs ? 'Cargo' : 'Role';
@@ -46,8 +32,8 @@ export default function CurrentRole() {
   const period      = isEs ? 'Junio 2026 — Presente' : 'June 2026 — Present';
 
   const description = isEs
-    ? 'Trabajando en el área de compras de la división Oral Care con manejo de datos masivos: construyo pipelines y reportes conectando Snowflake/SQL con Domo para visualización, y automatizo flujos de trabajo de procurement con JavaScript y Google Sheets.'
-    : 'Working in the procurement area of the Oral Care division handling large-scale data: building pipelines and reports connecting Snowflake/SQL with Domo for visualization, and automating procurement workflows with JavaScript and Google Sheets.';
+    ? 'Data analyst de Procurement en la planta Mission Hills (MX11) de Oral Care. Diseño y construyo las herramientas internas del equipo de extremo a extremo — apps web serverless sobre Google Apps Script + Vue (PMO de proyectos, hub de evaluación de proveedores, dashboard de no conformidades, trackers de certificaciones) — y pipelines que conectan Snowflake/SQL con Domo para reportería.'
+    : 'Procurement data analyst at the Mission Hills (MX11) Oral Care plant. I design and ship the team\u2019s internal tooling end to end — serverless web apps on Google Apps Script + Vue (project PMO, supplier evaluation hub, non-conformance dashboard, certification trackers) — plus data pipelines connecting Snowflake/SQL with Domo for reporting.';
 
   const stackLabel = isEs ? 'Stack en uso' : 'Stack in use';
 
@@ -164,80 +150,79 @@ export default function CurrentRole() {
           </div>
         </motion.div>
 
-        {/* Horizontal Slider for Projects */}
-        <motion.div 
+        {/* Projects grid */}
+        <motion.div
           className="mt-20 w-full"
           {...fadeUp(0.2)}
         >
-          <div className="flex items-center justify-between mb-8">
-            <div className="flex items-center gap-4">
-              <div className="h-2 w-12 rounded-full bg-accent" />
-              <h3 className="text-2xl font-black uppercase tracking-tight text-foreground">
-                {isEs ? 'Proyectos Destacados' : 'Featured Projects'}
-              </h3>
-            </div>
+          <div className="flex items-center gap-4 mb-8">
+            <div className="h-2 w-12 rounded-full bg-accent" />
+            <h3 className="text-2xl font-black uppercase tracking-tight text-foreground">
+              {isEs ? 'Proyectos Destacados' : 'Featured Projects'}
+            </h3>
           </div>
 
-          {/* Carousel container */}
-          <div className="relative w-full group">
-            <div 
-              ref={carouselRef}
-              className="flex overflow-x-auto snap-x snap-mandatory gap-6 pb-8 scrollbar-hide px-4 md:px-0"
-            >
-              {projects.map((project) => (
-                <div 
-                  key={project.id}
-                  className="snap-center shrink-0 w-[85vw] md:w-[350px] h-full bg-white rounded-3xl shadow-[0_8px_30px_rgba(0,0,0,0.06)] border border-gray-100 overflow-hidden flex flex-col"
-                >
-                  {/* Top Banner (White with Colgate brand logo) */}
-                  <div className="h-32 bg-white border-b border-gray-100 relative p-5 flex flex-col justify-between overflow-hidden">
-                     {project.featured && (
-                       <div className="absolute top-4 right-4 z-10 bg-yellow-500/90 backdrop-blur-md rounded-full p-1.5 flex items-center justify-center shadow-lg border border-yellow-400 text-white" title={isEs ? 'Proyecto Destacado' : 'Featured Project'}>
-                         <FaStar className="w-4 h-4 text-white" />
-                       </div>
-                     )}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {projects.map((project, i) => (
+              <motion.article
+                key={project.id}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: '-40px' }}
+                transition={{ duration: 0.5, ease: 'easeOut', delay: (i % 3) * 0.08 }}
+                className="group relative flex flex-col rounded-3xl border border-black/10 bg-primary-dark/60 backdrop-blur-sm p-6 overflow-hidden transition-all duration-300 hover:border-accent/50 hover:shadow-clean-lg hover:-translate-y-1"
+              >
+                {/* Top line accent */}
+                <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent" />
 
-                     <img
-                        src={getImagePath('/work/colgate-palmolive.png')} 
-                        alt="Colgate-Palmolive" 
-                        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-20 w-auto object-contain opacity-90 z-0" 
-                     />
-                  </div>
-
-                  {/* Bottom Content */}
-                  <div className="p-6 flex flex-col flex-1 bg-white">
-                    <h4 className="text-xl font-bold text-gray-900 mb-3 leading-snug">
-                      {project.title}
-                    </h4>
-                    
-                    <p className="text-sm text-gray-600 leading-relaxed flex-1">
-                      {project.description}
-                    </p>
-                  </div>
+                <div className="flex items-start justify-between gap-3 mb-3">
+                  <h4 className="text-lg font-black text-foreground leading-snug">
+                    {project.title}
+                  </h4>
+                  {project.featured && (
+                    <span
+                      className="shrink-0 rounded-full border border-accent/30 bg-accent/10 p-1.5 text-accent"
+                      title={isEs ? 'Proyecto Destacado' : 'Featured Project'}
+                    >
+                      <FaStar className="w-3 h-3" />
+                    </span>
+                  )}
                 </div>
-              ))}
-            </div>
 
-            {/* Navigation Arrows */}
-            <div className="absolute top-[40%] -left-6 md:-left-4 -translate-y-1/2 z-20">
-              <button 
-                onClick={scrollLeft}
-                className="btn-glass w-12 h-12 flex items-center justify-center opacity-0 group-hover:opacity-100 shadow-lg"
-                aria-label="Scroll left"
-              >
-                <FaArrowLeft />
-              </button>
-            </div>
-            
-            <div className="absolute top-[40%] -right-6 md:-right-4 -translate-y-1/2 z-20">
-              <button 
-                onClick={scrollRight}
-                className="btn-glass w-12 h-12 flex items-center justify-center opacity-0 group-hover:opacity-100 shadow-lg"
-                aria-label="Scroll right"
-              >
-                <FaArrowRight />
-              </button>
-            </div>
+                <p className="text-sm text-muted leading-relaxed">
+                  {project.description}
+                </p>
+
+                <ul className="mt-3 space-y-1.5 flex-1">
+                  {project.highlights?.map((item) => (
+                    <li key={item} className="flex items-start gap-2 text-[13px] text-muted leading-snug">
+                      <span className="mt-[5px] h-1.5 w-1.5 rounded-full bg-accent shrink-0" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+
+                {/* Footer — plant seal + status */}
+                <div className="mt-5 pt-4 border-t border-black/10 flex items-center justify-between gap-2 flex-wrap">
+                  <span
+                    className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.14em] text-muted"
+                    title={isEs ? 'Implementado en planta Mission Hills (MX11), México' : 'Implemented at the Mission Hills (MX11) plant, Mexico'}
+                  >
+                    <img
+                      src={getImagePath('/work/mission-hills.png')}
+                      alt="Mission Hills"
+                      className="h-6 w-auto"
+                    />
+                    MX11 · MX
+                  </span>
+                  {project.status && (
+                    <span className="rounded-full border border-accent/25 bg-accent/5 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest text-accent">
+                      {project.status}
+                    </span>
+                  )}
+                </div>
+              </motion.article>
+            ))}
           </div>
         </motion.div>
 
