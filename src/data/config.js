@@ -68,6 +68,13 @@ export const SKILLS_ICONS = {
   figma: 'skills/figma.svg',
   googlesheets: 'skills/googlesheets.svg',
   serverless: 'skills/serverless.svg',
+  googleappsscript: 'skills/googleappsscript.svg',
+  snowflake: 'skills/snowflake.svg',
+  vite: 'skills/vite.svg',
+  gmail: 'skills/gmail.svg',
+  googledrive: 'skills/googledrive.svg',
+  archlinux: 'skills/archlinux.svg',
+  domo: 'skills/domo.svg',
 };
 
 // ----------------------------------------------------------------------------
