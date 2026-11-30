@@ -4,20 +4,22 @@ import { getImagePath } from '@/utils/paths';
 import { colpalProjects } from '@/data/colpalProjects';
 import { useRef } from 'react';
 import { FaArrowLeft, FaArrowRight, FaStar } from 'react-icons/fa';
+import { SiJavascript, SiGoogleappsscript, SiGooglesheets, SiSap } from 'react-icons/si';
+import { TbSql } from 'react-icons/tb';
 
 const fadeUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 40 },
-  whileInView: { opacity: 1, y: 0 },
+  initial: { opacity: 0 },
+  whileInView: { opacity: 1 },
   viewport: { once: true, margin: '-80px' },
-  transition: { duration: 0.65, ease: [0.25, 0.1, 0.25, 1], delay },
+  transition: { duration: 0.7, ease: 'easeOut', delay },
 });
 
 const STACK = [
-  { name: 'JavaScript', color: '#F7DF1E', dark: true },
-  { name: 'Google Apps Script', color: '#4285F4' },
-  { name: 'Google Sheets', color: '#34A853' },
-  { name: 'SQL',       color: '#F29111' },
-  { name: 'SAP',       color: '#0FAAFF' },
+  { name: 'JavaScript',        color: '#b8a900', Icon: SiJavascript },
+  { name: 'Google Apps Script', color: '#4285F4', Icon: SiGoogleappsscript },
+  { name: 'Google Sheets',     color: '#34A853', Icon: SiGooglesheets },
+  { name: 'SQL',               color: '#F29111', Icon: TbSql },
+  { name: 'SAP',               color: '#0FAAFF', Icon: SiSap },
 ];
 
 export default function CurrentRole() {
@@ -92,12 +94,12 @@ export default function CurrentRole() {
                 transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1], delay: 0.14 }}
                 className="relative"
               >
-                <div className="absolute inset-0 rounded-2xl bg-accent/10 blur-2xl scale-150" />
-                <div className="relative rounded-2xl bg-white px-8 py-6 shadow-clean-lg">
+                <div className="absolute inset-0 rounded-2xl bg-accent/20 blur-2xl scale-150" />
+                <div className="relative rounded-2xl bg-accent px-8 py-6 shadow-clean-lg">
                   <img
                     src={getImagePath('/work/colgate-palmolive.png')}
                     alt="Colgate-Palmolive"
-                    className="h-24 w-auto object-contain"
+                    className="h-24 w-auto object-contain brightness-0 invert"
                   />
                 </div>
               </motion.div>
@@ -137,24 +139,20 @@ export default function CurrentRole() {
                 <p className="text-xs font-bold uppercase tracking-[0.3em] text-muted mb-4">
                   {stackLabel}
                 </p>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-2.5">
                   {STACK.map((tool, i) => (
                     <motion.span
                       key={tool.name}
-                      initial={{ opacity: 0, scale: 0.85 }}
-                      whileInView={{ opacity: 1, scale: 1 }}
+                      initial={{ opacity: 0 }}
+                      whileInView={{ opacity: 1 }}
                       viewport={{ once: true }}
-                      transition={{ duration: 0.35, ease: [0.25, 0.1, 0.25, 1], delay: 0.34 + i * 0.06 }}
-                      className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-bold uppercase tracking-[0.15em]"
-                      style={{
-                        backgroundColor: `${tool.color}18`,
-                        border: `1px solid ${tool.color}40`,
-                        color: tool.dark ? '#b8a900' : tool.color,
-                      }}
+                      transition={{ duration: 0.4, ease: [0.25, 0.1, 0.25, 1], delay: 0.34 + i * 0.07 }}
+                      className="group inline-flex items-center gap-2.5 rounded-xl border border-black/10 bg-white px-4 py-2 text-sm font-bold text-foreground/85 shadow-sm hover:border-accent/50 hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 cursor-default"
                     >
-                      <span
-                        className="inline-block h-1.5 w-1.5 rounded-full"
-                        style={{ backgroundColor: tool.dark ? '#b8a900' : tool.color }}
+                      <tool.Icon
+                        size={16}
+                        style={{ color: tool.color }}
+                        className="shrink-0 transition-transform duration-300 group-hover:scale-110"
                       />
                       {tool.name}
                     </motion.span>
@@ -191,29 +189,19 @@ export default function CurrentRole() {
                   key={project.id}
                   className="snap-center shrink-0 w-[85vw] md:w-[350px] h-full bg-white rounded-3xl shadow-[0_8px_30px_rgba(0,0,0,0.06)] border border-gray-100 overflow-hidden flex flex-col"
                 >
-                  {/* Top Banner (Colgate Blue Gradient with Logo) */}
-                  <div className="h-32 bg-gradient-to-br from-[#003494] to-[#0047BB] relative p-5 flex flex-col justify-between overflow-hidden">
-                     <div className="flex justify-between items-start z-10 relative">
-                       <div className="bg-white/20 backdrop-blur-md rounded-full px-3 py-1 w-fit flex items-center gap-1.5 border border-white/10">
-                         <span className="text-[9px] text-white font-bold tracking-widest uppercase">
-                           {isEs ? 'Privado' : 'Private'}
-                         </span>
+                  {/* Top Banner (White with Colgate brand logo) */}
+                  <div className="h-32 bg-white border-b border-gray-100 relative p-5 flex flex-col justify-between overflow-hidden">
+                     {project.featured && (
+                       <div className="absolute top-4 right-4 z-10 bg-yellow-500/90 backdrop-blur-md rounded-full p-1.5 flex items-center justify-center shadow-lg border border-yellow-400 text-white" title={isEs ? 'Proyecto Destacado' : 'Featured Project'}>
+                         <FaStar className="w-4 h-4 text-white" />
                        </div>
-                       {project.featured && (
-                         <div className="bg-yellow-500/90 backdrop-blur-md rounded-full p-1.5 flex items-center justify-center shadow-lg border border-yellow-400 text-white" title={isEs ? 'Proyecto Destacado' : 'Featured Project'}>
-                           <FaStar className="w-4 h-4 text-white" />
-                         </div>
-                       )}
-                     </div>
-                     
-                     <img 
+                     )}
+
+                     <img
                         src={getImagePath('/work/colgate-palmolive.png')} 
                         alt="Colgate-Palmolive" 
-                        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-16 w-auto object-contain opacity-25 brightness-0 invert z-0" 
+                        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-20 w-auto object-contain opacity-90 z-0" 
                      />
-                     
-                     <div className="absolute -bottom-8 -right-8 w-32 h-32 bg-white/10 rounded-full blur-2xl" />
-                     <div className="absolute -top-10 -left-10 w-24 h-24 bg-accent/20 rounded-full blur-xl" />
                   </div>
 
                   {/* Bottom Content */}
@@ -222,18 +210,9 @@ export default function CurrentRole() {
                       {project.title}
                     </h4>
                     
-                    <p className="text-sm text-gray-600 leading-relaxed mb-8 flex-1">
+                    <p className="text-sm text-gray-600 leading-relaxed flex-1">
                       {project.description}
                     </p>
-
-                    {/* Tech Pills */}
-                    <div className="flex flex-wrap gap-2 mt-auto pt-4 border-t border-gray-100">
-                      {project.stack.map(tech => (
-                        <span key={tech} className="border border-[#0047BB]/20 text-[#0047BB] bg-[#0047BB]/5 px-3 py-1 rounded-full text-xs font-semibold">
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
                   </div>
                 </div>
               ))}

@@ -20,16 +20,10 @@ export default function CertificatesPage() {
   };
 
   const cardVariants = {
-    hidden: { opacity: 0, y: 40, scale: 0.95 },
+    hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      y: 0,
-      scale: 1,
-      transition: {
-        type: "spring",
-        stiffness: 80,
-        damping: 20,
-      },
+      transition: { duration: 0.7, ease: 'easeOut' },
     },
   };
 
@@ -44,8 +38,8 @@ export default function CertificatesPage() {
         {/* Header */}
         <header className="text-center mb-20">
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
             transition={{ duration: 0.7, ease: "easeOut" }}
           >
             <h1 className="inline-block text-4xl font-black text-foreground md:text-6xl tracking-tight">
