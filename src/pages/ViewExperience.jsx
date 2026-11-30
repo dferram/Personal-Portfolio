@@ -8,6 +8,7 @@ import { EXPERIENCES_DATA } from '@/data/experiencesData';
 import { useI18n } from '@/i18n/I18nProvider';
 import { getLocalizedValue } from '@/i18n/utils';
 import { FaChevronLeft, FaChevronRight, FaTimes } from 'react-icons/fa';
+import PageHeader from '@/components/PageHeader';
 
 export default function ViewExperience() {
   const { id } = useParams();
@@ -71,43 +72,9 @@ export default function ViewExperience() {
         </button>
       </div>
 
-      {/* Título Global */}
-      <div className="relative mt-24 md:mt-32 w-full px-8 text-center z-[10] flex flex-col items-center justify-center min-h-[150px] md:min-h-[200px]">
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-visible w-full px-4">
-          <span
-            className="absolute font-black leading-none text-accent max-w-[95vw] break-words text-center"
-            style={{
-              fontSize: 'clamp(4rem, 12vw, 12rem)',
-              opacity: 0.1,
-              letterSpacing: '-0.02em',
-              transform: 'translateY(-15%) scale(1.15)',
-            }}
-          >
-            {localizedTitle}
-          </span>
-          <span
-            className="absolute font-black leading-none text-accent max-w-[95vw] break-words text-center"
-            style={{
-              fontSize: 'clamp(4rem, 12vw, 12rem)',
-              opacity: 0.3,
-              letterSpacing: '-0.02em',
-              transform: 'translateY(-5%) scale(1.05)',
-            }}
-          >
-            {localizedTitle}
-          </span>
-          <span
-            className="absolute font-black leading-none text-accent max-w-[95vw] break-words text-center"
-            style={{
-              fontSize: 'clamp(4rem, 12vw, 12rem)',
-              opacity: 1,
-              letterSpacing: '-0.02em',
-              transform: 'translateY(5%) scale(0.95)',
-            }}
-          >
-            {localizedTitle}
-          </span>
-        </div>
+      {/* Título — mismo header editorial que el resto de páginas */}
+      <div className="relative z-[10] px-6">
+        <PageHeader title={localizedTitle} className="mt-16 md:mt-24" />
       </div>
 
       {/* Masonry Gallery */}
