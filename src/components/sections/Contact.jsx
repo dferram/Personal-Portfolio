@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { FaGithub, FaLinkedin, FaWhatsapp, FaFilePdf, FaTimes } from 'react-icons/fa';
+import { FaGithub, FaLinkedin, FaEnvelope, FaFilePdf, FaTimes } from 'react-icons/fa';
+import { FiArrowUpRight } from 'react-icons/fi';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useI18n } from '@/i18n/I18nProvider';
 
@@ -23,23 +24,27 @@ const linkVariants = {
 const CONTACT_LINKS = [
   {
     key: 'linkedin',
-    icon: <FaLinkedin size={26} />,
+    icon: <FaLinkedin size={19} />,
     href: 'https://www.linkedin.com/in/ferram-garcia',
+    display: 'in/ferram-garcia',
   },
   {
     key: 'github',
-    icon: <FaGithub size={26} />,
+    icon: <FaGithub size={19} />,
     href: 'https://github.com/dferram',
+    display: '@dferram',
   },
   {
     key: 'cv',
-    icon: <FaFilePdf size={26} />,
+    icon: <FaFilePdf size={19} />,
     href: getImagePath('/cv/CV-01.pdf'),
+    display: 'PDF',
   },
   {
-    key: 'whatsapp',
-    icon: <FaWhatsapp size={26} />,
-    href: 'https://wa.me/525560989524',
+    key: 'email',
+    icon: <FaEnvelope size={19} />,
+    href: 'mailto:dferramm@gmail.com',
+    display: 'dferramm@gmail.com',
   },
 ];
 
@@ -47,43 +52,74 @@ export default function Contact() {
   const [isCvOpen, setIsCvOpen] = useState(false);
   const { t } = useI18n();
   const tag = t('contact.tag');
-  const title = 'Fernando Ramírez';
+  const title = t('contact.title') ?? 'Contacto';
   const linkLabels = t('contact.links') ?? {};
+
+  // Última palabra en itálica terracota — mismo tratamiento que PageHeader
+  const titleWords = title.split(' ');
+  const titleLast = titleWords.pop();
+  const titleFirst = titleWords.join(' ');
 
   return (
     <section id="contacto" className="relative py-24 bg-primary">
-      <div className="relative z-10 mx-auto flex max-w-4xl flex-col items-center gap-8 px-6 text-center">
-        <motion.div className="flex flex-col items-center gap-4" {...fadeUp(0)}>
-          {tag && <span className="text-sm font-bold uppercase tracking-[0.3em] text-accent">{tag}</span>}
-          <h2 className="text-4xl font-black text-foreground md:text-5xl">{title}</h2>
+      <div className="relative z-10 mx-auto max-w-4xl px-6">
+        {/* Header — dash + pill + título gigante (formato editorial de Projects/Achievements) */}
+        <motion.div {...fadeUp(0)}>
+          <div className="flex items-center gap-4">
+            <div className="h-2 w-16 rounded-full bg-accent" />
+            <span className="inline-block rounded-full border-2 border-accent px-4 py-1 text-xs font-bold uppercase tracking-[0.3em] text-accent">
+              {tag}
+            </span>
+          </div>
+          <h2 className="mt-6 text-4xl font-black uppercase tracking-tight text-foreground md:text-6xl">
+            {titleFirst} <span className="italic text-accent">{titleLast}</span>
+          </h2>
         </motion.div>
 
-        <motion.div
-          className="mt-4 flex w-full flex-col gap-4 md:flex-row md:justify-center"
+        {/* Index rows — icono + canal + handle, con flecha diagonal al hover */}
+        <motion.ul
+          className="mt-12 border-t border-black/10"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: '-60px' }}
         >
           {CONTACT_LINKS.map((link, i) => {
             const isCv = link.key === 'cv';
-            
+
             return (
-              <motion.a
+              <motion.li
                 key={link.key}
                 custom={i}
                 variants={linkVariants}
-                href={link.href}
-                onClick={isCv ? (e) => { e.preventDefault(); setIsCvOpen(true); } : undefined}
-                target={!isCv && link.href.startsWith('http') ? '_blank' : undefined}
-                rel={!isCv && link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                className="btn-glass group flex flex-1 items-center justify-center gap-3 px-8 py-4 text-sm font-bold uppercase tracking-[0.2em] text-accent cursor-pointer"
+                className="border-b border-black/10"
               >
-                <span className="transition-all duration-300">{link.icon}</span>
-                <span className="transition-all duration-300">{linkLabels?.[link.key] ?? link.key}</span>
-              </motion.a>
+                <a
+                  href={link.href}
+                  onClick={isCv ? (e) => { e.preventDefault(); setIsCvOpen(true); } : undefined}
+                  target={!isCv && link.href.startsWith('http') ? '_blank' : undefined}
+                  rel={!isCv && link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                  className="group flex items-center gap-4 px-2 py-5 -mx-2 rounded-xl transition-colors duration-300 hover:bg-black/[0.03] cursor-pointer"
+                >
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-black/[0.04] text-foreground transition-colors duration-300 group-hover:bg-accent group-hover:text-white">
+                    {link.icon}
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block text-sm font-bold uppercase tracking-[0.15em] text-foreground transition-colors duration-300 group-hover:text-accent">
+                      {linkLabels?.[link.key] ?? link.key}
+                    </span>
+                    <span className="mt-0.5 block truncate text-sm text-muted">
+                      {link.display}
+                    </span>
+                  </span>
+                  <FiArrowUpRight
+                    size={18}
+                    className="shrink-0 text-muted transition-all duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-accent"
+                  />
+                </a>
+              </motion.li>
             );
           })}
-        </motion.div>
+        </motion.ul>
       </div>
 
       {/* CV Modal Overlay */}
