@@ -21,10 +21,24 @@ import { EXPERIENCE_FOLDERS, CLOUDINARY_PREFIX, cloudinaryStem } from '@/data/ex
 import imageManifest from '@/data/imageManifest.json';
 
 // ----------------------------------------------------------------------------
+// CDN (Cloudinary)
+// ----------------------------------------------------------------------------
+// Si defines VITE_CLOUDINARY_CLOUD_NAME, los assets marcados se sirven desde
+// Cloudinary con optimización automática. Si no, se usan los archivos locales
+// de public/. Ver README → Asset Management → CDN.
+const CLOUDINARY_CLOUD_NAME = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
+
+const cloudUrl = (publicId, transforms = 'f_auto,q_auto') =>
+  `https://res.cloudinary.com/${CLOUDINARY_CLOUD_NAME}/image/upload/${transforms}/${publicId}`;
+
+// ----------------------------------------------------------------------------
 // FOTO DE PERFIL
 // ----------------------------------------------------------------------------
-// Coloca tu foto en public/images/profile/ y cambia el nombre aquí
-export const PROFILE_PHOTO = 'profile/foto.png';
+// Ruta lista para usar en <img src>: URL de CDN o ruta bajo public/ ('images/…')
+// a_exif aplica la rotación guardada en el EXIF de la cámara
+export const PROFILE_PHOTO = CLOUDINARY_CLOUD_NAME
+  ? cloudUrl('portfolio/profile/DSC04906', 'a_exif,f_auto,q_auto')
+  : 'images/profile/foto.png';
 
 // ----------------------------------------------------------------------------
 // IMÁGENES DE HABILIDADES (íconos de tecnologías)
@@ -71,11 +85,6 @@ export const CERTIFICATE_IMAGES = {
 // La lista de archivos por carpeta está en src/data/imageManifest.json.
 // Se regenera con: npm run images:manifest  (o automáticamente al subir a
 // Cloudinary con npm run upload:images)
-const CLOUDINARY_CLOUD_NAME = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
-
-const cloudUrl = (publicId) =>
-  `https://res.cloudinary.com/${CLOUDINARY_CLOUD_NAME}/image/upload/f_auto,q_auto/${publicId}`;
-
 const buildEntry = (files) => ({
   imageUrl: files[0] || '',
   hero: files[1] || files[0] || '',

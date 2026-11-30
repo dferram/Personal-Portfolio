@@ -12,11 +12,13 @@
 //
 //   Subir a Cloudinary y regenerar el manifest:
 //     1. Crea una cuenta gratuita en https://cloudinary.com
-//     2. Settings → Upload → Add upload preset → modo "Unsigned"
-//     3. Copia .env.example a .env y rellena:
+//     2. Copia .env.example a .env y rellena:
 //          VITE_CLOUDINARY_CLOUD_NAME=tu_cloud_name
-//          CLOUDINARY_UPLOAD_PRESET=tu_preset_unsigned
-//     4. npm run upload:images
+//          CLOUDINARY_API_KEY=...
+//          CLOUDINARY_API_SECRET=...        (subida firmada)
+//        o en su lugar:
+//          CLOUDINARY_UPLOAD_PRESET=...     (preset unsigned)
+//     3. npm run upload:images
 //
 // Al terminar, define VITE_CLOUDINARY_CLOUD_NAME en tu entorno de build
 // (ver README → Asset Management → CDN) y puedes borrar
@@ -24,6 +26,7 @@
 // ============================================================================
 
 import { readdirSync, readFileSync, writeFileSync, statSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { EXPERIENCE_FOLDERS, CLOUDINARY_PREFIX, cloudinaryStem } from '../src/data/experienceFolders.js';
@@ -46,6 +49,18 @@ if (existsSync(envPath)) {
 
 const CLOUD_NAME = process.env.VITE_CLOUDINARY_CLOUD_NAME;
 const UPLOAD_PRESET = process.env.CLOUDINARY_UPLOAD_PRESET;
+const API_KEY = process.env.CLOUDINARY_API_KEY;
+const API_SECRET = process.env.CLOUDINARY_API_SECRET;
+const SIGNED = Boolean(API_KEY && API_SECRET);
+
+// Firma SHA-1 de los parámetros (ordenados) + api_secret — subida firmada
+const signParams = (params) => {
+  const toSign = Object.keys(params)
+    .sort()
+    .map((k) => `${k}=${params[k]}`)
+    .join('&');
+  return createHash('sha1').update(toSign + API_SECRET).digest('hex');
+};
 
 const scanFolder = (folder) => {
   const dir = join(SRC_DIR, folder);
@@ -60,10 +75,20 @@ const writeManifest = (manifest) => {
 };
 
 async function uploadOne(folder, file) {
+  const publicId = `${CLOUDINARY_PREFIX}/${folder}/${cloudinaryStem(file)}`;
   const form = new FormData();
   form.append('file', new Blob([readFileSync(join(SRC_DIR, folder, file))]), file);
-  form.append('upload_preset', UPLOAD_PRESET);
-  form.append('public_id', `${CLOUDINARY_PREFIX}/${folder}/${cloudinaryStem(file)}`);
+  form.append('public_id', publicId);
+
+  if (SIGNED) {
+    const timestamp = Math.floor(Date.now() / 1000);
+    const signature = signParams({ public_id: publicId, timestamp });
+    form.append('api_key', API_KEY);
+    form.append('timestamp', timestamp);
+    form.append('signature', signature);
+  } else {
+    form.append('upload_preset', UPLOAD_PRESET);
+  }
 
   const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`, {
     method: 'POST',
@@ -86,9 +111,11 @@ async function main() {
   }
 
   // --- Modo subida a Cloudinary ----------------------------------------------
-  if (!CLOUD_NAME || !UPLOAD_PRESET) {
+  if (!CLOUD_NAME || (!SIGNED && !UPLOAD_PRESET)) {
     console.error(
-      'Faltan credenciales. Define VITE_CLOUDINARY_CLOUD_NAME y CLOUDINARY_UPLOAD_PRESET\n' +
+      'Faltan credenciales. Define VITE_CLOUDINARY_CLOUD_NAME más una de:\n' +
+      '  - CLOUDINARY_API_KEY + CLOUDINARY_API_SECRET (subida firmada)\n' +
+      '  - CLOUDINARY_UPLOAD_PRESET (subida unsigned)\n' +
       'en .env o como variables de entorno. Ver .env.example'
     );
     process.exit(1);

@@ -22,6 +22,8 @@ export const EXPERIENCE_FOLDERS = {
 //   portfolio/experiences/<carpeta>/<archivo-sin-extension>
 export const CLOUDINARY_PREFIX = 'portfolio/experiences';
 
-// 'DSC_0357.jpg.jpeg' → 'DSC_0357.jpg'  (quita solo la última extensión)
+// 'DSC_0357.jpg.jpeg' → 'DSC_0357'  (quita todas las extensiones de imagen
+// finales: si quedara un ".jpg" al final, Cloudinary lo interpretaría como el
+// formato pedido en la URL y el public_id no resolvería → 404)
 export const cloudinaryStem = (filename) =>
-  filename.replace(/\s+/g, '-').replace(/\.[^.]+$/, '');
+  filename.replace(/\s+/g, '-').replace(/(\.(jpe?g|png|webp|gif|avif))+$/i, '');

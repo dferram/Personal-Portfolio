@@ -122,7 +122,7 @@ export default function About() {
               
               <div className="aspect-[3/4] bg-gray-200 rounded flex items-center justify-center">
                 <img
-                  src={getImagePath(`images/${PROFILE_PHOTO}`)}
+                  src={getImagePath(PROFILE_PHOTO)}
                   alt="Fernando Ramírez"
                   className="w-full h-full object-cover rounded"
                 />

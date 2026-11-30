@@ -6,6 +6,9 @@
  * @returns {string} - The full path including the base URL
  */
 export function getImagePath(imagePath) {
+  // Absolute URLs (CDN) pass through untouched
+  if (/^https?:\/\//.test(imagePath)) return imagePath;
+
   // Remove leading slash if present
   const cleanPath = imagePath.startsWith('/') ? imagePath.slice(1) : imagePath;
   
