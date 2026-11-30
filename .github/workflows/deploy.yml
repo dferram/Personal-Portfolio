@@ -33,9 +33,9 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          # Variable de repo (no secreta): Settings → Secrets and variables →
-          # Actions → Variables → VITE_CLOUDINARY_CLOUD_NAME
-          VITE_CLOUDINARY_CLOUD_NAME: ${{ vars.VITE_CLOUDINARY_CLOUD_NAME }}
+          # Secreto de repo: Settings → Secrets and variables →
+          # Actions → Secrets → VITE_CLOUDINARY_CLOUD_NAME
+          VITE_CLOUDINARY_CLOUD_NAME: ${{ secrets.VITE_CLOUDINARY_CLOUD_NAME }}
 
       # GitHub Pages no tiene fallback SPA: sin 404.html, cualquier refresh o
       # URL directa (/experiencias, /experiencia/x, ...) muestra el 404 de GH.
