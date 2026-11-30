@@ -125,8 +125,8 @@ export const SKILLS_ICONS = {
 
 Experience photos can be served from **Cloudinary** instead of the repo. This keeps the repository light and serves auto-optimized images (`f_auto`, `q_auto`).
 
-1. Create a free Cloudinary account and an **unsigned upload preset** (Settings → Upload).
-2. Copy `.env.example` to `.env` and set `VITE_CLOUDINARY_CLOUD_NAME` + `CLOUDINARY_UPLOAD_PRESET`.
+1. Create a free Cloudinary account and grab your **API key/secret** (Settings → API Keys). An unsigned upload preset also works as an alternative.
+2. Copy `docs/setup/env.example` to `.env` and set `VITE_CLOUDINARY_CLOUD_NAME` plus your API credentials (`CLOUDINARY_API_KEY` + `CLOUDINARY_API_SECRET`).
 3. Run `npm run upload:images` — uploads `public/images/experiences/` and regenerates `src/data/imageManifest.json`.
 4. Define `VITE_CLOUDINARY_CLOUD_NAME` in your build environment (GitHub: repo **Variables**, Vercel: env vars).
 5. Once verified, you can remove `public/images/experiences/` from the repo.
