@@ -18,13 +18,12 @@ export const translations = {
     },
     navbar: {
       links: [
-        { label: 'Inicio', href: '#inicio' },
-        { label: 'Perfil', href: '#sobre-mí' },
+        { label: 'Sobre mí', href: '#sobre-mí' },
         { label: 'Proyectos', href: '#proyectos' },
-        { label: 'Contacto', href: '#contacto' },
-        { label: 'Certificados', href: '/certificados' },
         { label: 'Experiencias', href: '/experiencias' },
         { label: 'Recorrido', href: '/recorrido' },
+        { label: 'Certificados', href: '/certificados' },
+        { label: 'Contacto', href: '#contacto' },
       ],
     },
     hero: {
@@ -144,13 +143,12 @@ export const translations = {
     },
     navbar: {
       links: [
-        { label: 'Home', href: '#inicio' },
-        { label: 'Profile', href: '#sobre-mí' },
+        { label: 'About', href: '#sobre-mí' },
         { label: 'Projects', href: '#proyectos' },
-        { label: 'Contact', href: '#contacto' },
-        { label: 'Certificates', href: '/certificados' },
         { label: 'Experiences', href: '/experiencias' },
         { label: 'Journey', href: '/recorrido' },
+        { label: 'Certificates', href: '/certificados' },
+        { label: 'Contact', href: '#contacto' },
       ],
     },
     hero: {

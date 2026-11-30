@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useLayoutEffect, useRef, Fragment } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useI18n } from '@/i18n/I18nProvider';
 import { FiMenu, FiX } from 'react-icons/fi';
@@ -12,6 +12,7 @@ export default function Navbar() {
   const brand = t('common.brand') ?? 'Portfolio';
   const links = t('navbar.links') ?? [];
   const location = useLocation();
+  const prevPathRef = useRef(null);
 
   const [activeSection, setActiveSection] = useState(location.hash || '#inicio');
 
@@ -95,18 +96,40 @@ export default function Navbar() {
     };
   }, [isMenuOpen]);
 
-  useEffect(() => {
-    if (location.pathname === '/' && location.hash) {
-      const targetId = location.hash.slice(1);
-      if (targetId) {
-        window.requestAnimationFrame(() => {
-          const section = document.getElementById(targetId);
-          if (section) {
-            section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }
-        });
+  // Salto a anchors del home. useLayoutEffect: al venir de otra página el salto
+  // se aplica antes del primer frame — la página "nace" ya en la sección, sin
+  // mostrar el hero un instante y bajar. Ya estando en home → scroll suave.
+  useLayoutEffect(() => {
+    const cameFromOtherPage = prevPathRef.current !== location.pathname;
+    prevPathRef.current = location.pathname;
+    if (location.pathname !== '/' || !location.hash) return;
+    const targetId = location.hash.slice(1);
+    if (!targetId) return;
+
+    // Reintentos: el home recién montado sigue cargando imágenes lazy y el
+    // layout se desplaza — un solo scroll suele quedar corto. Solo re-scrollea
+    // si el elemento sigue lejos de su posición (no jala al usuario si ya se movió).
+    const instantJump = (el) => {
+      // 'auto' + scroll-behavior temporalmente desactivado = instantáneo en
+      // cualquier navegador ('instant' como opción no lo soporta Safari).
+      const root = document.documentElement;
+      const prev = root.style.scrollBehavior;
+      root.style.scrollBehavior = 'auto';
+      el.scrollIntoView({ block: 'start' });
+      root.style.scrollBehavior = prev;
+    };
+    const tryScroll = () => {
+      const section = document.getElementById(targetId);
+      if (!section) return;
+      if (Math.abs(section.getBoundingClientRect().top - 80) > 120) {
+        if (cameFromOtherPage) instantJump(section);
+        else section.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
-    }
+    };
+    tryScroll();
+    const t1 = setTimeout(tryScroll, 400);
+    const t2 = setTimeout(tryScroll, 1000);
+    return () => { clearTimeout(t1); clearTimeout(t2); };
   }, [location]);
 
   return (
@@ -122,58 +145,82 @@ export default function Navbar() {
       }}
     >
       <div className="grid w-full grid-cols-[1fr_auto_1fr] items-center px-4 py-3 md:px-8">
-        <Link to="/" className="w-max text-xl font-extrabold tracking-tight transition-colors z-50" style={{ color: 'var(--color-header-text)' }}>
+        <Link
+          to={{ pathname: '/', hash: '#inicio' }}
+          onClick={() => {
+            // Ya en home con hash igual → la navegación no dispara el efecto
+            // de anchors; cubrir el scroll al tope aquí.
+            if (location.pathname === '/') {
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+          }}
+          className="w-max text-xl font-extrabold tracking-tight transition-colors z-50"
+          style={{ color: 'var(--color-header-text)' }}
+        >
           {brand}<span className="text-accent">.</span>
         </Link>
 
         {/* Desktop Menu */}
         <div className="hidden items-center lg:flex">
           <div className="flex items-center gap-1 rounded-full border border-accent/20 bg-primary-dark/70 px-2 py-1.5 shadow-sm">
-            {links.map((item) => {
-              const label = item.label ?? item;
-              const href = item.href ?? `#${String(label).toLowerCase().replace(' ', '-')}`;
-              const isAnchor = href.startsWith('#');
-              const hash = isAnchor ? href : undefined;
+            {/* Separación semántica: anchors de home | páginas | contacto (CTA) */}
+            {(() => {
+              const firstPageIdx = links.findIndex((l) => !(l.href ?? '').startsWith('#'));
+              return links.map((item, i) => {
+                const label = item.label ?? item;
+                const href = item.href ?? `#${String(label).toLowerCase().replace(' ', '-')}`;
+                const isAnchor = href.startsWith('#');
+                const hash = isAnchor ? href : undefined;
 
-              const isActive = isAnchor
-                ? location.pathname === '/' && activeSection === hash
-                : location.pathname === href || location.pathname.startsWith(href + '/');
+                const isActive = isAnchor
+                  ? location.pathname === '/' && activeSection === hash
+                  : location.pathname === href || location.pathname.startsWith(href + '/');
 
-              const commonClasses =
-                'relative rounded-full px-3.5 py-1.5 text-[13px] font-semibold uppercase tracking-[0.12em] transition-colors duration-300 ease-out hover:text-accent';
-              const linkStyle = { color: isActive ? 'var(--color-accent)' : 'var(--color-header-text)' };
+                const isCta = i === links.length - 1;
+                const commonClasses = isCta
+                  ? 'relative rounded-full px-4 py-1.5 text-[13px] font-bold uppercase tracking-[0.12em] transition-colors duration-300 ease-out bg-accent text-white hover:bg-accent-dark shadow-sm'
+                  : 'relative rounded-full px-3.5 py-1.5 text-[13px] font-semibold uppercase tracking-[0.12em] transition-colors duration-300 ease-out hover:text-accent';
+                const linkStyle = isCta
+                  ? undefined
+                  : { color: isActive ? 'var(--color-accent)' : 'var(--color-header-text)' };
 
-              const destination = isAnchor ? { pathname: '/', hash } : href;
+                const destination = isAnchor ? { pathname: '/', hash } : href;
 
-              const handleClick = (event) => {
-                if (!isAnchor) return;
-                const targetId = hash?.slice(1);
-                if (!targetId) return;
+                const handleClick = (event) => {
+                  if (!isAnchor) return;
+                  const targetId = hash?.slice(1);
+                  if (!targetId) return;
 
-                if (location.pathname === '/') {
-                  event.preventDefault();
-                  const section = document.getElementById(targetId);
-                  if (section) {
-                    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                    window.history.replaceState(null, '', hash ?? '#');
-                    setActiveSection(hash);
+                  if (location.pathname === '/') {
+                    event.preventDefault();
+                    const section = document.getElementById(targetId);
+                    if (section) {
+                      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                      window.history.replaceState(null, '', hash ?? '#');
+                      setActiveSection(hash);
+                    }
                   }
-                }
-              };
+                };
 
-              return (
-                <Link key={label} to={destination} className={commonClasses} style={linkStyle} onClick={handleClick}>
-                  {isActive && (
-                    <motion.span
-                      layoutId="nav-active-pill"
-                      className="absolute inset-0 rounded-full bg-accent/15 border border-accent/30"
-                      transition={{ type: 'spring', stiffness: 350, damping: 30 }}
-                    />
-                  )}
-                  <span className="relative z-10">{label}</span>
-                </Link>
-              );
-            })}
+                return (
+                  <Fragment key={label}>
+                    {i === firstPageIdx && (
+                      <span className="mx-1 h-4 w-px bg-accent/30" aria-hidden="true" />
+                    )}
+                    <Link to={destination} className={commonClasses} style={linkStyle} onClick={handleClick}>
+                      {isActive && !isCta && (
+                        <motion.span
+                          layoutId="nav-active-pill"
+                          className="absolute inset-0 rounded-full bg-accent/15 border border-accent/30"
+                          transition={{ type: 'spring', stiffness: 350, damping: 30 }}
+                        />
+                      )}
+                      <span className="relative z-10">{label}</span>
+                    </Link>
+                  </Fragment>
+                );
+              });
+            })()}
           </div>
 
         </div>
@@ -221,13 +268,14 @@ export default function Navbar() {
               style={{ backgroundColor: 'var(--color-header-bg)', paddingTop: '80px' }}
             >
               <div className="flex flex-col items-center gap-8 w-full px-6">
-                {links.map((item) => {
+                {links.map((item, i) => {
                   const label = item.label ?? item;
                   const href = item.href ?? `#${String(label).toLowerCase().replace(' ', '-')}`;
                   const isAnchor = href.startsWith('#');
                   const hash = isAnchor ? href : undefined;
                   const destination = isAnchor ? { pathname: '/', hash } : href;
-                  
+                  const isFirstPage = i === links.findIndex((l) => !(l.href ?? '').startsWith('#'));
+
                   const isActive = isAnchor
                     ? location.pathname === '/' && activeSection === hash
                     : location.pathname === href || location.pathname.startsWith(href + '/');
@@ -250,15 +298,19 @@ export default function Navbar() {
                   };
 
                   return (
-                    <Link 
-                      key={label} 
-                      to={destination} 
-                      className="text-2xl font-bold uppercase tracking-widest hover:text-accent transition-colors relative py-1"
-                      style={{ color: isActive ? 'var(--color-accent)' : 'var(--color-header-text)' }}
-                      onClick={handleClick}
-                    >
-                      {label}
-                    </Link>
+                    <Fragment key={label}>
+                      {isFirstPage && (
+                        <span className="h-px w-24 bg-accent/30" aria-hidden="true" />
+                      )}
+                      <Link
+                        to={destination}
+                        className="text-2xl font-bold uppercase tracking-widest hover:text-accent transition-colors relative py-1"
+                        style={{ color: isActive ? 'var(--color-accent)' : 'var(--color-header-text)' }}
+                        onClick={handleClick}
+                      >
+                        {label}
+                      </Link>
+                    </Fragment>
                   );
                 })}
 
