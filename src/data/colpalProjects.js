@@ -5,51 +5,82 @@ export const colpalProjects = {
       featured: true,
       title: "Procurement PMO",
       stack: ["Vue 3", "TailwindCSS", "Chart.js", "Google Apps Script"],
-      description: "A comprehensive project management tool tracking FTG (Follow-The-Green) initiatives. It runs entirely as a serverless web app on Google Apps Script with Sheets as the database — Gantt charts, financial KPIs, multi-area workspaces and executive reporting. Implemented and now rolling out across the LATAM region."
+      description: "Serverless PMO web app tracking FTG (Follow-The-Green) initiatives — Google Apps Script + Sheets as the database.",
+      highlights: [
+        "Gantt charts & financial KPIs",
+        "Multi-area workspaces",
+        "Executive reporting",
+      ],
+      status: "Live in the wild · LATAM",
     },
     {
       id: "supplier-hub",
       featured: true,
       title: "Colgate-Palmolive Supplier Center",
       stack: ["Google Sheets", "Google Forms", "Google Apps Script", "JavaScript", "HTML5", "CSS3"],
-      description: "A supplier capability mapping and evaluation ecosystem built entirely on Google Workspace. It centralizes technical, production, sustainability and certification data, converts qualitative inputs into a 1–10 technical score, and automates scouting surveys plus executive reports."
+      description: "Supplier capability mapping & evaluation ecosystem built entirely on Google Workspace.",
+      highlights: [
+        "Technical, production & certification data in one place",
+        "Qualitative inputs → 1–10 technical score",
+        "Automated scouting surveys & exec reports",
+      ],
+      status: "On tour · LATAM",
     },
     {
       id: "nc-monitor",
       title: "NC Monitor — Supplier Non-Conformance",
       stack: ["Vue 3", "TailwindCSS", "Chart.js", "Google Apps Script"],
-      description: "Executive dashboard that turns a master spreadsheet of supplier non-conformance investigations (~380 records) into 7 KPIs and 8 charts, with filterable records, CAPA tracking, CSV export and hourly alerts that email a summary when new NCs appear."
+      description: "Executive dashboard for supplier non-conformance investigations (~380 records).",
+      highlights: [
+        "7 KPIs + 8 charts with filterable records",
+        "CAPA tracking & CSV export",
+        "Hourly email alerts on new NCs",
+      ],
     },
     {
       id: "kosher-tracker",
       title: "Kosher Certification Tracker",
       stack: ["Google Apps Script", "Google Sheets", "Gmail", "Google Drive"],
-      description: "Automation for Quality & Regulatory that watches kosher certificate expirations for raw-material suppliers, classifies status (Valid / Expiring Soon / Expired), drafts branded emails grouped per supplier and detects replies in Gmail. Draft-first flow — nothing sends itself."
+      description: "Watches kosher certificate expirations for raw-material suppliers (Quality & Regulatory).",
+      highlights: [
+        "Status: Valid / Expiring Soon / Expired",
+        "Branded email drafts grouped per supplier",
+        "Draft-first flow — nothing sends itself",
+      ],
     },
     {
       id: "supplier-comms",
       title: "Lead Content Supplier Communications",
       stack: ["Google Sheets", "Gmail", "Google Apps Script", "HTML5"],
-      description: "A Google Apps Script automation for the Quality & Regulatory teams. It automates lead-content disclosure outreach end-to-end: personalized PDF letters, branded Gmail drafts, reply detection and Drive archiving per material."
+      description: "End-to-end lead-content disclosure outreach for the Quality & Regulatory teams.",
+      highlights: [
+        "Personalized PDF letters",
+        "Branded Gmail drafts + reply detection",
+        "Drive archiving per material",
+      ],
     },
     {
       id: "yearend-tracker",
       title: "YearEnd Supplier Tracker",
       stack: ["Google Apps Script", "Google Sheets", "Gmail"],
-      description: "Year-end automation that reconciles the LATAM operating-conditions tracker with the master supplier list, flags discrepancies, classifies 12 response states, detects Gmail replies and bounces, and prepares consolidated branded emails behind a preview-and-confirm flow."
+      description: "Year-end reconciliation of the LATAM operating-conditions tracker vs. the master supplier list.",
+      highlights: [
+        "Flags discrepancies, 12 response states",
+        "Gmail reply & bounce detection",
+        "Consolidated emails behind preview-and-confirm",
+      ],
     },
     {
       id: "code-center",
       title: "Code Center — Automation Hub",
       stack: ["JavaScript", "Google Apps Script", "Google Sheets", "Google Drive"],
-      description: "Internal landing hub that gathers all the team's automations in one branded card catalog. Entries are self-managed from a Google Sheet, with Drive preview images, visibility controls, safe concurrent writes and persistent dark mode."
+      description: "Internal landing hub that gathers all the team's automations in one branded card catalog.",
+      highlights: [
+        "Self-managed entries via Google Sheet",
+        "Drive preview images & visibility controls",
+        "Dark mode + safe concurrent writes",
+      ],
     },
-    {
-      id: "massive-emails",
-      title: "Massive Emails Automatization",
-      stack: ["Google Sheets", "JavaScript", "HTML5", "CSS3"],
-      description: "An automation script that helps managers send massive branded emails to suppliers or internal team members. It handles custom text formatting, data merging, and URL redirections directly from a Google Sheet."
-    }
   ],
   es: [
     {
@@ -57,50 +88,81 @@ export const colpalProjects = {
       featured: true,
       title: "Procurement PMO",
       stack: ["Vue 3", "TailwindCSS", "Chart.js", "Google Apps Script"],
-      description: "Herramienta de gestión para iniciativas FTG (Follow-The-Green). Opera como aplicación serverless sobre Google Apps Script y Sheets como base de datos: diagramas de Gantt, KPIs financieros, workspaces multi-área y reportes ejecutivos. Implementada y en despliegue en toda la región LATAM."
+      description: "App web serverless para dar seguimiento a iniciativas FTG (Follow-The-Green) — Apps Script + Sheets como base de datos.",
+      highlights: [
+        "Diagramas de Gantt y KPIs financieros",
+        "Workspaces multi-área",
+        "Reportes ejecutivos",
+      ],
+      status: "Vivo en LATAM",
     },
     {
       id: "supplier-hub",
       featured: true,
       title: "Supplier Center (Colgate-Palmolive)",
       stack: ["Google Sheets", "Google Forms", "Google Apps Script", "JavaScript", "HTML5", "CSS3"],
-      description: "Ecosistema de mapeo y evaluación de capacidades de proveedores construido en Google Workspace. Centraliza datos técnicos, productivos, de sostenibilidad y certificaciones, convierte insumos cualitativos en un puntaje técnico de 1 a 10, y automatiza encuestas de scouting y reportes ejecutivos."
+      description: "Ecosistema de mapeo y evaluación de capacidades de proveedores en Google Workspace.",
+      highlights: [
+        "Datos técnicos, productivos y de certificación en un lugar",
+        "Insumos cualitativos → puntaje técnico 1–10",
+        "Encuestas de scouting y reportes automatizados",
+      ],
+      status: "De gira por LATAM",
     },
     {
       id: "nc-monitor",
       title: "NC Monitor — No Conformidades",
       stack: ["Vue 3", "TailwindCSS", "Chart.js", "Google Apps Script"],
-      description: "Dashboard ejecutivo que convierte el Excel maestro de investigaciones de no conformidades de proveedores (~380 registros) en 7 KPIs y 8 gráficas, con registros filtrables, seguimiento de CAPAs, exportación a CSV y alertas cada hora que avisan por correo cuando aparecen NCs nuevas."
+      description: "Dashboard ejecutivo para investigaciones de no conformidades de proveedores (~380 registros).",
+      highlights: [
+        "7 KPIs + 8 gráficas con registros filtrables",
+        "Seguimiento de CAPAs y exportación CSV",
+        "Alertas por correo cada hora ante NCs nuevas",
+      ],
     },
     {
       id: "kosher-tracker",
       title: "Kosher Certification Tracker",
       stack: ["Google Apps Script", "Google Sheets", "Gmail", "Google Drive"],
-      description: "Automatización para Quality & Regulatory que vigila el vencimiento de certificados kosher de proveedores de materias primas, clasifica estados (Vigente / Por vencer / Vencido), genera borradores de correo con marca agrupados por proveedor y detecta respuestas en Gmail. Flujo draft-first: nada se envía solo."
+      description: "Vigila el vencimiento de certificados kosher de proveedores de materias primas (Quality & Regulatory).",
+      highlights: [
+        "Estados: Vigente / Por vencer / Vencido",
+        "Borradores con marca agrupados por proveedor",
+        "Flujo draft-first: nada se envía solo",
+      ],
     },
     {
       id: "supplier-comms",
       title: "Comunicación de Proveedores (Plomo)",
       stack: ["Google Sheets", "Gmail", "Google Apps Script", "HTML5"],
-      description: "Automatización con Google Apps Script para el equipo de Calidad y Regulatorio. Automatiza de extremo a extremo la comunicación sobre contenido de plomo: cartas PDF personalizadas, borradores en Gmail con marca, detección de respuestas y archivo en Drive por material."
+      description: "Comunicación de extremo a extremo sobre contenido de plomo para Calidad y Regulatorio.",
+      highlights: [
+        "Cartas PDF personalizadas",
+        "Borradores en Gmail + detección de respuestas",
+        "Archivo en Drive por material",
+      ],
     },
     {
       id: "yearend-tracker",
       title: "YearEnd Supplier Tracker",
       stack: ["Google Apps Script", "Google Sheets", "Gmail"],
-      description: "Automatización de cierre de año que reconcilia el tracker de condiciones operativas LATAM con la lista maestra de proveedores, reporta discrepancias, clasifica 12 estados de respuesta, detecta respuestas y rebotes en Gmail y prepara correos consolidados con marca tras vista previa y confirmación."
+      description: "Reconciliación de cierre de año entre el tracker de condiciones operativas LATAM y la lista maestra de proveedores.",
+      highlights: [
+        "Reporta discrepancias, 12 estados de respuesta",
+        "Detección de respuestas y rebotes en Gmail",
+        "Correos consolidados tras vista previa y confirmación",
+      ],
     },
     {
       id: "code-center",
       title: "Code Center — Automation Hub",
       stack: ["JavaScript", "Google Apps Script", "Google Sheets", "Google Drive"],
-      description: "Hub interno que reúne todas las automatizaciones del equipo en un catálogo de tarjetas con marca. Las entradas se autogestionan desde una hoja de Google Sheets, con imágenes de Drive, control de visibilidad, escrituras concurrentes seguras y dark mode persistente."
+      description: "Hub interno que reúne todas las automatizaciones del equipo en un catálogo de tarjetas con marca.",
+      highlights: [
+        "Entradas autogestionadas desde Google Sheets",
+        "Imágenes de Drive y control de visibilidad",
+        "Dark mode + escrituras concurrentes seguras",
+      ],
     },
-    {
-      id: "massive-emails",
-      title: "Automatización de Correos Masivos",
-      stack: ["Google Sheets", "JavaScript", "HTML5", "CSS3"],
-      description: "Script de automatización para ayudar a gerentes a enviar correos masivos corporativos a proveedores. Incluye plantillas HTML, reemplazo de variables dinámicas e integración automática de encuestas desde una hoja de cálculo."
-    }
   ]
 };
