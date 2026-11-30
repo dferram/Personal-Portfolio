@@ -440,6 +440,214 @@ const experiencesDataRaw = [
       gallery: EXPERIENCE_IMAGES['friends-of-figma'].gallery,
     },
   },
+
+  {
+    id: 'devin-qro-2026',
+
+    title: {
+      es: 'Devin Workshop',
+      en: 'Devin Workshop',
+    },
+
+    date: {
+      es: 'Noviembre 2026',
+      en: 'November 2026',
+    },
+
+    location: {
+      es: 'Querétaro, México',
+      en: 'Querétaro, Mexico',
+    },
+
+    description: {
+      es: 'Taller hands-on de Devin, el agente autónomo de software de Cognition. Sesión práctica viendo a un agente de IA tomar tickets, explorar código, implementar y verificar su propio trabajo.',
+      en: 'Hands-on workshop with Devin, Cognition\'s autonomous software agent. Practical session watching an AI agent pick up tickets, explore code, implement, and verify its own work.',
+    },
+
+    imageUrl: EXPERIENCE_IMAGES['devin-qro-2026'].imageUrl,
+
+    category: 'workshop',
+
+    story: {
+      es: 'Taller práctico de **Devin**, el agente autónomo de software de **Cognition**, en Querétaro. La sesión fue completamente hands-on: ver a un agente de IA tomar un ticket, explorar el codebase por sí mismo, escribir la implementación, correr los tests y verificar su propio trabajo en vivo.\n\nLo más interesante fue ver el flujo completo de un agente real en producción — no un demo idealizado, sino cómo maneja ambigüedad, cuándo pide clarificación y cómo documenta lo que hizo. Es de esas experiencias que te cambian la perspectiva de hacia dónde va el desarrollo de software.',
+      en: 'Hands-on workshop with **Devin**, **Cognition\'s** autonomous software agent, in Querétaro. The session was fully hands-on: watching an AI agent pick up a ticket, explore the codebase on its own, write the implementation, run the tests, and verify its own work live.\n\nThe most interesting part was seeing the full workflow of a real agent in production — not an idealized demo, but how it handles ambiguity, when it asks for clarification, and how it documents what it did. One of those experiences that shifts your perspective on where software development is heading.',
+    },
+
+    learnings: {
+      es: [
+        'Cómo opera un agente autónomo de software de punta a punta: explorar código, implementar, probar y verificar.',
+        'El rol del humano en flujos agénticos: definir bien el ticket, revisar el plan y validar el resultado.',
+        'Delegación efectiva: qué tipo de tareas se pueden delegar a un agente y cuáles no.',
+      ],
+      en: [
+        'How an autonomous software agent operates end to end: explore code, implement, test, and verify.',
+        'The human role in agentic workflows: write a good ticket, review the plan, validate the result.',
+        'Effective delegation: which tasks can be handed to an agent and which cannot.',
+      ],
+    },
+
+    images: {
+      hero:    EXPERIENCE_IMAGES['devin-qro-2026'].hero,
+      gallery: EXPERIENCE_IMAGES['devin-qro-2026'].gallery,
+    },
+  },
+
+  {
+    id: 'nasa-space-apps-2026',
+
+    title: {
+      es: 'NASA Space Apps Challenge',
+      en: 'NASA Space Apps Challenge',
+    },
+
+    date: {
+      es: 'Noviembre 2026',
+      en: 'November 2026',
+    },
+
+    location: {
+      es: 'Querétaro, México',
+      en: 'Querétaro, Mexico',
+    },
+
+    description: {
+      es: 'Hackathon internacional de la NASA. En equipo construimos Heimdall, un dashboard con IA que interpreta décadas de experimentos de combustión en microgravedad de la base de datos NASA PSI — quedamos en el puesto 12 de 97 equipos. Demo: heimdall.earth',
+      en: 'NASA international hackathon. Our team built Heimdall, an AI-powered dashboard that interprets decades of microgravity combustion experiments from the NASA PSI database — we placed 12th out of 97 teams. Demo: heimdall.earth',
+    },
+
+    imageUrl: EXPERIENCE_IMAGES['nasa-space-apps-2026'].imageUrl,
+
+    category: 'hackathon',
+
+    story: {
+      es: 'El **NASA Space Apps Challenge** es el hackathon global más grande del mundo: 48 horas para resolver un reto real usando datos abiertos de la agencia. Nuestro equipo de 5 tomó el reto de **seguridad contra incendios en naves espaciales** y construyó **Heimdall**: un dashboard impulsado por IA que resume, clasifica, compara e interpreta décadas de experimentos de combustión en microgravedad publicados en la base de datos **NASA PSI**.\n\nEn microgravedad las llamas no se comportan como en la Tierra — sin flotabilidad, una vela colapsa en una esfera azul sostenida solo por difusión de oxígeno. NASA lleva décadas estudiándolo (BASS, Saffire, FLEX, ACME), pero los datos están dispersos en tablas heterogéneas difíciles de comparar. Heimdall los unifica: catálogo de 23+ investigaciones verificadas, ranking transparente por escenarios de misión (ISS, base lunar, Marte, traje EVA), comparador paramétrico, el predictor **FireHazR** (KNN FLEX v3) de duración de combustión de gotas, y un copiloto agéntico con function calling y streaming en vivo.\n\nDe 97 equipos en la sede de Querétaro quedamos en el **puesto 12**. El demo sigue en vivo en **heimdall.earth**.',
+      en: 'The **NASA Space Apps Challenge** is the largest global hackathon: 48 hours to solve a real challenge using the agency\'s open data. Our team of 5 took on the **spacecraft fire safety** challenge and built **Heimdall**: an AI-powered dashboard that summarizes, ranks, compares, and interprets decades of microgravity combustion experiments published in the **NASA PSI** database.\n\nIn microgravity flames don\'t behave like on Earth — without buoyancy, a candle collapses into a blue sphere sustained only by oxygen diffusion. NASA has studied this for decades (BASS, Saffire, FLEX, ACME), but the data is scattered across heterogeneous tables that are hard to compare. Heimdall unifies it: a catalog of 23+ verified investigations, transparent ranking by mission scenario (ISS, lunar base, Mars, EVA suit), a parametric comparator, the **FireHazR** droplet-burn predictor (KNN FLEX v3), and an agentic copilot with function calling and live streaming.\n\nOut of 97 teams at the Querétaro local event we placed **12th**. The demo is still live at **heimdall.earth**.',
+    },
+
+    learnings: {
+      es: [
+        'Integrar datos científicos heterogéneos (tablas experimentales de NASA PSI) en un catálogo unificado con proveniencia verificable.',
+        'Diseñar sistemas de IA que nunca fabrican resultados: compuertas de cobertura, abstención explícita y trazabilidad de tool calls.',
+        'Arquitectura multi-proveedor con failover para copilotos agénticos en producción.',
+        'Trabajar bajo la presión de 48 horas con roles claros y entregables por iteración.',
+      ],
+      en: [
+        'Integrating heterogeneous scientific data (NASA PSI experimental tables) into a unified catalog with verifiable provenance.',
+        'Designing AI systems that never fabricate results: coverage gates, explicit abstention, and tool-call traceability.',
+        'Multi-provider failover architecture for agentic copilots in production.',
+        'Working under 48-hour pressure with clear roles and per-iteration deliverables.',
+      ],
+    },
+
+    images: {
+      hero:    EXPERIENCE_IMAGES['nasa-space-apps-2026'].hero,
+      gallery: EXPERIENCE_IMAGES['nasa-space-apps-2026'].gallery,
+    },
+  },
+
+  {
+    id: 'claude-aerospace-2026',
+
+    title: {
+      es: 'Claude for Aerospace',
+      en: 'Claude for Aerospace',
+    },
+
+    date: {
+      es: 'Noviembre 2026',
+      en: 'November 2026',
+    },
+
+    location: {
+      es: 'EGADE Business School, Querétaro, México',
+      en: 'EGADE Business School, Querétaro, Mexico',
+    },
+
+    description: {
+      es: 'Evento de Claude Community x distritoQRO en EGADE: workshop práctico de IA aplicada a la industria aeroespacial de Querétaro — inspecciones, no conformidades y auditorías bilingües con Claude.',
+      en: 'Claude Community x distritoQRO event at EGADE: hands-on AI workshop applied to Querétaro\'s aerospace industry — inspections, non-conformities, and bilingual audits with Claude.',
+    },
+
+    imageUrl: EXPERIENCE_IMAGES['claude-aerospace-2026'].imageUrl,
+
+    category: 'workshop',
+
+    story: {
+      es: 'La gira de **Claude Community** llegó a Querétaro con un formato que me encantó: nada de teoría ni slides sobre el futuro — laptop abierta y trabajar con **Claude** sobre papeleo real de la industria aeroespacial. Querétaro fabrica componentes y da mantenimiento a motores de avión (Safran abrió aquí su complejo para motores CFM56 y LEAP), y detrás de cada pieza hay reportes de inspección, bitácoras, no conformidades y auditorías bilingües.\n\nEn el workshop convertimos notas de inspección en reportes de hallazgos en español e inglés, y no conformidades en respuestas para auditor y proveedor. Los casos que mostraron eran contundentes: IFS resolviendo fallas 25% más rápido con un asistente sobre Claude, Novo Nordisk reduciendo documentación regulada de 10 semanas a 10 minutos, AES haciendo auditorías 96% más rápido.\n\nCo-organizado con **Tec de Monterrey**, el **Gobierno del Estado de Querétaro** y el **Municipio de Querétaro** en EGADE Business School.',
+      en: 'The **Claude Community** tour arrived in Querétaro with a format I loved: no theory, no slides about the future — laptop open and working with **Claude** on real aerospace-industry paperwork. Querétaro manufactures components and services aircraft engines (Safran opened its CFM56 and LEAP engine complex here), and behind every part there are inspection reports, logbooks, non-conformities, and bilingual audits.\n\nIn the workshop we turned inspection notes into findings reports in Spanish and English, and non-conformities into auditor responses and supplier emails. The cases they showed were compelling: IFS resolving failures 25% faster with an assistant built on Claude, Novo Nordisk cutting regulated documentation from 10 weeks to 10 minutes, AES running safety audits 96% faster.\n\nCo-hosted with **Tec de Monterrey**, the **State of Querétaro Government**, and the **Querétaro Municipality** at EGADE Business School.',
+    },
+
+    learnings: {
+      es: [
+        'Flujos prácticos de IA para documentación regulada: inspecciones, no conformidades y auditorías bilingües.',
+        'Casos reales de Claude en la industria: 25% más rápido en resolución de fallas, 96% en auditorías.',
+        'Cómo cuidar la información empresarial al usar IA en contextos industriales.',
+      ],
+      en: [
+        'Practical AI workflows for regulated documentation: inspections, non-conformities, and bilingual audits.',
+        'Real Claude industry cases: 25% faster failure resolution, 96% faster audits.',
+        'How to protect company information when using AI in industrial contexts.',
+      ],
+    },
+
+    images: {
+      hero:    EXPERIENCE_IMAGES['claude-aerospace-2026'].hero,
+      gallery: EXPERIENCE_IMAGES['claude-aerospace-2026'].gallery,
+    },
+  },
+
+  {
+    id: 'colgate',
+
+    title: {
+      es: 'Colgate-Palmolive',
+      en: 'Colgate-Palmolive',
+    },
+
+    date: {
+      es: 'Junio 2026 — Presente',
+      en: 'June 2026 — Present',
+    },
+
+    location: {
+      es: 'México',
+      en: 'Mexico',
+    },
+
+    description: {
+      es: 'Internship en el área de Procurement. Desarrollo herramientas serverless y automatizaciones sobre Google Workspace para gestión de proveedores, reportes ejecutivos y comunicación con equipos de Calidad y Regulatorio.',
+      en: 'Internship in the Procurement area. I build serverless tools and automations on Google Workspace for supplier management, executive reporting, and communication with Quality & Regulatory teams.',
+    },
+
+    imageUrl: EXPERIENCE_IMAGES['colgate'].imageUrl,
+
+    category: 'internship',
+
+    story: {
+      es: 'Mi internship en **Colgate-Palmolive** dentro del área de **Procurement** ha sido mi primera experiencia construyendo software que usa gente real todos los días. El trabajo consiste en eliminar procesos manuales: en lugar de hojas de cálculo dispersas y correos repetitivos, construyo herramientas serverless sobre **Google Workspace** que automatizan el flujo completo.\n\nLos proyectos van desde un **Procurement PMO** (seguimiento de iniciativas FTG con diagramas de Gantt y reportes ejecutivos, en Vue 3 + Apps Script), pasando por un **Supplier Hub** que centraliza el mapeo y evaluación de capacidades de proveedores, hasta automatizaciones para los equipos de **Calidad y Regulatorio** que generan PDFs personalizados y gestionan respuestas de proveedores directo desde Gmail.\n\nLo que más me ha gustado es ver el impacto inmediato: algo que antes tomaba horas de trabajo manual ahora es un clic. Y todo sobre infraestructura que la empresa ya tenía — sin servidores que mantener, sin fricción para adoptarlo.',
+      en: 'My internship at **Colgate-Palmolive** in the **Procurement** area has been my first experience building software that real people use every day. The work is about eliminating manual processes: instead of scattered spreadsheets and repetitive emails, I build serverless tools on **Google Workspace** that automate the whole flow.\n\nProjects range from a **Procurement PMO** (FTG initiative tracking with Gantt charts and executive reporting, built with Vue 3 + Apps Script), to a **Supplier Hub** that centralizes supplier capability mapping and evaluation, to automations for the **Quality & Regulatory** teams that generate personalized PDFs and handle supplier responses straight from Gmail.\n\nWhat I like most is seeing the immediate impact: something that used to take hours of manual work is now a single click. And all on infrastructure the company already had — no servers to maintain, no friction to adopt.',
+    },
+
+    learnings: {
+      es: [
+        'Construir herramientas serverless sobre Google Workspace (Apps Script, Sheets, Gmail) que resuelven procesos reales de negocio.',
+        'Automatización de comunicación corporativa: generación de PDFs personalizados y envío masivo de correos con branding.',
+        'Desarrollar para usuarios no técnicos: adopción inmediata porque las herramientas viven donde ellos ya trabajan.',
+        'Cómo opera Procurement y la relación con Calidad y Regulatorio en una empresa global de consumo.',
+      ],
+      en: [
+        'Building serverless tools on Google Workspace (Apps Script, Sheets, Gmail) that solve real business processes.',
+        'Corporate communication automation: personalized PDF generation and branded mass emailing.',
+        'Developing for non-technical users: instant adoption because the tools live where they already work.',
+        'How Procurement operates and its relationship with Quality & Regulatory at a global consumer company.',
+      ],
+    },
+
+    images: {
+      hero:    EXPERIENCE_IMAGES['colgate'].hero,
+      gallery: EXPERIENCE_IMAGES['colgate'].gallery,
+    },
+  },
 ];
 
 export const EXPERIENCES_DATA = processImagePaths(experiencesDataRaw);
