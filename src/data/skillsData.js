@@ -34,6 +34,7 @@ const skillsDataRaw = [
     title: 'Data Analysis',
     items: [
       { name: 'Python', icon: `/images/${SKILLS_ICONS.python}` },
+      { name: 'Pandas', icon: `/images/${SKILLS_ICONS.pandas}` },
       { name: 'Google Colab', icon: `/images/${SKILLS_ICONS.colab}` },
       { name: 'Apache Spark', icon: `/images/${SKILLS_ICONS.apacheSpark}` },
     ],
@@ -44,6 +45,8 @@ const skillsDataRaw = [
     items: [
       { name: 'Node.js', icon: `/images/${SKILLS_ICONS.nodejs}` },
       { name: 'JavaScript', icon: `/images/${SKILLS_ICONS.javascript}` },
+      { name: 'FastAPI', icon: `/images/${SKILLS_ICONS.fastapi}` },
+      { name: 'REST API', icon: `/images/${SKILLS_ICONS.restApi}` },
     ],
   },
   {
@@ -52,6 +55,7 @@ const skillsDataRaw = [
     items: [
       { name: 'PostgreSQL', icon: `/images/${SKILLS_ICONS.postgresql}` },
       { name: 'MongoDB', icon: `/images/${SKILLS_ICONS.mongodb}` },
+      { name: 'Google Sheets API', icon: `/images/${SKILLS_ICONS.googlesheets}` },
     ],
   },
   {
@@ -59,18 +63,21 @@ const skillsDataRaw = [
     title: 'Frontend',
     items: [
       { name: 'React', icon: `/images/${SKILLS_ICONS.react}` },
+      { name: 'TypeScript', icon: `/images/${SKILLS_ICONS.typescript}` },
       { name: 'HTML5', icon: `/images/${SKILLS_ICONS.html}` },
       { name: 'CSS3', icon: `/images/${SKILLS_ICONS.css}` },
       { name: 'Tailwind CSS', icon: `/images/${SKILLS_ICONS.tailwind}` },
+      { name: 'Figma', icon: `/images/${SKILLS_ICONS.figma}` },
     ],
   },
   {
     id: 'cloud',
-    title: 'Cloud',
+    title: 'Cloud / DevOps',
     items: [
       { name: 'Google Cloud', icon: `/images/${SKILLS_ICONS.gcp}` },
       { name: 'Azure', icon: `/images/${SKILLS_ICONS.azure}` },
       { name: 'Docker', icon: `/images/${SKILLS_ICONS.docker}` },
+      { name: 'Serverless', icon: `/images/${SKILLS_ICONS.serverless}` },
     ],
   },
   {
