@@ -23,6 +23,11 @@
     scroll-behavior: smooth;
     box-sizing: border-box;
   }
+
+  /* Compensa el navbar fijo al hacer scroll a un anchor */
+  section[id] {
+    scroll-margin-top: 88px;
+  }
   
   *, *:before, *:after {
     box-sizing: inherit;
