@@ -68,8 +68,13 @@ export const SKILLS_ICONS = {
 // ----------------------------------------------------------------------------
 // Coloca las imágenes en public/images/certificates/ y cambia los nombres aquí
 export const CERTIFICATE_IMAGES = {
-  awsCloudFoundations: 'certificates/aws-academy-graduate-cloud-foundations-training-bad.png',
-  googleBuildWithAI: 'certificates/buildwithAI-APRIL.png',
+  awsFoundations: 'certificates/aws-academy-graduate-cloud-foundations-training-bad.png',
+  developAzure: 'skills/azure.png',
+  dataIntegrationADF: 'certificates/data-integration-scale-azure-data-factory.svg',
+  createMLModels: 'certificates/create-machine-learning-models.svg',
+  githubFoundations: 'certificates/github-foundations.svg',
+  gcpDataEngineer: 'skills/GCP.png',
+  awsCloudDeveloper: 'certificates/aws-cloud-developing.png',
 };
 
 // ----------------------------------------------------------------------------
