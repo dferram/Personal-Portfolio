@@ -31,16 +31,32 @@ export default function CurrentRole() {
   const company     = 'Colgate-Palmolive';
   const period      = isEs ? 'Junio 2026 — Presente' : 'June 2026 — Present';
 
-  const description = isEs
-    ? 'Data analyst de Procurement en la planta Mission Hills (MX11) de Oral Care. Diseño y construyo las herramientas internas del equipo de extremo a extremo — apps web serverless sobre Google Apps Script + Vue (PMO de proyectos, hub de evaluación de proveedores, dashboard de no conformidades, trackers de certificaciones) — y pipelines que conectan Snowflake/SQL con Domo para reportería.'
-    : 'Procurement data analyst at the Mission Hills (MX11) Oral Care plant. I design and ship the team\u2019s internal tooling end to end — serverless web apps on Google Apps Script + Vue (project PMO, supplier evaluation hub, non-conformance dashboard, certification trackers) — plus data pipelines connecting Snowflake/SQL with Domo for reporting.';
+  const b = (children) => <span className="font-bold text-foreground">{children}</span>;
+
+  const description = isEs ? (
+    <>
+      Data analyst de Procurement en la planta {b('Mission Hills (MX11)')} de Oral Care. Diseño y mantengo
+      las herramientas internas del equipo de punta a punta — {b('apps web serverless y automatizaciones ya en producción')}
+      {' '}que convierten horas de hojas de cálculo, cadenas de correo y seguimiento manual en
+      {' '}{b('dashboards de autoservicio, alertas automáticas y reportes de un clic')} — además de
+      pipelines {b('Snowflake/SQL → Domo')} que alimentan la reportería ejecutiva.
+    </>
+  ) : (
+    <>
+      Procurement data analyst at the {b('Mission Hills (MX11)')} Oral Care plant. I design and maintain
+      the team&rsquo;s internal tooling end to end — {b('serverless web apps and automations already in production')}
+      {' '}that turn hours of manual spreadsheets, email chains and follow-ups into
+      {' '}{b('self-service dashboards, automated alerts and one-click reports')} — plus
+      {' '}{b('Snowflake/SQL → Domo pipelines')} feeding executive reporting.
+    </>
+  );
 
   const stackLabel = isEs ? 'Stack en uso' : 'Stack in use';
 
   const projects = colpalProjects[isEs ? 'es' : 'en'];
 
   return (
-    <section className="relative py-32 overflow-hidden bg-primary">
+    <section className="relative py-20 overflow-hidden bg-primary">
 
       {/* Ambient glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-accent/5 rounded-full blur-[120px] pointer-events-none" />
@@ -202,22 +218,23 @@ export default function CurrentRole() {
                   ))}
                 </ul>
 
-                {/* Footer — plant seal + status */}
+                {/* Footer — brand logos + region */}
                 <div className="mt-5 pt-4 border-t border-black/10 flex items-center justify-between gap-2 flex-wrap">
                   <span
-                    className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.14em] text-muted"
-                    title={isEs ? 'Implementado en planta Mission Hills (MX11), México' : 'Implemented at the Mission Hills (MX11) plant, Mexico'}
+                    className="inline-flex items-center gap-2.5"
+                    title="Colgate-Palmolive"
                   >
-                    <img
-                      src={getImagePath('/work/mission-hills.png')}
-                      alt="Mission Hills"
-                      className="h-6 w-auto"
-                    />
-                    MX11 · MX
+                    <span className="rounded-md bg-accent px-1.5 py-1 inline-flex">
+                      <img
+                        src={getImagePath('/work/colgate-palmolive.png')}
+                        alt="Colgate-Palmolive"
+                        className="h-4 w-auto brightness-0 invert"
+                      />
+                    </span>
                   </span>
-                  {project.status && (
+                  {project.region && (
                     <span className="rounded-full border border-accent/25 bg-accent/5 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest text-accent">
-                      {project.status}
+                      {project.region}
                     </span>
                   )}
                 </div>

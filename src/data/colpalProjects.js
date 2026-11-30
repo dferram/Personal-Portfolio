@@ -4,14 +4,14 @@ export const colpalProjects = {
       id: "procurement-pmo",
       featured: true,
       title: "Procurement PMO",
-      stack: ["Vue 3", "TailwindCSS", "Chart.js", "Google Apps Script"],
+      stack: ["Google Apps Script", "HTML5", "CSS3", "JavaScript"],
       description: "Serverless PMO web app tracking FTG (Follow-The-Green) initiatives — Google Apps Script + Sheets as the database.",
       highlights: [
         "Gantt charts & financial KPIs",
         "Multi-area workspaces",
         "Executive reporting",
       ],
-      status: "Live in the wild · LATAM",
+      region: "LATAM",
     },
     {
       id: "supplier-hub",
@@ -24,18 +24,20 @@ export const colpalProjects = {
         "Qualitative inputs → 1–10 technical score",
         "Automated scouting surveys & exec reports",
       ],
-      status: "On tour · LATAM",
+      region: "LATAM",
     },
     {
       id: "nc-monitor",
       title: "NC Monitor — Supplier Non-Conformance",
-      stack: ["Vue 3", "TailwindCSS", "Chart.js", "Google Apps Script"],
+      stack: ["Google Apps Script", "HTML5", "CSS3", "JavaScript"],
       description: "Executive dashboard for supplier non-conformance investigations (~380 records).",
       highlights: [
         "7 KPIs + 8 charts with filterable records",
         "CAPA tracking & CSV export",
         "Hourly email alerts on new NCs",
       ],
+   
+      region: "MEXICO",
     },
     {
       id: "kosher-tracker",
@@ -47,6 +49,8 @@ export const colpalProjects = {
         "Branded email drafts grouped per supplier",
         "Draft-first flow — nothing sends itself",
       ],
+   
+      region: "MEXICO",
     },
     {
       id: "supplier-comms",
@@ -58,6 +62,8 @@ export const colpalProjects = {
         "Branded Gmail drafts + reply detection",
         "Drive archiving per material",
       ],
+   
+      region: "MEXICO",
     },
     {
       id: "yearend-tracker",
@@ -69,6 +75,8 @@ export const colpalProjects = {
         "Gmail reply & bounce detection",
         "Consolidated emails behind preview-and-confirm",
       ],
+   
+      region: "MEXICO",
     },
     {
       id: "code-center",
@@ -80,6 +88,8 @@ export const colpalProjects = {
         "Drive preview images & visibility controls",
         "Dark mode + safe concurrent writes",
       ],
+   
+      region: "MEXICO",
     },
   ],
   es: [
@@ -87,14 +97,14 @@ export const colpalProjects = {
       id: "procurement-pmo",
       featured: true,
       title: "Procurement PMO",
-      stack: ["Vue 3", "TailwindCSS", "Chart.js", "Google Apps Script"],
+      stack: ["Google Apps Script", "HTML5", "CSS3", "JavaScript"],
       description: "App web serverless para dar seguimiento a iniciativas FTG (Follow-The-Green) — Apps Script + Sheets como base de datos.",
       highlights: [
         "Diagramas de Gantt y KPIs financieros",
         "Workspaces multi-área",
         "Reportes ejecutivos",
       ],
-      status: "Vivo en LATAM",
+      region: "LATAM",
     },
     {
       id: "supplier-hub",
@@ -107,18 +117,20 @@ export const colpalProjects = {
         "Insumos cualitativos → puntaje técnico 1–10",
         "Encuestas de scouting y reportes automatizados",
       ],
-      status: "De gira por LATAM",
+      region: "LATAM",
     },
     {
       id: "nc-monitor",
       title: "NC Monitor — No Conformidades",
-      stack: ["Vue 3", "TailwindCSS", "Chart.js", "Google Apps Script"],
+      stack: ["Google Apps Script", "HTML5", "CSS3", "JavaScript"],
       description: "Dashboard ejecutivo para investigaciones de no conformidades de proveedores (~380 registros).",
       highlights: [
         "7 KPIs + 8 gráficas con registros filtrables",
         "Seguimiento de CAPAs y exportación CSV",
         "Alertas por correo cada hora ante NCs nuevas",
       ],
+   
+      region: "MEXICO",
     },
     {
       id: "kosher-tracker",
@@ -130,6 +142,8 @@ export const colpalProjects = {
         "Borradores con marca agrupados por proveedor",
         "Flujo draft-first: nada se envía solo",
       ],
+   
+      region: "MEXICO",
     },
     {
       id: "supplier-comms",
@@ -141,6 +155,8 @@ export const colpalProjects = {
         "Borradores en Gmail + detección de respuestas",
         "Archivo en Drive por material",
       ],
+   
+      region: "MEXICO",
     },
     {
       id: "yearend-tracker",
@@ -152,6 +168,8 @@ export const colpalProjects = {
         "Detección de respuestas y rebotes en Gmail",
         "Correos consolidados tras vista previa y confirmación",
       ],
+   
+      region: "MEXICO",
     },
     {
       id: "code-center",
@@ -163,6 +181,8 @@ export const colpalProjects = {
         "Imágenes de Drive y control de visibilidad",
         "Dark mode + escrituras concurrentes seguras",
       ],
+   
+      region: "MEXICO",
     },
   ]
 };
