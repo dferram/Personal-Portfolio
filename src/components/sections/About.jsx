@@ -21,10 +21,10 @@ export default function About() {
 
   return (
     <section id="sobre-mí" className="relative py-24 bg-primary-dark">
-      <div className="relative z-10 mx-auto max-w-7xl px-6">
+      <div className="relative z-10 mx-auto max-w-6xl px-6">
         
         {/* Main Grid: Content + Photo */}
-        <div className="grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-12 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-12 items-start lg:items-stretch">
           
           {/* Left Column: About + Skills */}
           <div className="space-y-12">
@@ -73,13 +73,8 @@ export default function About() {
                       className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left"
                       aria-expanded={isOpen}
                     >
-                      <span className="flex items-center gap-3">
-                        <span className="text-sm font-black uppercase tracking-[0.15em] text-foreground md:text-base">
-                          {category.title}
-                        </span>
-                        <span className="rounded-full border border-accent/20 bg-accent/10 px-2.5 py-0.5 text-[11px] font-bold text-accent">
-                          {category.items.length}
-                        </span>
+                      <span className="text-sm font-black uppercase tracking-[0.15em] text-foreground md:text-base">
+                        {category.title}
                       </span>
                       <motion.span
                         animate={{ rotate: isOpen ? 180 : 0 }}
@@ -128,14 +123,14 @@ export default function About() {
 
           {/* Right Column: Photo with tape effect */}
           <motion.div
-            className="relative order-first lg:order-none flex flex-col items-center gap-0"
+            className="relative order-first lg:order-none lg:self-stretch flex flex-col items-center gap-0"
             initial={{ opacity: 0, x: 40 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: '-80px' }}
             transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1], delay: 0.1 }}
           >
             {/* Photo container */}
-            <div className="relative inline-block overflow-hidden rounded-lg shadow-clean-lg bg-white p-2 z-20">
+            <div className="relative inline-block lg:block lg:w-full lg:h-full lg:max-h-[620px] overflow-hidden rounded-lg shadow-clean-lg bg-white p-2 z-20">
               {/* Tape effect decorations */}
               <div 
                 className="absolute -top-4 left-[25%] w-24 h-8 bg-accent/25 rotate-[-8deg] z-10"
@@ -146,11 +141,11 @@ export default function About() {
                 style={{ backdropFilter: 'blur(1px)' }}
               />
               
-              <div className="aspect-[3/4] bg-gray-200 rounded flex items-center justify-center">
+              <div className="aspect-[3/4] lg:aspect-auto lg:h-full bg-gray-200 rounded flex items-center justify-center">
                 <img
                   src={getImagePath(PROFILE_PHOTO)}
                   alt="Fernando Ramírez"
-                  className="w-full h-full object-cover rounded"
+                  className="w-full h-full object-cover lg:object-[68%_50%] rounded"
                 />
               </div>
             </div>
