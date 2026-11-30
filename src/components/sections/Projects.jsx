@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { FaGithub, FaExternalLinkAlt, FaStar, FaChevronLeft, FaChevronRight, FaArrowLeft, FaArrowRight } from 'react-icons/fa';
 import { motion } from 'framer-motion';
 import { useI18n } from '@/i18n/I18nProvider';
-import { PROJECTS_DATA } from '../data/projects';
+import { PROJECTS_DATA } from '@/data/projects';
 import { getImagePath } from '@/utils/paths';
 
 const fadeUp = (delay = 0) => ({

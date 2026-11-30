@@ -1,9 +1,9 @@
-import Hero from '@/components/Hero';
-import About from '@/components/About';
-import Projects from '@/components/Projects';
-import CurrentRole from '@/components/CurrentRole';
-import GitHubStats from '@/components/GitHubStats';
-import Contact from '@/components/Contact';
+import Hero from '@/components/sections/Hero';
+import About from '@/components/sections/About';
+import Projects from '@/components/sections/Projects';
+import CurrentRole from '@/components/sections/CurrentRole';
+import GitHubStats from '@/components/sections/GitHubStats';
+import Contact from '@/components/sections/Contact';
 
 export default function PortfolioHome() {
   return (

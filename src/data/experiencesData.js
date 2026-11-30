@@ -129,7 +129,7 @@ const experiencesDataRaw = [
       en: 'A full week of technological immersion in the capital. Attended conferences on AI, data analysis, and app development, connecting with professionals from across Latin America.',
     },
     
-    imageUrl: `/images/${EXPERIENCE_IMAGES['cdmx-tech-week'].imageUrl}`,
+    imageUrl: EXPERIENCE_IMAGES['cdmx-tech-week'].imageUrl,
     
     category: 'conference',
     
@@ -162,8 +162,8 @@ const experiencesDataRaw = [
     instagramUrl: 'https://www.instagram.com/p/DQPVWIeDm1NK5g4zzYzmWZFc0NORYpCv5VEaNU0/',
     
     images: {
-      hero:    `/images/${EXPERIENCE_IMAGES['cdmx-tech-week'].hero}`,
-      gallery: EXPERIENCE_IMAGES['cdmx-tech-week'].gallery.map(img => `/images/${img}`),
+      hero:    EXPERIENCE_IMAGES['cdmx-tech-week'].hero,
+      gallery: EXPERIENCE_IMAGES['cdmx-tech-week'].gallery,
     },
   },
   
@@ -190,7 +190,7 @@ const experiencesDataRaw = [
       en: 'Christmas meetup of the local Google Developer Group. Talks about the Google Cloud ecosystem, mobile development with Flutter, and the latest in web technologies.',
     },
     
-    imageUrl: `/images/${EXPERIENCE_IMAGES['gdg-queretaro'].imageUrl}`,
+    imageUrl: EXPERIENCE_IMAGES['gdg-queretaro'].imageUrl,
     
     category: 'conference',
     
@@ -221,8 +221,8 @@ const experiencesDataRaw = [
     },
     
     images: {
-      hero:    `/images/${EXPERIENCE_IMAGES['gdg-queretaro'].hero}`,
-      gallery: EXPERIENCE_IMAGES['gdg-queretaro'].gallery.map(img => `/images/${img}`),
+      hero:    EXPERIENCE_IMAGES['gdg-queretaro'].hero,
+      gallery: EXPERIENCE_IMAGES['gdg-queretaro'].gallery,
     },
   },  
 
@@ -249,7 +249,7 @@ const experiencesDataRaw = [
       en: 'In-person event at Google Mexico offices where we learned to build a multi-agent AI system using the Agent2Agent (A2A) protocol, orchestration patterns, and security with Model Armor.',
     },
     
-    imageUrl: `/images/${EXPERIENCE_IMAGES['google-build-with-ai'].imageUrl}`,
+    imageUrl: EXPERIENCE_IMAGES['google-build-with-ai'].imageUrl,
     
     category: 'workshop',
     
@@ -286,8 +286,8 @@ const experiencesDataRaw = [
     projectUrl: 'https://course-creator-prod-ready-3-88610970946.us-central1.run.app/',
     
     images: {
-      hero:    `/images/${EXPERIENCE_IMAGES['google-build-with-ai'].hero}`,
-      gallery: EXPERIENCE_IMAGES['google-build-with-ai'].gallery.map(img => `/images/${img}`),
+      hero:    EXPERIENCE_IMAGES['google-build-with-ai'].hero,
+      gallery: EXPERIENCE_IMAGES['google-build-with-ai'].gallery,
     },
   },
 
@@ -314,7 +314,7 @@ const experiencesDataRaw = [
       en: 'Workshop given during the Academic and Cultural Week of the Faculty of Computer Science, where I taught Git and GitHub to students from all semesters, from first to seventh.',
     },
     
-    imageUrl: `/images/${EXPERIENCE_IMAGES['github-course'].imageUrl}`,
+    imageUrl: EXPERIENCE_IMAGES['github-course'].imageUrl,
     
     category: 'workshop',
     
@@ -347,8 +347,8 @@ const experiencesDataRaw = [
     projectUrl: 'https://dferram.github.io/github-course-teamwork/',
     
     images: {
-      hero:    `/images/${EXPERIENCE_IMAGES['github-course'].hero}`,
-      gallery: EXPERIENCE_IMAGES['github-course'].gallery.map(img => `/images/${img}`),
+      hero:    EXPERIENCE_IMAGES['github-course'].hero,
+      gallery: EXPERIENCE_IMAGES['github-course'].gallery,
     },
   },
 
@@ -375,7 +375,7 @@ const experiencesDataRaw = [
       en: 'Attendance at the AWS Summit in Mexico City, an event focused on the latest advances in cloud computing, generative AI, and architecture best practices in Amazon Web Services.',
     },
     
-    imageUrl: `/images/${EXPERIENCE_IMAGES['aws-summit-2026'].imageUrl}`,
+    imageUrl: EXPERIENCE_IMAGES['aws-summit-2026'].imageUrl,
     
     category: 'conference',
     
@@ -402,8 +402,8 @@ const experiencesDataRaw = [
     },
     
     images: {
-      hero:    `/images/${EXPERIENCE_IMAGES['aws-summit-2026'].hero}`,
-      gallery: EXPERIENCE_IMAGES['aws-summit-2026'].gallery.map(img => `/images/${img}`),
+      hero:    EXPERIENCE_IMAGES['aws-summit-2026'].hero,
+      gallery: EXPERIENCE_IMAGES['aws-summit-2026'].gallery,
     },
   },
   
@@ -416,11 +416,11 @@ const experiencesDataRaw = [
       es: 'Momentos y experiencias durante mi etapa universitaria.',
       en: 'Moments and experiences during my college years.',
     },
-    imageUrl: `/images/${EXPERIENCE_IMAGES['college'].imageUrl}`,
+    imageUrl: EXPERIENCE_IMAGES['college'].imageUrl,
     category: 'other',
     images: {
-      hero: `/images/${EXPERIENCE_IMAGES['college'].hero}`,
-      gallery: EXPERIENCE_IMAGES['college'].gallery.map(img => `/images/${img}`),
+      hero: EXPERIENCE_IMAGES['college'].hero,
+      gallery: EXPERIENCE_IMAGES['college'].gallery,
     },
   },
 
@@ -433,11 +433,11 @@ const experiencesDataRaw = [
       es: 'Participación en la comunidad local de diseño Friends of Figma.',
       en: 'Participation in the local design community Friends of Figma.',
     },
-    imageUrl: `/images/${EXPERIENCE_IMAGES['friends-of-figma'].imageUrl}`,
+    imageUrl: EXPERIENCE_IMAGES['friends-of-figma'].imageUrl,
     category: 'other',
     images: {
-      hero: `/images/${EXPERIENCE_IMAGES['friends-of-figma'].hero}`,
-      gallery: EXPERIENCE_IMAGES['friends-of-figma'].gallery.map(img => `/images/${img}`),
+      hero: EXPERIENCE_IMAGES['friends-of-figma'].hero,
+      gallery: EXPERIENCE_IMAGES['friends-of-figma'].gallery,
     },
   },
 ];
