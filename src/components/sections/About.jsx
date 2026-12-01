@@ -121,32 +121,48 @@ export default function About() {
             </div>
           </div>
 
-          {/* Right Column: Photo with tape effect */}
+          {/* Right Column: Photo */}
           <motion.div
-            className="relative order-first lg:order-none lg:self-stretch flex flex-col items-center gap-0"
+            className="relative order-first lg:order-none lg:self-stretch flex flex-col items-center justify-center"
             initial={{ opacity: 0, x: 40 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: '-80px' }}
             transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1], delay: 0.1 }}
           >
-            {/* Photo container */}
-            <div className="relative inline-block lg:block lg:w-full lg:h-full lg:max-h-[620px] overflow-hidden rounded-lg shadow-clean-lg bg-white p-2 z-20">
-              {/* Tape effect decorations */}
-              <div 
-                className="absolute -top-4 left-[25%] w-24 h-8 bg-accent/25 rotate-[-8deg] z-10"
-                style={{ backdropFilter: 'blur(1px)' }}
+            <div className="relative w-full max-w-sm sm:max-w-md lg:max-w-none lg:h-full lg:max-h-[620px]">
+              {/* Ambient warm glow */}
+              <div className="absolute -inset-4 rounded-3xl bg-accent/10 blur-2xl opacity-70 pointer-events-none" />
+
+              {/* Offset architectural accent frame */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 translate-x-3 translate-y-3 rounded-3xl border-2 border-accent/30 bg-accent/5 pointer-events-none"
               />
-              <div 
-                className="absolute -bottom-4 right-[25%] w-24 h-8 bg-accent/25 rotate-[12deg] z-10"
-                style={{ backdropFilter: 'blur(1px)' }}
-              />
-              
-              <div className="aspect-[3/4] lg:aspect-auto lg:h-full bg-gray-200 rounded flex items-center justify-center">
-                <img
-                  src={getImagePath(PROFILE_PHOTO)}
-                  alt="Fernando Ramírez"
-                  className="w-full h-full object-cover lg:object-[68%_50%] rounded"
-                />
+
+              {/* Main editorial frame */}
+              <div className="relative h-full w-full rounded-3xl border border-black/10 bg-primary p-2.5 shadow-clean-lg">
+                {/* Top accent bar */}
+                <div className="absolute top-0 left-8 right-8 h-[3px] rounded-b-full bg-gradient-to-r from-accent-light via-accent to-accent-dark opacity-80" />
+
+                {/* Corner editorial brackets */}
+                <span aria-hidden="true" className="absolute top-4 left-4 h-4 w-4 border-t-2 border-l-2 border-accent/60 rounded-tl-md z-20 pointer-events-none" />
+                <span aria-hidden="true" className="absolute top-4 right-4 h-4 w-4 border-t-2 border-r-2 border-accent/60 rounded-tr-md z-20 pointer-events-none" />
+                <span aria-hidden="true" className="absolute bottom-4 left-4 h-4 w-4 border-b-2 border-l-2 border-accent/60 rounded-bl-md z-20 pointer-events-none" />
+                <span aria-hidden="true" className="absolute bottom-4 right-4 h-4 w-4 border-b-2 border-r-2 border-accent/60 rounded-br-md z-20 pointer-events-none" />
+
+                {/* Cropped & zoomed portrait */}
+                <div className="relative aspect-[3/4] lg:aspect-auto lg:h-full w-full overflow-hidden rounded-2xl border border-accent/20 bg-primary-dark">
+                  <img
+                    src={getImagePath(PROFILE_PHOTO)}
+                    alt="Fernando Ramírez"
+                    className="w-full h-full object-cover object-[60%_65%] scale-[1.75] origin-[75%_82%]"
+                  />
+                  {/* Subtle warm vignette for depth */}
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent pointer-events-none"
+                  />
+                </div>
               </div>
             </div>
           </motion.div>
