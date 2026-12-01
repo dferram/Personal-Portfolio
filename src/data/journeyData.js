@@ -91,7 +91,7 @@ export const JOURNEY_DATA = [
   },
   {
     id: 'universidad',
-    marker: { es: '2022', en: '2022' },
+    marker: { es: '2023', en: '2023' },
     markerSub: { es: 'Ago', en: 'Aug' },
     title: {
       es: 'Universidad Autónoma de Querétaro',
@@ -102,8 +102,8 @@ export const JOURNEY_DATA = [
       en: 'Software Engineering',
     },
     date: {
-      es: 'Ago 2022 — Dic 2027',
-      en: 'Aug 2022 — Dec 2027',
+      es: 'Ago 2023 — Dic 2027',
+      en: 'Aug 2023 — Dec 2027',
     },
     description: {
       es: 'Backend para drones autónomos, análisis de datos con PySpark y hackathons.',
