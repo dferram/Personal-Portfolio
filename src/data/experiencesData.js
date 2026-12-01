@@ -427,7 +427,7 @@ const experiencesDataRaw = [
     id: 'college',
     logo: logoUaq,
     title: { es: 'Universidad', en: 'College' },
-    date: { es: '2022 - 2026', en: '2022 - 2026' },
+    date: { es: '2023 - 2026', en: '2023 - 2026' },
     location: { es: 'Querétaro, México', en: 'Querétaro, Mexico' },
     description: {
       es: 'Momentos y experiencias durante mi etapa universitaria.',
