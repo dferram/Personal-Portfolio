@@ -82,6 +82,8 @@ const skillsDataRaw = [
       { name: 'GitHub', icon: `/logos/github.png` },
       { name: 'Arch Linux', icon: `/images/${SKILLS_ICONS.archlinux}` },
       { name: 'Google Cloud', icon: `/images/${SKILLS_ICONS.gcp}` },
+      { name: 'AWS', icon: `/images/${SKILLS_ICONS.aws}` },
+      { name: 'Azure', icon: `/images/${SKILLS_ICONS.azure}` },
       { name: 'Docker', icon: `/images/${SKILLS_ICONS.docker}` },
       { name: 'Figma', icon: `/images/${SKILLS_ICONS.figma}` },
     ],

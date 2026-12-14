@@ -58,6 +58,7 @@ export const SKILLS_ICONS = {
   colab: 'skills/colab.png',
   gcp: 'skills/GCP.png',
   azure: 'skills/azure.png',
+  aws: 'skills/aws.svg',
   docker: 'skills/docker.png',
   apacheSpark: 'skills/apacheSpark.png',
   git: 'skills/git.png',
