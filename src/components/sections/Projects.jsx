@@ -27,7 +27,7 @@ const cardVariants = {
 
 const getRepoLogo = (repoName) => {
   const name = repoName.toLowerCase().replace(/[-_\s]/g, '');
-  const logo = (file, darkInvert = false) => ({ src: getImagePath(`/logos/${file}`), darkInvert });
+  const logo = (file) => ({ src: getImagePath(`/logos/${file}`) });
   if (name.includes('heimdall')) return logo('nasa.png');
   if (name.includes('archconfig')) return logo('arch-linux.svg');
   if (name.includes('honatu')) return logo('honatu.png');
@@ -36,11 +36,11 @@ const getRepoLogo = (repoName) => {
   if (name.includes('razoconnect')) return logo('razoconnect.png');
   if (name.includes('taskkey')) return logo('taskkey.png');
   if (name.includes('fuzzy')) return logo('fuzzymed.png');
-  if (name.includes('leetcode')) return logo('leetcode.png', true);
+  if (name.includes('leetcode')) return logo('leetcode.png');
   if (name.includes('githubcourse')) return logo('sac-github-course.png');
   if (name.includes('devpal')) return logo('devpal.png');
 
-  return logo('github.png', true);
+  return logo('github.png');
 };
 
 export default function Projects() {
@@ -248,12 +248,12 @@ function ProjectCard({ repo, index, isEs }) {
             wrapperClassName={
               photoUrl
                 ? 'h-full w-full'
-                : 'flex h-full w-full items-center justify-center'
+                : 'flex items-center justify-center dark:rounded-2xl dark:bg-white dark:px-6 dark:py-4 dark:shadow-lg'
             }
             className={
               photoUrl
                 ? 'relative z-10 h-full w-full object-cover'
-                : `relative z-10 h-28 w-auto max-w-[75%] object-contain ${logo.darkInvert ? 'dark:brightness-0 dark:invert' : ''}`
+                : 'relative z-10 h-28 w-auto max-w-[75%] object-contain'
             }
             minWidth={photoUrl ? undefined : 144}
             loading="lazy"

@@ -163,7 +163,7 @@ export default function Hero() {
                   src={getImagePath('/work/colgate-palmolive.png')}
                   alt="Colgate-Palmolive"
                   wrapperClassName="flex items-center justify-center"
-                  className="h-4 w-auto object-contain md:h-5"
+                  className="h-4 w-auto object-contain brightness-0 invert md:h-5"
                   minWidth={40}
                 />
               </span>

@@ -34,8 +34,6 @@ export default function CertificatesPage() {
     <section className="relative min-h-screen bg-primary py-24 px-6 text-foreground md:px-10 overflow-hidden">
       
       {/* Subtle background ambient elements to match JourneyPage */}
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-accent/5 rounded-full blur-[100px] pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-accent/5 rounded-full blur-[100px] pointer-events-none" />
 
       <div className="relative z-10 mx-auto max-w-6xl">
         {/* Header */}
@@ -75,7 +73,7 @@ function CertificateCard({ certificate, language, variants }) {
       style={{ perspective: 1000 }}
     >
       {/* Hover accent gradient top border */}
-      <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-accent-light via-accent to-accent-dark opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-40" />
+      <div className="absolute top-0 left-0 right-0 h-1.5 bg-accent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-40" />
 
       <div className="relative h-56 w-full overflow-hidden bg-white dark:bg-hero-layer-1 flex items-center justify-center border-b border-muted dark:border-transparent">
         <SkeletonImage

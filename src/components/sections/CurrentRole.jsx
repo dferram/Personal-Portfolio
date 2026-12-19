@@ -126,7 +126,7 @@ export default function CurrentRole() {
                   src={getImagePath('/work/colgate-palmolive.png')}
                   alt="Colgate-Palmolive"
                   wrapperClassName="flex items-center justify-center"
-                  className="h-16 w-auto object-contain"
+                  className="h-16 w-auto object-contain brightness-0 invert"
                   minWidth={120}
                 />
               </div>
@@ -221,7 +221,7 @@ export default function CurrentRole() {
                   src={getImagePath('/work/colgate-palmolive.png')}
                   alt="Colgate-Palmolive"
                   wrapperClassName="flex items-center justify-center"
-                  className="h-4 w-auto"
+                  className="h-4 w-auto brightness-0 invert"
                   minWidth={48}
                 />
               </span>
