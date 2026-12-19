@@ -8,7 +8,21 @@ import { motion } from 'framer-motion';
 
 export default function PageHeader({ title, subtitle, className = '' }) {
   const words = title.trim().split(/\s+/);
-  const last = words.length > 1 ? words.pop() : null;
+  let head = '';
+  let last;
+  if (words.length > 1) {
+    last = words.pop();
+    head = `${words.join(' ')} `;
+  } else {
+    const t = words[0];
+    const i = t.lastIndexOf('-');
+    if (i > 0 && i < t.length - 1) {
+      head = t.slice(0, i + 1);
+      last = t.slice(i + 1);
+    } else {
+      last = t;
+    }
+  }
 
   return (
     <header className={`relative text-center mb-20 ${className}`}>
@@ -42,7 +56,7 @@ export default function PageHeader({ title, subtitle, className = '' }) {
       >
         {last ? (
           <>
-            {words.join(' ')}{' '}
+            {head}
             <span className="relative inline-block text-accent">
               {last}
               {/* Subrayado curvo dibujado a mano */}
