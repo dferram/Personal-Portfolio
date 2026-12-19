@@ -51,7 +51,7 @@ export default function GitHubStats({ username = 'dferram' }) {
   };
 
   const gradient = buildGradient(accentColor, theme['accent-light'], isDarkTheme);
-  const emptyColor = isDarkTheme ? '#161b22' : '#ebedf0';
+  const emptyColor = isDarkTheme ? '#2a1b21' : '#ebedf0';
   const wallColors = [emptyColor, ...gradient];
 
   return (
@@ -61,8 +61,8 @@ export default function GitHubStats({ username = 'dferram' }) {
         {/* Header */}
         <motion.div
           className="mb-10 space-y-4"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
         >
@@ -79,9 +79,9 @@ export default function GitHubStats({ username = 'dferram' }) {
 
         {/* Contributions Wall */}
         <motion.div
-          className="p-8 rounded-2xl bg-primary-dark/50 border border-white/5 shadow-2xl overflow-hidden"
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
+          className="p-8 rounded-2xl bg-primary-dark/50 border border-black/10 dark:border-white/10 shadow-2xl overflow-hidden"
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.7, ease: 'easeOut', delay: 0.1 }}
           onViewportEnter={() => setCalVisible(true)}

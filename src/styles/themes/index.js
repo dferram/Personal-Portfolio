@@ -14,6 +14,9 @@ import forestGreenTheme from './forest-green';
 import sunsetWarmTheme from './sunset-warm';
 import midnightPurpleTheme from './midnight-purple';
 import racingRedTheme from './racing-red';
+import retroSolarDarkTheme from './retro-solar-dark';
+import wineTheme from './wine';
+import wineDarkTheme from './wine-dark';
 
 /* 
  * ════════════════════════════════════════════════════════
@@ -30,11 +33,16 @@ import racingRedTheme from './racing-red';
  *    sunsetWarmTheme     → Atardecer Calido      (rosas y naranjas)
  *    midnightPurpleTheme → Medianoche Purpura    (purpura oscuro)
  *    racingRedTheme      → Racing Red            (rojo F1 y negro)
+ *    wineTheme           → Vino                  (marfil y burdeos) — ACTIVO
+ *    wineDarkTheme       → Vino Oscuro           (dark mode automatico)
  *
  *  Para ver una preview de cada tema, abre /estilos en el navegador.
  */
 
-export const activeTheme = retroSolarTheme;
+export const activeTheme = wineTheme;
+
+/* Tema usado cuando el modo oscuro esta activo (toggle de la navbar) */
+export const activeDarkTheme = wineDarkTheme;
 
 /* 
  * EXPORTACION DE TODOS LOS TEMAS
@@ -46,6 +54,9 @@ export const allThemes = {
   classic: classicTheme,
   darkElegant: darkElegantTheme,
   retroSolar: retroSolarTheme,
+  retroSolarDark: retroSolarDarkTheme,
+  wine: wineTheme,
+  wineDark: wineDarkTheme,
   techPastel: techPastelTheme,
   oceanBreeze: oceanBreezeTheme,
   forestGreen: forestGreenTheme,
@@ -65,4 +76,7 @@ export {
   sunsetWarmTheme,
   midnightPurpleTheme,
   racingRedTheme,
+  retroSolarDarkTheme,
+  wineTheme,
+  wineDarkTheme,
 };

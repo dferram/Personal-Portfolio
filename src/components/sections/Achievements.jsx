@@ -53,7 +53,7 @@ export default function Achievements() {
         {/* Featured: NASA Space Apps */}
         <motion.article
           {...fadeUp(0.1)}
-          className="group relative flex flex-col md:flex-row md:items-center gap-8 md:gap-12 rounded-3xl border border-black/10 bg-primary/60 backdrop-blur-sm p-8 md:p-10 overflow-hidden transition-all duration-300 hover:border-accent/50 hover:shadow-clean-lg"
+          className="group relative flex flex-col md:flex-row md:items-center gap-8 md:gap-12 rounded-3xl border border-black/10 dark:border-white/10 bg-primary/60 dark:bg-white/[0.04] backdrop-blur-sm p-8 md:p-10 overflow-hidden transition-all duration-300 hover:border-accent/50 hover:shadow-clean-lg"
         >
           <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-accent/50 to-transparent" />
 
@@ -77,7 +77,7 @@ export default function Achievements() {
             </p>
           </div>
 
-          <div className="shrink-0 flex md:flex-col items-center md:items-end gap-3 md:gap-1 md:border-l md:border-black/10 md:pl-10 border-t md:border-t-0 border-black/10 pt-6 md:pt-0">
+          <div className="shrink-0 flex md:flex-col items-center md:items-end gap-3 md:gap-1 md:border-l md:border-black/10 md:dark:border-white/10 md:pl-10 border-t md:border-t-0 border-black/10 dark:border-white/10 pt-6 md:pt-0">
             <FaTrophy className="text-accent" size={22} />
             <span className="text-5xl md:text-6xl font-black text-accent leading-none tracking-tight">
               Top 12
@@ -94,7 +94,7 @@ export default function Achievements() {
             <motion.article
               key={title}
               {...fadeUp(0.16 + i * 0.08)}
-              className="group relative rounded-3xl border border-black/10 bg-primary/60 backdrop-blur-sm p-6 overflow-hidden transition-all duration-300 hover:border-accent/50 hover:shadow-clean-lg hover:-translate-y-1"
+              className="group relative rounded-3xl border border-black/10 dark:border-white/10 bg-primary/60 dark:bg-white/[0.04] backdrop-blur-sm p-6 overflow-hidden transition-all duration-300 hover:border-accent/50 hover:shadow-clean-lg hover:-translate-y-1"
             >
               <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent" />
 
