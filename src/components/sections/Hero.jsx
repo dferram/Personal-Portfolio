@@ -173,7 +173,7 @@ export default function Hero() {
                   src={getImagePath('/work/colgate-palmolive.png')}
                   alt="Colgate-Palmolive"
                   wrapperClassName="flex items-center justify-center"
-                  className="h-4 w-auto object-contain brightness-0 invert md:h-5"
+                  className="h-4 w-auto object-contain md:h-5"
                   minWidth={40}
                 />
               </span>
@@ -192,7 +192,7 @@ export default function Hero() {
             </h1>
 
             {/* Role */}
-            <div className="mt-9 border-t border-black/10 dark:border-white/10 pt-7 md:mt-12">
+            <div className="mt-9 border-t border-black/10 pt-7 md:mt-12">
               <h2 className="text-base font-bold uppercase tracking-[0.14em] text-foreground-light md:text-lg">
                 {subtitleParts.map((part, i) => (
                   <Fragment key={part}>
@@ -205,7 +205,7 @@ export default function Hero() {
           </div>
 
           {/* Bottom meta bar */}
-          <div className="relative border-t border-black/10 dark:border-white/10">
+          <div className="relative border-t border-black/10">
             <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-6 py-4 text-[10px] font-bold uppercase tracking-[0.25em] text-muted md:px-10 md:text-[11px]">
               <span>{isEs ? 'México' : 'Mexico'}</span>
               <span>©{new Date().getFullYear()}</span>
