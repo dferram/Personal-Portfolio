@@ -140,43 +140,37 @@ export default function About() {
             viewport={{ once: true, margin: '-80px' }}
             transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1], delay: 0.1 }}
           >
-            <div className="relative w-full max-w-sm sm:max-w-md lg:max-w-none lg:h-full lg:max-h-[620px]">
+            <div className="relative w-full max-w-xs sm:max-w-sm">
               {/* Ambient warm glow */}
               <div className="absolute -inset-4 rounded-3xl bg-accent/10 blur-2xl opacity-70 pointer-events-none" />
 
-              {/* Offset architectural accent frame */}
+              {/* Offset accent frame */}
               <div
                 aria-hidden="true"
-                className="absolute inset-0 translate-x-3 translate-y-3 rounded-3xl border-2 border-accent/30 bg-accent/5 pointer-events-none"
+                className="absolute inset-0 translate-x-3 translate-y-3 rounded-3xl border-2 border-accent/30 pointer-events-none"
               />
 
-              {/* Main editorial frame */}
-              <div className="relative h-full w-full rounded-3xl border border-black/10 dark:border-white/10 bg-primary p-2.5 shadow-clean-lg">
-                {/* Top accent bar */}
-                <div className="absolute top-0 left-8 right-8 h-[3px] rounded-b-full bg-gradient-to-r from-accent-light via-accent to-accent-dark opacity-80" />
-
-                {/* Corner editorial brackets */}
-                <span aria-hidden="true" className="absolute top-4 left-4 h-4 w-4 border-t-2 border-l-2 border-accent/60 rounded-tl-md z-20 pointer-events-none" />
-                <span aria-hidden="true" className="absolute top-4 right-4 h-4 w-4 border-t-2 border-r-2 border-accent/60 rounded-tr-md z-20 pointer-events-none" />
-                <span aria-hidden="true" className="absolute bottom-4 left-4 h-4 w-4 border-b-2 border-l-2 border-accent/60 rounded-bl-md z-20 pointer-events-none" />
-                <span aria-hidden="true" className="absolute bottom-4 right-4 h-4 w-4 border-b-2 border-r-2 border-accent/60 rounded-br-md z-20 pointer-events-none" />
-
-                {/* Cropped & zoomed portrait */}
-                <div className="relative aspect-[3/4] lg:aspect-auto lg:h-full w-full overflow-hidden rounded-2xl border border-accent/20 bg-primary-dark">
+              {/* Frame + caption */}
+              <figure className="relative w-full rounded-3xl border border-black/10 dark:border-white/10 bg-primary p-2.5 shadow-clean-lg">
+                <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-primary-dark">
                   <SkeletonImage
                     src={getImagePath(PROFILE_PHOTO)}
                     alt="Fernando Ramírez"
-                    wrapperClassName="h-full w-full"
-                    className="w-full h-full object-cover object-[60%_65%] scale-[1.75] origin-[75%_82%]"
-                    tinyClassName="absolute inset-0 h-full w-full object-cover object-[60%_65%] scale-[1.85] origin-[75%_82%]"
+                    wrapperClassName="block h-full w-full"
+                    className="h-full w-full object-cover object-[50%_35%]"
+                    minHeight={280}
                   />
                   {/* Subtle warm vignette for depth */}
                   <div
                     aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent pointer-events-none"
+                    className="absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-transparent pointer-events-none"
                   />
                 </div>
-              </div>
+                <figcaption className="flex items-center justify-between gap-3 px-2.5 pb-1 pt-3 text-[10px] font-bold uppercase tracking-[0.22em] text-muted">
+                  <span className="text-accent">Fernando Ramírez</span>
+                  <span>©{new Date().getFullYear()}</span>
+                </figcaption>
+              </figure>
             </div>
           </motion.div>
 
