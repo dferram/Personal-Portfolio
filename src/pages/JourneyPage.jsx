@@ -3,6 +3,7 @@ import { useI18n } from '@/i18n/I18nProvider';
 import { JOURNEY_DATA } from '@/data/journeyData';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import PageHeader from '@/components/PageHeader';
+import SkeletonImage from '@/components/ui/SkeletonImage';
 
 export default function JourneyPage() {
   const { t, language } = useI18n();
@@ -190,18 +191,28 @@ function TimelineCard({ item, title, role, date, desc, isLeft, className = '' })
       transition={{ duration: 0.8, type: "spring", stiffness: 70, damping: 20 }}
       viewport={{ once: true, margin: "-100px" }}
     >
-      <div className="group flex flex-col overflow-hidden rounded-3xl bg-primary border border-black/10 shadow-clean transition-all duration-500 hover:-translate-y-3 hover:shadow-clean-lg hover:border-accent/40 relative z-30">
+      <div className="group flex flex-col overflow-hidden rounded-3xl bg-primary border border-black/10 dark:border-white/10 shadow-clean transition-all duration-500 hover:-translate-y-3 hover:shadow-clean-lg hover:border-accent/40 relative z-30">
 
         {/* Hover accent gradient top border */}
         <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-accent-light via-accent to-accent-dark opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-40" />
 
         {/* Card Header w/ Image */}
-        <div className={`relative h-48 w-full overflow-hidden flex items-center justify-center p-8 border-b border-black/10 ${item.invertLogo ? 'bg-accent' : 'bg-white'}`}>
-          <motion.img
-            src={item.imageUrl}
-            alt={title}
-            className={`max-h-full max-w-full object-contain filter drop-shadow-sm transition-transform duration-700 group-hover:scale-110 relative z-10 ${item.invertLogo ? 'brightness-0 invert' : ''}`}
-          />
+        <div className={`relative h-48 w-full overflow-hidden flex items-center justify-center p-8 border-b border-black/10 dark:border-white/10 ${item.invertLogo ? 'bg-accent' : 'bg-white dark:bg-[#e9e0d2]'}`}>
+          {item.logoPeek ? (
+            <SkeletonImage
+              src={item.imageUrl}
+              alt={title}
+              wrapperClassName="absolute inset-x-0 bottom-0 flex items-end justify-center"
+              className="h-44 translate-y-9 object-contain filter drop-shadow-sm transition-all duration-700 group-hover:scale-110 group-hover:translate-y-7 relative z-10"
+            />
+          ) : (
+            <SkeletonImage
+              src={item.imageUrl}
+              alt={title}
+              wrapperClassName="flex h-full w-full items-center justify-center"
+              className={`max-h-full max-w-full object-contain filter drop-shadow-sm transition-transform duration-700 group-hover:scale-110 relative z-10 ${item.invertLogo ? 'brightness-0 invert' : ''}`}
+            />
+          )}
           {/* Subtle inner overlay on hover */}
           <div className="absolute inset-0 bg-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
         </div>

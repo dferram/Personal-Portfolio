@@ -71,6 +71,12 @@ module.exports = {
         clean: '0 2px 8px rgba(0, 0, 0, 0.08)',
         'clean-lg': '0 4px 16px rgba(0, 0, 0, 0.12)',
       },
+      fontFamily: {
+        sans: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+        grotesk: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+        display: ['"Instrument Serif"', 'Georgia', 'serif'],
+        portfolio: ['Inter', 'system-ui', 'sans-serif'],
+      },
     },
   },
   plugins: [],

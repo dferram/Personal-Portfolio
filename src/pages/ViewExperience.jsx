@@ -9,6 +9,7 @@ import { useI18n } from '@/i18n/I18nProvider';
 import { getLocalizedValue } from '@/i18n/utils';
 import { FaChevronLeft, FaChevronRight, FaTimes } from 'react-icons/fa';
 import PageHeader from '@/components/PageHeader';
+import SkeletonImage from '@/components/ui/SkeletonImage';
 
 export default function ViewExperience() {
   const { id } = useParams();
@@ -84,18 +85,19 @@ export default function ViewExperience() {
             <motion.button
               key={i}
               type="button"
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
+              initial={{ opacity: 0, y: 26, scale: 0.97 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={{ once: true, margin: '-40px' }}
-              transition={{ duration: 0.5, ease: 'easeOut' }}
+              transition={{ duration: 0.55, ease: 'easeOut' }}
               className="group mb-4 md:mb-5 block w-full break-inside-avoid cursor-pointer"
               onClick={() => setLightboxIndex(i)}
             >
-              <div className="overflow-hidden rounded-lg md:rounded-xl border-[3px] md:border-4 border-white bg-white shadow-md transition-shadow duration-300 group-hover:shadow-xl">
-                <img
+              <div className="overflow-hidden rounded-lg md:rounded-xl border-[3px] md:border-4 border-white dark:border-[#e9e0d2] bg-white dark:bg-[#e9e0d2] shadow-md transition-shadow duration-300 group-hover:shadow-xl">
+                <SkeletonImage
                   src={photoUrl}
                   alt={`${localizedTitle} photo ${i + 1}`}
                   className="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.03]"
+                  minHeight={220}
                   loading="lazy"
                 />
               </div>
@@ -150,16 +152,23 @@ export default function ViewExperience() {
               </>
             )}
 
-            <motion.img
+            <motion.div
               key={lightboxIndex}
-              src={allPhotos[lightboxIndex]}
-              alt={`${localizedTitle} photo ${lightboxIndex + 1}`}
-              className="max-h-[85vh] max-w-full rounded-lg shadow-2xl object-contain"
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.3, ease: 'easeOut' }}
+              className="flex max-h-[85vh] max-w-full items-center justify-center"
               onClick={(e) => e.stopPropagation()}
-            />
+            >
+              <SkeletonImage
+                src={allPhotos[lightboxIndex]}
+                alt={`${localizedTitle} photo ${lightboxIndex + 1}`}
+                className="max-h-[85vh] max-w-full rounded-lg shadow-2xl object-contain"
+                wrapperClassName="rounded-lg"
+                minHeight={320}
+                minWidth={240}
+              />
+            </motion.div>
 
             <span className="absolute bottom-6 left-1/2 -translate-x-1/2 text-white/70 text-sm font-semibold tracking-widest">
               {lightboxIndex + 1} / {allPhotos.length}

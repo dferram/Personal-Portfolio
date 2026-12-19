@@ -3,6 +3,7 @@ import { useI18n } from '@/i18n/I18nProvider';
 import { getLocalizedValue } from '@/i18n/utils';
 import { motion } from 'framer-motion';
 import PageHeader from '@/components/PageHeader';
+import SkeletonImage from '@/components/ui/SkeletonImage';
 
 export default function CertificatesPage() {
   const { t, language } = useI18n();
@@ -21,9 +22,10 @@ export default function CertificatesPage() {
   };
 
   const cardVariants = {
-    hidden: { opacity: 0 },
+    hidden: { opacity: 0, y: 26 },
     visible: {
       opacity: 1,
+      y: 0,
       transition: { duration: 0.7, ease: 'easeOut' },
     },
   };
@@ -75,10 +77,11 @@ function CertificateCard({ certificate, language, variants }) {
       {/* Hover accent gradient top border */}
       <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-accent-light via-accent to-accent-dark opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-40" />
 
-      <div className="relative h-56 w-full overflow-hidden bg-white flex items-center justify-center border-b border-muted">
-        <motion.img
+      <div className="relative h-56 w-full overflow-hidden bg-white dark:bg-[#e9e0d2] flex items-center justify-center border-b border-muted">
+        <SkeletonImage
           src={certificate.imageUrl}
           alt={`${localizedTitle} - ${localizedIssuer}`}
+          wrapperClassName="h-full w-full"
           className="h-full w-full object-contain p-6 filter drop-shadow-sm transition-transform duration-700 group-hover:scale-110 relative z-10"
         />
         {/* Subtle inner overlay on hover */}
