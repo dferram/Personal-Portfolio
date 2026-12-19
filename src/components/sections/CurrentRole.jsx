@@ -18,6 +18,16 @@ const fadeUp = (delay = 0) => ({
   transition: { duration: 0.7, ease: 'easeOut', delay },
 });
 
+// Renderiza marcadores **negrita** dentro de los textos de los proyectos
+const renderRich = (text) =>
+  text.split('**').map((part, i) =>
+    i % 2 ? (
+      <strong key={i} className="font-bold text-foreground">{part}</strong>
+    ) : (
+      part
+    )
+  );
+
 const STACK = [
   { name: 'JavaScript',        color: '#b8a900', Icon: SiJavascript },
   { name: 'Google Apps Script', color: '#4285F4', Icon: SiGoogleappsscript },
@@ -209,19 +219,11 @@ export default function CurrentRole() {
           {...fadeUp(0.2)}
         >
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-            <div>
-              <div className="flex items-center gap-4">
-                <div className="h-2 w-12 rounded-full bg-accent" />
-                <h3 className="text-2xl font-black uppercase tracking-tight text-foreground">
-                  {isEs ? 'Proyectos Destacados' : 'Featured Projects'}
-                </h3>
-              </div>
-              <p className="mt-3 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">
-                <FiLock size={11} className="text-accent" />
-                {isEs
-                  ? 'Herramientas reales en uso diario — detalles internos bajo NDA'
-                  : 'Real tools in daily use — internals kept under NDA'}
-              </p>
+            <div className="flex items-center gap-4">
+              <div className="h-2 w-12 rounded-full bg-accent" />
+              <h3 className="text-2xl font-black uppercase tracking-tight text-foreground">
+                {isEs ? 'Proyectos Destacados' : 'Featured Projects'}
+              </h3>
             </div>
             <span className="pb-1 text-[11px] font-bold uppercase tracking-[0.25em] text-muted">
               ( {String(projects.length).padStart(2, '0')} )
@@ -268,14 +270,14 @@ export default function CurrentRole() {
                 </div>
 
                 <p className="text-sm text-muted leading-relaxed">
-                  {project.description}
+                  {renderRich(project.description)}
                 </p>
 
                 <ul className="mt-3 space-y-1.5 flex-1">
                   {project.highlights?.map((item) => (
                     <li key={item} className="flex items-start gap-2 text-[13px] text-muted leading-snug">
                       <span className="mt-[5px] h-1.5 w-1.5 rounded-full bg-accent shrink-0" />
-                      {item}
+                      {renderRich(item)}
                     </li>
                   ))}
                 </ul>
