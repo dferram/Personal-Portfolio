@@ -148,6 +148,75 @@
   }
 }
 
+/*
+ * Skeleton loading — shimmer temático.
+ * Usa --color-foreground a baja opacidad, así funciona igual en temas
+ * claros y oscuros sin configuración extra.
+ */
+@layer components {
+  .skeleton {
+    position: relative;
+    overflow: hidden;
+    background-color: rgba(128, 128, 128, 0.14);
+    background-color: color-mix(
+      in srgb,
+      var(--color-foreground, #888) 9%,
+      transparent
+    );
+  }
+
+  .skeleton::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    translate: -100% 0;
+    background: linear-gradient(
+      100deg,
+      transparent 25%,
+      rgba(255, 255, 255, 0.5) 50%,
+      transparent 75%
+    );
+    background: linear-gradient(
+      100deg,
+      transparent 25%,
+      color-mix(in srgb, var(--color-foreground, #888) 16%, transparent) 50%,
+      transparent 75%
+    );
+    animation: skeleton-sweep 1.7s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    animation-delay: var(--skeleton-delay, 0ms);
+  }
+}
+
+@keyframes skeleton-sweep {
+  to {
+    translate: 100% 0;
+  }
+}
+
+/* Fade + leve ascenso para imágenes que terminan de cargar */
+@keyframes imageReveal {
+  0% {
+    opacity: 0;
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .skeleton::after {
+    animation: none;
+  }
+  .animate-fadeInScale {
+    animation: none;
+  }
+}
+
 /* Hide scrollbar for carousel */
 @layer utilities {
   .scrollbar-hide {

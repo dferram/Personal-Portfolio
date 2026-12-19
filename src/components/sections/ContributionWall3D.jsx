@@ -571,7 +571,7 @@ export default function ContributionWall3D({ username, colors, muted, visible })
       // Month labels on the long edge facing the camera
       if (Math.abs(cos) >= 0.35) {
         const edge = cos >= 0 ? DAYS + 0.9 : -0.9;
-        ctx.font = '600 11px Inter, sans-serif';
+        ctx.font = '600 11px "Space Grotesk", sans-serif';
         ctx.fillStyle = R.muted;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'top';
@@ -746,8 +746,24 @@ export default function ContributionWall3D({ username, colors, muted, visible })
 
       {/* Loading / error overlays — the canvas stays mounted so its setup effect always runs */}
       {!model && !failed && (
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-accent"></div>
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center px-4">
+          <div
+            className="grid w-full max-w-3xl gap-[4px]"
+            style={{ gridTemplateColumns: 'repeat(26, minmax(0, 1fr))' }}
+            aria-hidden="true"
+          >
+            {Array.from({ length: 26 * 7 }).map((_, i) => {
+              const col = Math.floor(i / 7);
+              const row = i % 7;
+              return (
+                <span
+                  key={i}
+                  className="skeleton aspect-square w-full rounded-[3px]"
+                  style={{ '--skeleton-delay': `${col * 55 + row * 22}ms` }}
+                />
+              );
+            })}
+          </div>
         </div>
       )}
       {failed && (
@@ -771,7 +787,7 @@ export default function ContributionWall3D({ username, colors, muted, visible })
 
       {/* Day detail panel */}
       {selected && (
-        <div className="absolute top-3 right-3 z-30 w-[290px] max-w-[82%] animate-fadeInScale rounded-2xl border border-black/10 bg-primary/95 backdrop-blur-md p-5 shadow-2xl">
+        <div className="absolute top-3 right-3 z-30 w-[290px] max-w-[82%] animate-fadeInScale rounded-2xl border border-black/10 dark:border-white/10 bg-primary/95 backdrop-blur-md p-5 shadow-2xl">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-muted">
@@ -789,7 +805,7 @@ export default function ContributionWall3D({ username, colors, muted, visible })
             </div>
             <button
               onClick={() => setSelected(null)}
-              className="shrink-0 rounded-lg p-1.5 text-muted hover:bg-black/5 hover:text-foreground transition-colors"
+              className="shrink-0 rounded-lg p-1.5 text-muted hover:bg-black/5 dark:hover:bg-white/10 hover:text-foreground transition-colors"
               aria-label="Close"
             >
               <FaTimes size={13} />
@@ -866,7 +882,7 @@ export default function ContributionWall3D({ username, colors, muted, visible })
               </p>
             )}
             {unaccounted > 0 && (
-              <p className="rounded-lg bg-black/5 px-2.5 py-1.5 text-muted italic">
+              <p className="rounded-lg bg-black/5 dark:bg-white/[0.07] px-2.5 py-1.5 text-muted italic">
                 {t(insideWindow ? 'github.privateMore' : 'github.privateUncertain').replace('{n}', unaccounted)}
               </p>
             )}
