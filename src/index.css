@@ -45,8 +45,22 @@
 
   ::selection {
     background-color: rgba(26, 42, 235, 0.25);
-    color: #0a0a0a;
+    background-color: color-mix(in srgb, var(--color-accent, #8f2440) 28%, transparent);
+    color: var(--color-foreground, #0a0a0a);
   }
+}
+
+/*
+ * Transición de color suave SOLO durante el cambio claro/oscuro.
+ * ThemeContext agrega .theme-switching al <html> por ~450ms al alternar.
+ */
+.theme-switching,
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: background-color 0.4s ease, border-color 0.4s ease,
+    color 0.4s ease, fill 0.4s ease, stroke 0.4s ease,
+    box-shadow 0.4s ease !important;
 }
 
 /* Utility classes for pill badges and buttons */
@@ -66,6 +80,17 @@
   box-shadow: 0 4px 24px -1px rgba(0, 0, 0, 0.1);
   color: #1a1a1a;
   @apply inline-flex items-center justify-center rounded-full transition-all duration-300 hover:bg-white/60 hover:scale-105;
+}
+
+.dark .btn-glass {
+  background: rgba(40, 26, 32, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 4px 24px -1px rgba(0, 0, 0, 0.45);
+  color: var(--color-foreground, #f4eaea);
+}
+
+.dark .btn-glass:hover {
+  background: rgba(52, 34, 42, 0.65);
 }
 
 .spark-overlay {

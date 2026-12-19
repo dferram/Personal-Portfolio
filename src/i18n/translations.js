@@ -15,6 +15,7 @@ export const translations = {
       notFoundDescription: 'No pudimos encontrar un proyecto con el identificador proporcionado.',
       metrics: { heading: 'Ficha técnica', role: 'Rol', duration: 'Duración', team: 'Equipo', year: 'Año' },
       linkLabels: { github: 'Código', demo: 'Demo', certificate: 'Certificado' },
+      settings: { label: 'Ajustes', appearance: 'Apariencia', light: 'Claro', dark: 'Oscuro', language: 'Idioma' },
     },
     navbar: {
       links: [
@@ -141,6 +142,7 @@ export const translations = {
       notFoundDescription: 'We could not find a project with the provided identifier.',
       metrics: { heading: 'Tech brief', role: 'Role', duration: 'Duration', team: 'Team', year: 'Year' },
       linkLabels: { github: 'Code', demo: 'Demo', certificate: 'Certificate' },
+      settings: { label: 'Settings', appearance: 'Appearance', light: 'Light', dark: 'Dark', language: 'Language' },
     },
     navbar: {
       links: [

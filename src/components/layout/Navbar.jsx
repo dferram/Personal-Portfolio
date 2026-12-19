@@ -1,13 +1,113 @@
 import { useState, useEffect, useLayoutEffect, useRef, Fragment } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useI18n } from '@/i18n/I18nProvider';
-import { FiMenu, FiX } from 'react-icons/fi';
+import { useTheme } from '@/context/ThemeContext';
+import { FiMenu, FiX, FiSun, FiMoon, FiSettings } from 'react-icons/fi';
 import { AnimatePresence, motion } from 'framer-motion';
 
 const LANG_OPTIONS = ['es', 'en'];
 
-export default function Navbar() {
+const SettingsMenu = () => {
   const { t, language, setLanguage } = useI18n();
+  const { isDark, toggleDarkMode } = useTheme();
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+  const s = t('common.settings') ?? {};
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e) => {
+      if (ref.current && !ref.current.contains(e.target)) setOpen(false);
+    };
+    const onKey = (e) => {
+      if (e.key === 'Escape') setOpen(false);
+    };
+    document.addEventListener('mousedown', onDown);
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDown);
+      document.removeEventListener('keydown', onKey);
+    };
+  }, [open]);
+
+  const segmentedBtn = (active) =>
+    `flex items-center justify-center gap-1.5 rounded-lg px-2 py-2 text-[11px] font-bold uppercase tracking-widest transition-colors duration-200 ${
+      active ? 'bg-accent text-white shadow-sm' : 'text-muted hover:text-foreground'
+    }`;
+
+  return (
+    <div className="relative z-50" ref={ref}>
+      <motion.button
+        type="button"
+        onClick={() => setOpen((o) => !o)}
+        aria-label={s.label ?? 'Ajustes'}
+        aria-expanded={open}
+        title={s.label ?? 'Ajustes'}
+        animate={{ rotate: open ? 60 : 0 }}
+        transition={{ duration: 0.3, ease: 'easeOut' }}
+        className="flex h-9 w-9 items-center justify-center rounded-full border border-accent/20 bg-primary-dark/70 shadow-sm transition-colors duration-300 hover:text-accent"
+        style={{ color: 'var(--color-header-text)' }}
+      >
+        <FiSettings size={15} />
+      </motion.button>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0, y: -8, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -8, scale: 0.95 }}
+            transition={{ duration: 0.18, ease: 'easeOut' }}
+            className="absolute right-0 top-[calc(100%+10px)] w-60 origin-top-right rounded-2xl border border-accent/20 p-4 shadow-clean-lg backdrop-blur-xl"
+            style={{ backgroundColor: 'var(--color-header-bg)' }}
+          >
+            <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-muted">
+              {s.appearance ?? 'Apariencia'}
+            </p>
+            <div className="grid grid-cols-2 gap-1 rounded-xl border border-black/10 bg-black/[0.03] p-1 dark:border-white/10 dark:bg-white/[0.05]">
+              <button
+                type="button"
+                onClick={() => isDark && toggleDarkMode()}
+                aria-pressed={!isDark}
+                className={segmentedBtn(!isDark)}
+              >
+                <FiSun size={13} /> {s.light ?? 'Claro'}
+              </button>
+              <button
+                type="button"
+                onClick={() => !isDark && toggleDarkMode()}
+                aria-pressed={isDark}
+                className={segmentedBtn(isDark)}
+              >
+                <FiMoon size={13} /> {s.dark ?? 'Oscuro'}
+              </button>
+            </div>
+
+            <p className="mb-2 mt-4 text-[10px] font-bold uppercase tracking-[0.2em] text-muted">
+              {s.language ?? 'Idioma'}
+            </p>
+            <div className="grid grid-cols-2 gap-1 rounded-xl border border-black/10 bg-black/[0.03] p-1 dark:border-white/10 dark:bg-white/[0.05]">
+              {LANG_OPTIONS.map((lang) => (
+                <button
+                  key={lang}
+                  type="button"
+                  onClick={() => setLanguage(lang)}
+                  aria-pressed={language === lang}
+                  className={segmentedBtn(language === lang)}
+                >
+                  {t(`common.languageOptions.${lang}`) ?? lang.toUpperCase()}
+                </button>
+              ))}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  );
+};
+
+export default function Navbar() {
+  const { t } = useI18n();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const brand = t('common.brand') ?? 'Portfolio';
   const links = t('navbar.links') ?? [];
@@ -225,36 +325,18 @@ export default function Navbar() {
 
         </div>
 
-        {/* Language Switcher */}
-        <div className="hidden items-center justify-end lg:flex">
-          <div className="flex items-center gap-1 rounded-full border border-accent/20 bg-primary-dark/70 px-1.5 py-1 text-[11px] font-semibold uppercase tracking-[0.15em] shadow-sm" style={{ color: 'var(--color-header-text)' }}>
-            {LANG_OPTIONS.map((lang) => (
-              <button
-                key={lang}
-                type="button"
-                onClick={() => setLanguage(lang)}
-                aria-pressed={language === lang}
-                className={`rounded-full px-3 py-1 transition duration-300 ${
-                  language === lang
-                    ? 'bg-accent text-white shadow-sm'
-                    : 'text-muted hover:text-foreground'
-                }`}
-              >
-                {t(`common.languageOptions.${lang}`) ?? lang.toUpperCase()}
-              </button>
-            ))}
-          </div>
+        {/* Settings (idioma + apariencia) + Mobile Toggle */}
+        <div className="flex items-center justify-end gap-1">
+          <SettingsMenu />
+          <button
+            className="lg:hidden z-50 p-2 focus:outline-none"
+            style={{ color: 'var(--color-header-text)' }}
+            onClick={() => setIsMenuOpen(!isMenuOpen)}
+            aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+          >
+            {isMenuOpen ? <FiX size={28} /> : <FiMenu size={28} />}
+          </button>
         </div>
-
-        {/* Mobile Toggle Button */}
-        <button
-          className="lg:hidden z-50 p-2 focus:outline-none justify-self-end"
-          style={{ color: 'var(--color-header-text)' }}
-          onClick={() => setIsMenuOpen(!isMenuOpen)}
-          aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
-        >
-          {isMenuOpen ? <FiX size={28} /> : <FiMenu size={28} />}
-        </button>
 
         {/* Mobile Menu Overlay */}
         <AnimatePresence>
@@ -313,27 +395,6 @@ export default function Navbar() {
                     </Fragment>
                   );
                 })}
-
-                {/* Mobile Language Switcher */}
-                <div className="flex items-center gap-4 mt-8">
-                  {LANG_OPTIONS.map((lang) => (
-                    <button
-                      key={lang}
-                      type="button"
-                      onClick={() => {
-                        setLanguage(lang);
-                        // Optional: Close menu on language switch? usually better to keep open
-                      }}
-                      className={`rounded-full px-6 py-3 text-sm font-bold uppercase tracking-widest transition duration-300 border ${
-                        language === lang
-                          ? 'bg-accent text-white border-accent'
-                          : 'bg-transparent text-muted border-gray-300 hover:border-foreground hover:text-foreground'
-                      }`}
-                    >
-                      {t(`common.languageOptions.${lang}`) ?? lang.toUpperCase()}
-                    </button>
-                  ))}
-                </div>
 
 
               </div>

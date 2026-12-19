@@ -23,6 +23,9 @@ const themeDescriptions = {
   sunsetWarm:     'Atardecer Cálido — rosas y naranjas',
   midnightPurple: 'Medianoche Púrpura — oscuro profundo',
   racingRed:      'Racing Red — rojo F1 y negro',
+  retroSolarDark: 'Terracota Oscuro — carbón cálido',
+  wine:           'Vino — marfil y burdeos (activo)',
+  wineDark:       'Vino Oscuro — ciruela carbón y rosa',
 };
 
 const ThemePreview = ({ theme }) => (
