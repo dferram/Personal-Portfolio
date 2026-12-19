@@ -75,16 +75,22 @@ const skillsDataRaw = [
     ],
   },
   {
+    id: 'cloud',
+    title: 'Cloud & DevOps',
+    items: [
+      { name: 'AWS', icon: `/images/${SKILLS_ICONS.aws}` },
+      { name: 'Azure', icon: `/images/${SKILLS_ICONS.azure}` },
+      { name: 'Google Cloud', icon: `/images/${SKILLS_ICONS.gcp}` },
+      { name: 'Docker', icon: `/images/${SKILLS_ICONS.docker}` },
+    ],
+  },
+  {
     id: 'tools',
     title: 'Tools & Platforms',
     items: [
       { name: 'Git', icon: `/images/${SKILLS_ICONS.git}` },
-      { name: 'GitHub', icon: `/logos/github.png` },
+      { name: 'GitHub', icon: `/logos/github.png`, darkInvert: true },
       { name: 'Arch Linux', icon: `/images/${SKILLS_ICONS.archlinux}` },
-      { name: 'Google Cloud', icon: `/images/${SKILLS_ICONS.gcp}` },
-      { name: 'AWS', icon: `/images/${SKILLS_ICONS.aws}` },
-      { name: 'Azure', icon: `/images/${SKILLS_ICONS.azure}` },
-      { name: 'Docker', icon: `/images/${SKILLS_ICONS.docker}` },
       { name: 'Figma', icon: `/images/${SKILLS_ICONS.figma}` },
     ],
   },

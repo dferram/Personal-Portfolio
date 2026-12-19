@@ -27,19 +27,20 @@ const cardVariants = {
 
 const getRepoLogo = (repoName) => {
   const name = repoName.toLowerCase().replace(/[-_\s]/g, '');
-  if (name.includes('heimdall')) return getImagePath('/logos/nasa.png');
-  if (name.includes('archconfig')) return getImagePath('/logos/arch-linux.svg');
-  if (name.includes('honatu')) return getImagePath('/logos/honatu.png');
-  if (name.includes('aniei')) return getImagePath('/logos/aniei.png');
-  if (name.includes('visionfeast')) return getImagePath('/logos/visionfeast.png');
-  if (name.includes('razoconnect')) return getImagePath('/logos/razoconnect.png');
-  if (name.includes('taskkey')) return getImagePath('/logos/taskkey.png');
-  if (name.includes('fuzzy')) return getImagePath('/logos/fuzzymed.png');
-  if (name.includes('leetcode')) return getImagePath('/logos/leetcode.png');
-  if (name.includes('githubcourse')) return getImagePath('/logos/sac-github-course.png');
-  if (name.includes('devpal')) return getImagePath('/logos/devpal.png');
-  
-  return getImagePath('/logos/github.png');
+  const logo = (file, darkInvert = false) => ({ src: getImagePath(`/logos/${file}`), darkInvert });
+  if (name.includes('heimdall')) return logo('nasa.png');
+  if (name.includes('archconfig')) return logo('arch-linux.svg');
+  if (name.includes('honatu')) return logo('honatu.png');
+  if (name.includes('aniei')) return logo('aniei.png');
+  if (name.includes('visionfeast')) return logo('visionfeast.png');
+  if (name.includes('razoconnect')) return logo('razoconnect.png');
+  if (name.includes('taskkey')) return logo('taskkey.png');
+  if (name.includes('fuzzy')) return logo('fuzzymed.png');
+  if (name.includes('leetcode')) return logo('leetcode.png', true);
+  if (name.includes('githubcourse')) return logo('sac-github-course.png');
+  if (name.includes('devpal')) return logo('devpal.png');
+
+  return logo('github.png', true);
 };
 
 export default function Projects() {
@@ -158,7 +159,7 @@ export default function Projects() {
             {Array.from({ length: 6 }).map((_, i) => (
               <li
                 key={i}
-                className="flex h-full flex-col overflow-hidden rounded-2xl border border-muted bg-primary shadow-clean"
+                className="flex h-full flex-col overflow-hidden rounded-2xl border border-muted dark:border-transparent bg-primary shadow-clean"
               >
                 <Skeleton className="h-40 w-full" delay={i * 90} />
                 <div className="flex flex-1 flex-col gap-3 p-6">
@@ -200,7 +201,8 @@ function ProjectCard({ repo, index, isEs }) {
     );
 
   const photoUrl = localMatch?.images?.hero || localMatch?.images?.gallery?.[0];
-  const logoUrl = photoUrl || getRepoLogo(repo.name);
+  const logo = getRepoLogo(repo.name);
+  const logoUrl = photoUrl || logo.src;
   const demoUrl =
     repo.homepage || localMatch?.links?.demo || localMatch?.links?.visit_store;
 
@@ -230,14 +232,14 @@ function ProjectCard({ repo, index, isEs }) {
       viewport={{ once: true, margin: '-40px' }}
       className="h-full"
     >
-      <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-muted bg-primary shadow-clean transition-all duration-500 hover:border-accent/40 hover:shadow-clean-lg">
+      <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-muted dark:border-transparent bg-primary shadow-clean transition-all duration-500 hover:border-accent/40 hover:shadow-clean-lg">
         {/* Hover accent gradient top border */}
         <div className="absolute left-0 right-0 top-0 z-40 h-1.5 bg-gradient-to-r from-accent-light via-accent to-accent-dark opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
         {/* Cover — foto del proyecto o logo (GitHub si no tiene propio) */}
         <div
-          className={`relative h-40 w-full overflow-hidden border-b border-muted ${
-            photoUrl ? 'bg-primary-dark' : 'flex items-center justify-center bg-white dark:bg-[#e9e0d2]'
+          className={`relative h-40 w-full overflow-hidden border-b border-muted dark:border-transparent ${
+            photoUrl ? 'bg-primary-dark' : 'flex items-center justify-center bg-white dark:bg-hero-layer-1'
           }`}
         >
           <SkeletonImage
@@ -251,19 +253,19 @@ function ProjectCard({ repo, index, isEs }) {
             className={
               photoUrl
                 ? 'relative z-10 h-full w-full object-cover'
-                : 'relative z-10 h-20 w-auto max-w-[70%] object-contain'
+                : `relative z-10 h-28 w-auto max-w-[75%] object-contain ${logo.darkInvert ? 'dark:brightness-0 dark:invert' : ''}`
             }
-            minWidth={photoUrl ? undefined : 112}
+            minWidth={photoUrl ? undefined : 144}
             loading="lazy"
             onError={(e) => {
-              e.currentTarget.src = getRepoLogo(repo.name);
+              e.currentTarget.src = logo.src;
             }}
           />
           {/* Subtle inner overlay on hover */}
           <div className="absolute inset-0 bg-accent/5 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
           {/* Index + year */}
-          <span className="absolute left-4 top-4 z-20 rounded-full border border-black/10 dark:border-white/15 bg-white/80 dark:bg-[#21171c]/75 px-2.5 py-1 text-[10px] font-bold tracking-[0.2em] text-foreground/60 backdrop-blur-sm">
+          <span className="absolute left-4 top-4 z-20 rounded-full border border-black/10 bg-white/80 dark:bg-[#21171c]/75 px-2.5 py-1 text-[10px] font-bold tracking-[0.2em] text-foreground/60 backdrop-blur-sm">
             {String(index + 1).padStart(2, '0')}
           </span>
           {year && (
@@ -293,7 +295,7 @@ function ProjectCard({ repo, index, isEs }) {
               {techs.map((tech) => (
                 <span
                   key={tech}
-                  className="rounded-full border border-black/10 dark:border-white/10 bg-black/[0.04] dark:bg-white/[0.07] px-2.5 py-1 text-[10px] font-semibold text-muted"
+                  className="rounded-full border border-black/10 bg-black/[0.04] dark:bg-white/[0.07] px-2.5 py-1 text-[10px] font-semibold text-muted"
                 >
                   {tech}
                 </span>
@@ -308,7 +310,7 @@ function ProjectCard({ repo, index, isEs }) {
                 href={repo.html_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-black/10 dark:border-white/15 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-widest text-foreground transition-all duration-300 hover:border-accent hover:bg-accent/5 hover:text-accent"
+                className="inline-flex items-center gap-2 rounded-full border border-black/10 dark:border-transparent dark:bg-white/[0.05] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-widest text-foreground transition-all duration-300 hover:border-accent hover:bg-accent/5 hover:text-accent"
               >
                 <FaGithub size={13} /> Repo
               </a>
