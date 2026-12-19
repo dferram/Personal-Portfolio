@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import Navbar from '@/components/layout/Navbar';
 import PortfolioHome from '@/pages/HomePortfolio';
 import CertificatesPage from '@/pages/CertificatesPage';
@@ -46,13 +47,20 @@ function ScrollToTop() {
 }
 
 export default function App() {
+  const { pathname } = useLocation();
+
   return (
     <div className="min-h-screen bg-primary text-foreground">
 
       <Navbar />
       <ScrollToTop />
 
-      <main>
+      <motion.main
+        key={pathname}
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, ease: 'easeOut' }}
+      >
         <Routes>
         
           <Route path="/" element={<PortfolioHome />} />
@@ -65,7 +73,7 @@ export default function App() {
           <Route path="*" element={<PortfolioHome />} />
 
         </Routes>
-      </main>
+      </motion.main>
     </div>
   );
 }

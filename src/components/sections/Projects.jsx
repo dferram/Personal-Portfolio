@@ -1,23 +1,26 @@
 import React, { useState, useEffect } from 'react';
-import { FaGithub, FaExternalLinkAlt, FaChevronDown } from 'react-icons/fa';
-import { motion, AnimatePresence } from 'framer-motion';
+import { FaGithub, FaExternalLinkAlt, FaStar } from 'react-icons/fa';
+import { motion } from 'framer-motion';
 import { useI18n } from '@/i18n/I18nProvider';
 import { PROJECTS_DATA } from '@/data/projects';
 import { getImagePath } from '@/utils/paths';
+import Skeleton from '@/components/ui/Skeleton';
+import SkeletonImage from '@/components/ui/SkeletonImage';
 
 const fadeUp = (delay = 0) => ({
-  initial: { opacity: 0 },
-  whileInView: { opacity: 1 },
+  initial: { opacity: 0, y: 22 },
+  whileInView: { opacity: 1, y: 0 },
   viewport: { once: true, margin: '-80px' },
   transition: { duration: 0.6, ease: [0.25, 0.1, 0.25, 1], delay },
 });
 
 const cardVariants = {
-  hidden: { opacity: 0 },
+  hidden: { opacity: 0, y: 24 },
   visible: (i) => ({
     opacity: 1,
+    y: 0,
     scale: 1,
-    transition: { duration: 0.5, ease: 'easeOut', delay: i * 0.1 },
+    transition: { duration: 0.55, ease: 'easeOut', delay: (i % 3) * 0.08 },
   }),
 };
 
@@ -45,9 +48,13 @@ export default function Projects() {
   const sectionTitle = t('projects.title');
   const sectionDescription = t('projects.description');
 
+  // Última palabra del título en itálica serif terracota
+  const titleWords = (sectionTitle ?? '').split(' ');
+  const titleLast = titleWords.pop();
+  const titleFirst = titleWords.join(' ');
+
   const [repos, setRepos] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [openId, setOpenId] = useState(null);
 
   useEffect(() => {
     const CACHE_KEY = 'gh_repos_dferram';
@@ -113,21 +120,40 @@ export default function Projects() {
   return (
     <section id="proyectos" className="relative pt-16 pb-14 bg-primary-dark overflow-hidden">
       <div className="relative z-10 mx-auto max-w-6xl px-6">
-        {/* Section header — mismo formato editorial que Achievements */}
-        <motion.div className="flex items-center gap-4 mb-4" {...fadeUp(0)}>
-          <div className="h-2 w-20 rounded-full bg-accent" />
-          {sectionTag && (
-            <span className="inline-block rounded-full border-2 border-accent px-4 py-1 text-xs font-bold uppercase tracking-[0.3em] text-accent">
-              {sectionTag}
-            </span>
+        {/* Section header — formato editorial (dash + pill + serif italic) */}
+        <motion.div
+          className="flex flex-wrap items-end justify-between gap-6 mb-10"
+          {...fadeUp(0)}
+        >
+          <div>
+            <div className="flex items-center gap-4">
+              <div className="h-2 w-16 rounded-full bg-accent" />
+              {sectionTag && (
+                <span className="inline-block rounded-full border-2 border-accent px-4 py-1 text-xs font-bold uppercase tracking-[0.3em] text-accent">
+                  {sectionTag}
+                </span>
+              )}
+            </div>
+            <motion.h2
+              className="mt-6 text-4xl font-black uppercase tracking-tight text-foreground md:text-6xl"
+              {...fadeUp(0.08)}
+            >
+              {titleFirst}{' '}
+              <span className="font-display normal-case italic text-accent">
+                {titleLast}
+              </span>
+            </motion.h2>
+          </div>
+          {!loading && (
+            <div className="hidden items-center gap-3 pb-2 text-[11px] font-bold uppercase tracking-[0.25em] text-muted md:flex">
+              <span className="text-accent">
+                ( {String(repos.length).padStart(2, '0')} )
+              </span>
+              <span className="h-px w-10 bg-foreground/20" />
+              <span>{isEs ? 'Repos públicos' : 'Public repos'}</span>
+            </div>
           )}
         </motion.div>
-        <motion.h2
-          className="text-4xl font-black uppercase tracking-tight text-foreground md:text-5xl mb-10"
-          {...fadeUp(0.08)}
-        >
-          {sectionTitle}
-        </motion.h2>
         {sectionDescription && (
           <motion.p className="text-base text-muted md:text-lg -mt-6 mb-10 max-w-2xl" {...fadeUp(0.12)}>
             {sectionDescription}
@@ -135,125 +161,35 @@ export default function Projects() {
         )}
 
         {loading ? (
-          <div className="flex justify-center items-center h-64">
-            <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-accent"></div>
-          </div>
+          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <li
+                key={i}
+                className="flex h-full flex-col overflow-hidden rounded-2xl border border-muted bg-primary shadow-clean"
+              >
+                <Skeleton className="h-40 w-full" delay={i * 90} />
+                <div className="flex flex-1 flex-col gap-3 p-6">
+                  <Skeleton className="h-5 w-3/5 rounded-full" delay={i * 90} />
+                  <Skeleton className="h-3.5 w-full rounded-full" delay={i * 90 + 40} />
+                  <Skeleton className="h-3.5 w-4/5 rounded-full" delay={i * 90 + 40} />
+                  <div className="mt-2 flex gap-2">
+                    <Skeleton className="h-6 w-16 rounded-full" delay={i * 90 + 80} />
+                    <Skeleton className="h-6 w-20 rounded-full" delay={i * 90 + 120} />
+                    <Skeleton className="h-6 w-14 rounded-full" delay={i * 90 + 160} />
+                  </div>
+                  <Skeleton className="mt-4 h-8 w-28 rounded-full" delay={i * 90 + 200} />
+                </div>
+              </li>
+            ))}
+          </ul>
         ) : (
-          /* Editorial index — compact rows, the whole row links to the repo */
           <motion.ul
             {...fadeUp(0.14)}
-            className="grid grid-cols-1 lg:grid-cols-2 gap-x-12 border-t border-black/10"
+            className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
           >
-            {repos.map((repo, i) => {
-              const localMatch = repo.__local ?? PROJECTS_DATA.find(p => p.links?.github?.toLowerCase() === repo.html_url.toLowerCase() || p.id === repo.name.toLowerCase());
-              const logoUrl = localMatch?.images?.hero || localMatch?.images?.gallery?.[0] || getRepoLogo(repo.name);
-              const demoUrl = repo.homepage || localMatch?.links?.demo || localMatch?.links?.visit_store;
-              const title = repo.__local
-                ? (isEs ? localMatch?.title?.es : localMatch?.title?.en) ?? repo.name
-                : repo.name;
-              const desc = repo.__local
-                ? (isEs ? localMatch?.overview?.es : localMatch?.overview?.en)
-                : (repo.description || (isEs ? 'Sin descripción disponible.' : 'No description available.'));
-
-              const isOpen = openId === repo.id;
-
-              return (
-                <motion.li
-                  key={repo.id}
-                  custom={i}
-                  variants={cardVariants}
-                  initial="hidden"
-                  whileInView="visible"
-                  viewport={{ once: true, margin: '-40px' }}
-                  className="border-b border-black/10"
-                >
-                  <button
-                    type="button"
-                    onClick={() => setOpenId(isOpen ? null : repo.id)}
-                    aria-expanded={isOpen}
-                    className="group flex w-full items-center gap-4 px-2 py-4 -mx-2 rounded-xl text-left transition-colors duration-300 hover:bg-black/[0.03]"
-                  >
-                    {/* Logo mark */}
-                    <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-black/[0.04] p-2 transition-transform duration-300 group-hover:scale-105">
-                      <img
-                        src={logoUrl}
-                        alt=""
-                        className="max-h-full max-w-full object-contain"
-                        loading="lazy"
-                        onError={(e) => {
-                          e.currentTarget.src = getRepoLogo(repo.name);
-                        }}
-                      />
-                    </span>
-
-                    <span className="min-w-0 flex-1 truncate font-bold text-foreground transition-colors group-hover:text-accent">
-                      {title}
-                    </span>
-
-                    <motion.span
-                      animate={{ rotate: isOpen ? 180 : 0 }}
-                      transition={{ duration: 0.25 }}
-                      className="shrink-0 text-muted group-hover:text-accent"
-                    >
-                      <FaChevronDown size={13} />
-                    </motion.span>
-                  </button>
-
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        key="detail"
-                        initial={{ height: 0, opacity: 0 }}
-                        animate={{ height: 'auto', opacity: 1 }}
-                        exit={{ height: 0, opacity: 0 }}
-                        transition={{ duration: 0.35, ease: [0.4, 0, 0.2, 1] }}
-                        className="overflow-hidden"
-                      >
-                        <div className="pb-5 pl-16 pr-4 space-y-4">
-                          <p className="text-sm leading-relaxed text-muted">{desc}</p>
-
-                          {(repo.language || repo.topics?.length) && (
-                            <div className="flex flex-wrap gap-2">
-                              {repo.language && (
-                                <span className="px-3 py-1 rounded-full bg-accent/10 text-accent border border-accent/20 text-xs font-semibold">
-                                  {repo.language}
-                                </span>
-                              )}
-                              {repo.topics?.slice(0, 4).map(t => (
-                                <span key={t} className="px-3 py-1 rounded-full bg-black/[0.04] text-muted border border-black/10 text-xs font-medium">
-                                  {t}
-                                </span>
-                              ))}
-                            </div>
-                          )}
-
-                          <div className="flex items-center gap-5">
-                            <a
-                              href={repo.html_url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-foreground hover:text-accent transition-colors"
-                            >
-                              <FaGithub size={15} /> Repo
-                            </a>
-                            {demoUrl && (
-                              <a
-                                href={demoUrl}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-foreground hover:text-accent transition-colors"
-                              >
-                                <FaExternalLinkAlt size={12} /> Demo
-                              </a>
-                            )}
-                          </div>
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </motion.li>
-              );
-            })}
+            {repos.map((repo, i) => (
+              <ProjectCard key={repo.id} repo={repo} index={i} isEs={isEs} />
+            ))}
           </motion.ul>
         )}
       </div>
@@ -261,3 +197,165 @@ export default function Projects() {
   );
 }
 
+function ProjectCard({ repo, index, isEs }) {
+  const localMatch =
+    repo.__local ??
+    PROJECTS_DATA.find(
+      (p) =>
+        p.links?.github?.toLowerCase() === repo.html_url?.toLowerCase() ||
+        p.id === repo.name.toLowerCase()
+    );
+
+  const photoUrl = localMatch?.images?.hero || localMatch?.images?.gallery?.[0];
+  const logoUrl = photoUrl || getRepoLogo(repo.name);
+  const isGenericLogo = logoUrl === getImagePath('/logos/github.png');
+  const demoUrl =
+    repo.homepage || localMatch?.links?.demo || localMatch?.links?.visit_store;
+
+  const title =
+    (isEs ? localMatch?.title?.es : localMatch?.title?.en) ?? repo.name;
+  const subtitle = isEs ? localMatch?.subtitle?.es : localMatch?.subtitle?.en;
+  const desc =
+    (isEs ? localMatch?.overview?.es : localMatch?.overview?.en) ||
+    repo.description ||
+    (isEs ? 'Sin descripción disponible.' : 'No description available.');
+  const year = localMatch?.year ?? repo.created_at?.slice(0, 4);
+  const isOngoing = localMatch?.isOngoing;
+
+  const techs = (
+    localMatch?.technologies ??
+    [repo.language, ...(repo.topics ?? [])].filter(Boolean)
+  ).slice(0, 4);
+
+  const stars = repo.stargazers_count ?? 0;
+
+  return (
+    <motion.li
+      custom={index}
+      variants={cardVariants}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, margin: '-40px' }}
+      className="h-full"
+    >
+      <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-muted bg-primary shadow-clean transition-all duration-500 hover:-translate-y-2 hover:border-accent/40 hover:shadow-clean-lg">
+        {/* Hover accent gradient top border */}
+        <div className="absolute left-0 right-0 top-0 z-40 h-1.5 bg-gradient-to-r from-accent-light via-accent to-accent-dark opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+
+        {/* Cover — foto del proyecto, logo o monograma */}
+        <div
+          className={`relative h-40 w-full overflow-hidden border-b border-muted ${
+            photoUrl ? 'bg-primary-dark' : 'flex items-center justify-center bg-white dark:bg-[#e9e0d2]'
+          }`}
+        >
+          {isGenericLogo ? (
+            /* Sin logo propio → monograma con la inicial del proyecto */
+            <span className="flex h-20 w-20 items-center justify-center rounded-3xl border border-accent/20 bg-accent/10 text-4xl font-black text-accent transition-transform duration-700 group-hover:scale-110">
+              {title.charAt(0).toUpperCase()}
+            </span>
+          ) : (
+            <SkeletonImage
+              src={logoUrl}
+              alt={title}
+              wrapperClassName={
+                photoUrl
+                  ? 'h-full w-full'
+                  : 'flex h-full w-full items-center justify-center'
+              }
+              className={
+                photoUrl
+                  ? 'relative z-10 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105'
+                  : 'relative z-10 h-20 w-auto max-w-[70%] object-contain transition-transform duration-700 group-hover:scale-110'
+              }
+              minWidth={photoUrl ? undefined : 112}
+              loading="lazy"
+              onError={(e) => {
+                e.currentTarget.src = getRepoLogo(repo.name);
+              }}
+            />
+          )}
+          {/* Subtle inner overlay on hover */}
+          <div className="absolute inset-0 bg-accent/5 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+
+          {/* Index + year */}
+          <span className="absolute left-4 top-4 z-20 rounded-full border border-black/10 dark:border-white/15 bg-white/80 dark:bg-[#21171c]/75 px-2.5 py-1 text-[10px] font-bold tracking-[0.2em] text-foreground/60 backdrop-blur-sm">
+            {String(index + 1).padStart(2, '0')}
+          </span>
+          {year && (
+            <span className="absolute right-4 top-4 z-20 rounded-full border border-accent/20 bg-accent/10 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-accent backdrop-blur-sm">
+              {year}
+            </span>
+          )}
+        </div>
+
+        {/* Body */}
+        <div className="flex flex-1 flex-col p-6">
+          <h3 className="text-lg font-black leading-snug text-foreground transition-colors duration-300 group-hover:text-accent">
+            {title}
+          </h3>
+          {subtitle && (
+            <p className="mt-1 line-clamp-1 text-[11px] font-bold uppercase tracking-[0.15em] text-accent/80">
+              {subtitle}
+            </p>
+          )}
+
+          <p className="mt-3 line-clamp-3 flex-none text-sm leading-relaxed text-muted">
+            {desc}
+          </p>
+
+          {techs.length > 0 && (
+            <div className="mt-4 flex flex-wrap gap-1.5">
+              {techs.map((tech) => (
+                <span
+                  key={tech}
+                  className="rounded-full border border-black/10 dark:border-white/10 bg-black/[0.04] dark:bg-white/[0.07] px-2.5 py-1 text-[10px] font-semibold text-muted"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+          )}
+
+          {/* Footer — links + stars + status */}
+          <div className="mt-auto flex items-center justify-between gap-3 pt-5">
+            <div className="flex items-center gap-2">
+              <a
+                href={repo.html_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-full border border-black/10 dark:border-white/15 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-widest text-foreground transition-all duration-300 hover:border-accent hover:bg-accent/5 hover:text-accent"
+              >
+                <FaGithub size={13} /> Repo
+              </a>
+              {demoUrl && (
+                <a
+                  href={demoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/5 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-widest text-accent transition-all duration-300 hover:bg-accent hover:text-white"
+                >
+                  <FaExternalLinkAlt size={11} /> Demo
+                </a>
+              )}
+            </div>
+
+            {isOngoing ? (
+              <span className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-accent">
+                <span className="relative flex h-1.5 w-1.5">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
+                </span>
+                {isEs ? 'En curso' : 'Ongoing'}
+              </span>
+            ) : stars > 0 ? (
+              <span className="flex items-center gap-1.5 text-xs font-bold text-muted">
+                <FaStar size={11} className="text-accent" />
+                {stars}
+              </span>
+            ) : null}
+          </div>
+        </div>
+      </article>
+    </motion.li>
+  );
+}

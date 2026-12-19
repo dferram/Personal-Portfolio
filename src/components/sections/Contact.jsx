@@ -5,18 +5,20 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useI18n } from '@/i18n/I18nProvider';
 
 import { getImagePath } from '@/utils/paths';
+import Skeleton from '@/components/ui/Skeleton';
 
 const fadeUp = (delay = 0) => ({
-  initial: { opacity: 0 },
-  whileInView: { opacity: 1 },
+  initial: { opacity: 0, y: 24 },
+  whileInView: { opacity: 1, y: 0 },
   viewport: { once: true, margin: '-80px' },
   transition: { duration: 0.7, ease: 'easeOut', delay },
 });
 
 const linkVariants = {
-  hidden: { opacity: 0 },
+  hidden: { opacity: 0, y: 16 },
   visible: (i) => ({
     opacity: 1,
+    y: 0,
     transition: { duration: 0.5, ease: 'easeOut', delay: i * 0.08 },
   }),
 };
@@ -50,6 +52,7 @@ const CONTACT_LINKS = [
 
 export default function Contact() {
   const [isCvOpen, setIsCvOpen] = useState(false);
+  const [cvLoaded, setCvLoaded] = useState(false);
   const { t } = useI18n();
   const tag = t('contact.tag');
   const title = t('contact.title') ?? 'Contacto';
@@ -72,13 +75,16 @@ export default function Contact() {
             </span>
           </div>
           <h2 className="mt-6 text-4xl font-black uppercase tracking-tight text-foreground md:text-6xl">
-            {titleFirst} <span className="italic text-accent">{titleLast}</span>
+            {titleFirst}{' '}
+            <span className="font-display normal-case italic text-accent">
+              {titleLast}
+            </span>
           </h2>
         </motion.div>
 
         {/* Index rows — icono + canal + handle, con flecha diagonal al hover */}
         <motion.ul
-          className="mt-12 border-t border-black/10"
+          className="mt-12 border-t border-black/10 dark:border-white/10"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: '-60px' }}
@@ -91,16 +97,16 @@ export default function Contact() {
                 key={link.key}
                 custom={i}
                 variants={linkVariants}
-                className="border-b border-black/10"
+                className="border-b border-black/10 dark:border-white/10"
               >
                 <a
                   href={link.href}
-                  onClick={isCv ? (e) => { e.preventDefault(); setIsCvOpen(true); } : undefined}
+                  onClick={isCv ? (e) => { e.preventDefault(); setCvLoaded(false); setIsCvOpen(true); } : undefined}
                   target={!isCv && link.href.startsWith('http') ? '_blank' : undefined}
                   rel={!isCv && link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  className="group flex items-center gap-4 px-2 py-5 -mx-2 rounded-xl transition-colors duration-300 hover:bg-black/[0.03] cursor-pointer"
+                  className="group flex items-center gap-4 px-2 py-5 -mx-2 rounded-xl transition-colors duration-300 hover:bg-black/[0.03] dark:hover:bg-white/[0.05] cursor-pointer"
                 >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-black/[0.04] text-foreground transition-colors duration-300 group-hover:bg-accent group-hover:text-white">
+                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-black/[0.04] dark:bg-white/[0.08] text-foreground transition-colors duration-300 group-hover:bg-accent group-hover:text-white">
                     {link.icon}
                   </span>
                   <span className="min-w-0 flex-1">
@@ -148,10 +154,23 @@ export default function Contact() {
                 <FaTimes size={18} />
               </button>
               
+              {/* Skeleton mientras el PDF carga */}
+              {!cvLoaded && (
+                <div className="absolute inset-0 flex flex-col gap-5 p-8 md:p-12">
+                  <Skeleton className="h-10 w-2/5 rounded-lg" />
+                  <Skeleton className="h-4 w-3/5 rounded-full" delay={80} />
+                  <Skeleton className="h-4 w-1/2 rounded-full" delay={140} />
+                  <div className="mt-4 grid flex-1 grid-cols-[1fr_2fr] gap-6">
+                    <Skeleton className="h-full rounded-xl" delay={200} />
+                    <Skeleton className="h-full rounded-xl" delay={280} />
+                  </div>
+                </div>
+              )}
               <iframe
                 src={`${CONTACT_LINKS.find(l => l.key === 'cv').href}#toolbar=0`}
-                className="w-full h-full border-none rounded-2xl"
+                className={`relative w-full h-full border-none rounded-2xl transition-opacity duration-500 ${cvLoaded ? 'opacity-100' : 'opacity-0'}`}
                 title="CV Preview"
+                onLoad={() => setCvLoaded(true)}
               />
             </motion.div>
           </motion.div>

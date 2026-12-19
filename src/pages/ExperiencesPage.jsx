@@ -12,6 +12,7 @@ import { EXPERIENCES_DATA } from '@/data/experiencesData';
 import { useI18n } from '@/i18n/I18nProvider';
 import { getLocalizedValue } from '@/i18n/utils';
 import PageHeader from '@/components/PageHeader';
+import SkeletonImage from '@/components/ui/SkeletonImage';
 
 const SCROLL_KEY = 'experiences:scrollY';
 
@@ -88,8 +89,8 @@ function ExperienceCard({ experience, language, index, onOpen, t }) {
 
   return (
     <motion.article
-      initial={{ opacity: 0 }}
-      whileInView={{ opacity: 1 }}
+      initial={{ opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.6, ease: 'easeOut', delay: (index % 3) * 0.08 }}
       className="group relative flex h-full flex-col overflow-hidden rounded-2xl bg-primary border border-muted shadow-clean transition-all duration-500 hover:-translate-y-3 hover:shadow-clean-lg hover:border-accent/40 cursor-pointer"
@@ -99,18 +100,21 @@ function ExperienceCard({ experience, language, index, onOpen, t }) {
       <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-accent-light via-accent to-accent-dark opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-40" />
 
       {/* Cover — logo del organizador (o foto random si no hay) */}
-      <div className={`relative h-52 w-full overflow-hidden border-b border-muted ${experience.logo ? `${experience.logoBg ?? 'bg-white'} flex items-center justify-center` : 'bg-primary-dark'}`}>
+      <div className={`relative h-52 w-full overflow-hidden border-b border-muted ${experience.logo ? `${experience.logoBg ?? 'bg-white dark:bg-[#e9e0d2]'} flex items-center justify-center` : 'bg-primary-dark'}`}>
         {experience.logo ? (
-          <img
+          <SkeletonImage
             src={experience.logo}
             alt={localizedTitle}
+            wrapperClassName="flex h-full w-full items-center justify-center"
             className={`${experience.logoBig ? 'h-32 md:h-36 max-w-[80%]' : 'h-24 max-w-[65%]'} w-auto object-contain transition-transform duration-700 group-hover:scale-110 relative z-10 ${experience.logoWhite ? 'brightness-0 invert' : ''}`}
+            minWidth={140}
             loading="lazy"
           />
         ) : photos[0] && (
-          <img
+          <SkeletonImage
             src={photos[0]}
             alt={localizedTitle}
+            wrapperClassName="h-full w-full"
             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 relative z-10"
             loading="lazy"
           />
