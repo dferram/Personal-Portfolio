@@ -96,7 +96,7 @@ export default function ViewExperience() {
                 <SkeletonImage
                   src={photoUrl}
                   alt={`${localizedTitle} photo ${i + 1}`}
-                  className="w-full h-auto block transition-transform duration-500 group-hover:scale-[1.03]"
+                  className="w-full h-auto block"
                   minHeight={220}
                   loading="lazy"
                 />

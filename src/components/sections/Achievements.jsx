@@ -59,7 +59,7 @@ export default function Achievements() {
 
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-4 mb-5">
-              <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-accent/10 border border-accent/25 text-accent transition-transform duration-300 group-hover:scale-110">
+              <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-accent/10 border border-accent/25 text-accent">
                 <featured.Icon size={20} />
               </span>
               <p className="text-[11px] font-black uppercase tracking-[0.25em] text-accent">
@@ -94,12 +94,12 @@ export default function Achievements() {
             <motion.article
               key={title}
               {...fadeUp(0.16 + i * 0.08)}
-              className="group relative rounded-3xl border border-black/10 dark:border-white/10 bg-primary/60 dark:bg-white/[0.04] backdrop-blur-sm p-6 overflow-hidden transition-all duration-300 hover:border-accent/50 hover:shadow-clean-lg hover:-translate-y-1"
+              className="group relative rounded-3xl border border-black/10 dark:border-white/10 bg-primary/60 dark:bg-white/[0.04] backdrop-blur-sm p-6 overflow-hidden transition-all duration-300 hover:border-accent/50 hover:shadow-clean-lg"
             >
               <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent" />
 
               <div className="flex items-center justify-between mb-4">
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-accent/10 border border-accent/25 text-accent transition-transform duration-300 group-hover:scale-110">
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-accent/10 border border-accent/25 text-accent">
                   <Icon size={18} />
                 </span>
                 <span className="rounded-full bg-accent/10 border border-accent/20 px-3 py-1 text-[10px] font-bold uppercase tracking-widest text-accent">

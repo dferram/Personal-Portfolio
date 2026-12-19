@@ -93,7 +93,7 @@ function ExperienceCard({ experience, language, index, onOpen, t }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
       transition={{ duration: 0.6, ease: 'easeOut', delay: (index % 3) * 0.08 }}
-      className="group relative flex h-full flex-col overflow-hidden rounded-2xl bg-primary border border-muted shadow-clean transition-all duration-500 hover:-translate-y-3 hover:shadow-clean-lg hover:border-accent/40 cursor-pointer"
+      className="group relative flex h-full flex-col overflow-hidden rounded-2xl bg-primary border border-muted shadow-clean transition-all duration-500 hover:shadow-clean-lg hover:border-accent/40 cursor-pointer"
       onClick={() => onOpen(experience.id)}
     >
       {/* Hover accent gradient top border */}
@@ -106,7 +106,7 @@ function ExperienceCard({ experience, language, index, onOpen, t }) {
             src={experience.logo}
             alt={localizedTitle}
             wrapperClassName="flex h-full w-full items-center justify-center"
-            className={`${experience.logoBig ? 'h-32 md:h-36 max-w-[80%]' : 'h-24 max-w-[65%]'} w-auto object-contain transition-transform duration-700 group-hover:scale-110 relative z-10 ${experience.logoWhite ? 'brightness-0 invert' : ''}`}
+            className={`${experience.logoBig ? 'h-32 md:h-36 max-w-[80%]' : 'h-24 max-w-[65%]'} w-auto object-contain relative z-10 ${experience.logoWhite ? 'brightness-0 invert' : ''}`}
             minWidth={140}
             loading="lazy"
           />
@@ -115,7 +115,7 @@ function ExperienceCard({ experience, language, index, onOpen, t }) {
             src={photos[0]}
             alt={localizedTitle}
             wrapperClassName="h-full w-full"
-            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 relative z-10"
+            className="w-full h-full object-cover relative z-10"
             loading="lazy"
           />
         )}

@@ -188,7 +188,7 @@ export default function CurrentRole() {
                       <tool.Icon
                         size={16}
                         style={{ color: tool.color }}
-                        className="transition-transform duration-300 group-hover:scale-110"
+                        className="transition-transform duration-300"
                       />
                     }
                     initial={{ opacity: 0 }}
@@ -236,7 +236,7 @@ export default function CurrentRole() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: 0.5, ease: 'easeOut', delay: (i % 3) * 0.08 }}
-                className="group relative flex flex-col rounded-3xl border border-black/10 dark:border-white/10 bg-primary-dark/60 backdrop-blur-sm p-6 overflow-hidden transition-all duration-300 hover:border-accent/50 hover:shadow-clean-lg hover:-translate-y-1"
+                className="group relative flex flex-col rounded-3xl border border-black/10 dark:border-white/10 bg-primary-dark/60 backdrop-blur-sm p-6 overflow-hidden transition-all duration-300 hover:border-accent/50 hover:shadow-clean-lg"
               >
                 {/* Top line accent */}
                 <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent" />
