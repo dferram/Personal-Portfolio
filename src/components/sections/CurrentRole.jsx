@@ -80,9 +80,6 @@ export default function CurrentRole() {
   return (
     <section className="relative py-20 overflow-hidden bg-primary">
 
-      {/* Ambient glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-accent/5 rounded-full blur-[120px] pointer-events-none" />
-
       <div className="relative z-10 mx-auto max-w-6xl px-6">
 
         {/* Section header */}
@@ -124,7 +121,6 @@ export default function CurrentRole() {
               transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1], delay: 0.14 }}
               className="relative inline-block"
             >
-              <div className="absolute inset-0 rounded-2xl bg-accent/20 blur-2xl scale-125" />
               <div className="relative rounded-2xl bg-accent px-8 py-6 shadow-clean-lg">
                 <SkeletonImage
                   src={getImagePath('/work/colgate-palmolive.png')}
@@ -249,7 +245,7 @@ export default function CurrentRole() {
                 className="group relative flex flex-col rounded-3xl border border-black/10 bg-primary-dark/60 backdrop-blur-sm p-6 overflow-hidden transition-all duration-300 hover:border-accent/50 hover:shadow-clean-lg"
               >
                 {/* Top line accent */}
-                <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent" />
+                <div className="absolute top-0 left-0 right-0 h-px bg-accent/40" />
 
                 <div className="flex items-start justify-between gap-3 mb-3">
                   <h4 className="text-lg font-black text-foreground leading-snug">

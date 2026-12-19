@@ -43,8 +43,6 @@ export default function Achievements() {
 
   return (
     <section className="relative py-16 bg-primary-dark overflow-hidden">
-      {/* Ambient glow */}
-      <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-[500px] h-[300px] bg-accent/5 rounded-full blur-[110px] pointer-events-none" />
 
       <div className="relative z-10 mx-auto max-w-6xl px-6">
         {/* Section header */}
@@ -80,7 +78,7 @@ export default function Achievements() {
               {...fadeUp(0.1 + i * 0.08)}
               className="group relative overflow-hidden rounded-3xl border border-black/10 bg-primary/60 dark:bg-white/[0.04] backdrop-blur-sm transition-all duration-300 hover:border-accent/50 hover:shadow-clean-lg"
             >
-              <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-accent/50 to-transparent" />
+              <div className="absolute top-0 left-0 right-0 h-px bg-accent/50" />
 
               <div className="flex flex-col md:flex-row md:items-stretch">
                 <div className="flex-1 min-w-0 p-8 md:p-10">
