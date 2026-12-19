@@ -71,7 +71,7 @@ function CertificateCard({ certificate, language, variants }) {
   return (
     <motion.article
       variants={variants}
-      className="group relative flex h-full flex-col overflow-hidden rounded-2xl bg-primary border border-muted shadow-clean transition-all duration-500 hover:-translate-y-3 hover:shadow-clean-lg hover:border-accent/40 z-30"
+      className="group relative flex h-full flex-col overflow-hidden rounded-2xl bg-primary border border-muted shadow-clean transition-all duration-500 hover:shadow-clean-lg hover:border-accent/40 z-30"
       style={{ perspective: 1000 }}
     >
       {/* Hover accent gradient top border */}
@@ -82,7 +82,7 @@ function CertificateCard({ certificate, language, variants }) {
           src={certificate.imageUrl}
           alt={`${localizedTitle} - ${localizedIssuer}`}
           wrapperClassName="h-full w-full"
-          className="h-full w-full object-contain p-6 filter drop-shadow-sm transition-transform duration-700 group-hover:scale-110 relative z-10"
+          className="h-full w-full object-contain p-6 filter drop-shadow-sm relative z-10"
         />
         {/* Subtle inner overlay on hover */}
         <div className="absolute inset-0 bg-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />

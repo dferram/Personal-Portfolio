@@ -8,7 +8,7 @@ export default function TechChip({ name, icon, className = '', ...props }) {
       {...props}
       className={`group inline-flex min-w-0 items-center gap-2.5 py-1.5 transition-colors duration-300 ${className}`}
     >
-      <span className="flex h-6 w-6 shrink-0 items-center justify-center text-foreground/70 transition-all duration-300 group-hover:scale-110 group-hover:text-accent">
+      <span className="flex h-6 w-6 shrink-0 items-center justify-center text-foreground/70 transition-all duration-300 group-hover:text-accent">
         {icon}
       </span>
       <span className="truncate text-sm font-bold text-foreground/80 transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-accent">

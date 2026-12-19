@@ -230,7 +230,7 @@ function ProjectCard({ repo, index, isEs }) {
       viewport={{ once: true, margin: '-40px' }}
       className="h-full"
     >
-      <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-muted bg-primary shadow-clean transition-all duration-500 hover:-translate-y-2 hover:border-accent/40 hover:shadow-clean-lg">
+      <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-muted bg-primary shadow-clean transition-all duration-500 hover:border-accent/40 hover:shadow-clean-lg">
         {/* Hover accent gradient top border */}
         <div className="absolute left-0 right-0 top-0 z-40 h-1.5 bg-gradient-to-r from-accent-light via-accent to-accent-dark opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
@@ -250,8 +250,8 @@ function ProjectCard({ repo, index, isEs }) {
             }
             className={
               photoUrl
-                ? 'relative z-10 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105'
-                : 'relative z-10 h-20 w-auto max-w-[70%] object-contain transition-transform duration-700 group-hover:scale-110'
+                ? 'relative z-10 h-full w-full object-cover'
+                : 'relative z-10 h-20 w-auto max-w-[70%] object-contain'
             }
             minWidth={photoUrl ? undefined : 112}
             loading="lazy"
