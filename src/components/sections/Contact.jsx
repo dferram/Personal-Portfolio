@@ -6,6 +6,7 @@ import { useI18n } from '@/i18n/I18nProvider';
 
 import { getImagePath } from '@/utils/paths';
 import Skeleton from '@/components/ui/Skeleton';
+import AccentTitle from '@/components/ui/AccentTitle';
 
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 24 },
@@ -58,11 +59,6 @@ export default function Contact() {
   const title = t('contact.title') ?? 'Contacto';
   const linkLabels = t('contact.links') ?? {};
 
-  // Última palabra en itálica terracota — mismo tratamiento que PageHeader
-  const titleWords = title.split(' ');
-  const titleLast = titleWords.pop();
-  const titleFirst = titleWords.join(' ');
-
   return (
     <section id="contacto" className="relative py-24 bg-primary">
       <div className="relative z-10 mx-auto max-w-4xl px-6">
@@ -75,10 +71,7 @@ export default function Contact() {
             </span>
           </div>
           <h2 className="mt-6 text-4xl font-black uppercase tracking-tight text-foreground md:text-6xl">
-            {titleFirst}{' '}
-            <span className="font-display normal-case italic text-accent">
-              {titleLast}
-            </span>
+            <AccentTitle text={title} />
           </h2>
         </motion.div>
 

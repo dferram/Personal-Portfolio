@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import ContributionWall3D from './ContributionWall3D';
 import { motion } from 'framer-motion';
 import { useI18n } from '@/i18n/I18nProvider';
@@ -51,7 +51,7 @@ export default function GitHubStats({ username = 'dferram' }) {
   };
 
   const gradient = buildGradient(accentColor, theme['accent-light'], isDarkTheme);
-  const emptyColor = isDarkTheme ? '#2a1b21' : '#ebedf0';
+  const emptyColor = isDarkTheme ? theme['primary-dark'] : '#ebedf0';
   const wallColors = [emptyColor, ...gradient];
 
   return (

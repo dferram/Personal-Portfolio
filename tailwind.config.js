@@ -74,7 +74,6 @@ module.exports = {
       fontFamily: {
         sans: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
         grotesk: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
-        display: ['"Instrument Serif"', 'Georgia', 'serif'],
         portfolio: ['Inter', 'system-ui', 'sans-serif'],
       },
     },

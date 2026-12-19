@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
 import Navbar from '@/components/layout/Navbar';
 import PortfolioHome from '@/pages/HomePortfolio';
 import CertificatesPage from '@/pages/CertificatesPage';
@@ -47,33 +47,41 @@ function ScrollToTop() {
 }
 
 export default function App() {
-  const { pathname } = useLocation();
+  const location = useLocation();
 
   return (
-    <div className="min-h-screen bg-primary text-foreground">
+    // reducedMotion="user" — respeta prefers-reduced-motion del SO:
+    // desactiva transforms/parallax de framer-motion (los fades siguen).
+    <MotionConfig reducedMotion="user">
+      <div className="min-h-screen bg-primary text-foreground">
 
-      <Navbar />
-      <ScrollToTop />
+        <Navbar />
+        <ScrollToTop />
 
-      <motion.main
-        key={pathname}
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4, ease: 'easeOut' }}
-      >
-        <Routes>
-        
-          <Route path="/" element={<PortfolioHome />} />
-        
-          <Route path="/certificados" element={<CertificatesPage />} />
-          <Route path="/experiencias" element={<ExperiencesPage />} />
-          <Route path="/experiencia/:id" element={<ViewExperience />} />
-          <Route path="/recorrido" element={<JourneyPage />} />
-          <Route path="/estilos" element={<ThemeAdminPanel />} />
-          <Route path="*" element={<PortfolioHome />} />
+        {/* mode="wait": la página saliente hace su exit antes de montar la nueva */}
+        <AnimatePresence mode="wait">
+          <motion.main
+            key={location.pathname}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.3, ease: 'easeOut' }}
+          >
+            <Routes location={location}>
 
-        </Routes>
-      </motion.main>
-    </div>
+              <Route path="/" element={<PortfolioHome />} />
+
+              <Route path="/certificados" element={<CertificatesPage />} />
+              <Route path="/experiencias" element={<ExperiencesPage />} />
+              <Route path="/experiencia/:id" element={<ViewExperience />} />
+              <Route path="/recorrido" element={<JourneyPage />} />
+              <Route path="/estilos" element={<ThemeAdminPanel />} />
+              <Route path="*" element={<PortfolioHome />} />
+
+            </Routes>
+          </motion.main>
+        </AnimatePresence>
+      </div>
+    </MotionConfig>
   );
 }
