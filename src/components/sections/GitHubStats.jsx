@@ -3,6 +3,7 @@ import ContributionWall3D from './ContributionWall3D';
 import { motion } from 'framer-motion';
 import { useI18n } from '@/i18n/I18nProvider';
 import { useTheme } from '@/context/ThemeContext';
+import AccentTitle from '@/components/ui/AccentTitle';
 
 export default function GitHubStats({ username = 'dferram' }) {
   const { t } = useI18n();
@@ -60,26 +61,33 @@ export default function GitHubStats({ username = 'dferram' }) {
 
         {/* Header */}
         <motion.div
-          className="mb-10 space-y-4"
+          className="flex flex-wrap items-end justify-between gap-6"
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
         >
-          <div className="flex items-center gap-4">
-            <div className="h-2 w-20 rounded-full bg-accent" />
-            <span className="inline-block rounded-full border-2 border-accent px-4 py-1 text-xs font-bold uppercase tracking-[0.3em] text-accent">
-              {t('github.tag')}
-            </span>
+          <div>
+            <div className="flex items-center gap-4">
+              <div className="h-2 w-16 rounded-full bg-accent" />
+              <span className="inline-block rounded-full border-2 border-accent px-4 py-1 text-xs font-bold uppercase tracking-[0.3em] text-accent">
+                {t('github.tag')}
+              </span>
+            </div>
+            <h2 className="mt-6 text-4xl font-black uppercase tracking-tight text-foreground md:text-6xl">
+              <AccentTitle text={t('github.contributions')} />
+            </h2>
           </div>
-          <h2 className="text-4xl font-black uppercase tracking-tight text-foreground md:text-5xl">
-            {t('github.contributions')}
-          </h2>
+          <div className="hidden items-center gap-3 pb-2 text-[11px] font-bold uppercase tracking-[0.25em] text-muted md:flex">
+            <span className="text-accent">( @{username} )</span>
+            <span className="h-px w-10 bg-foreground/20" />
+            <span>GitHub</span>
+          </div>
         </motion.div>
 
         {/* Contributions Wall */}
         <motion.div
-          className="p-8 rounded-2xl bg-primary-dark/50 border border-black/10 dark:border-white/10 shadow-2xl overflow-hidden"
+          className="mt-12 overflow-hidden rounded-3xl border border-black/10 bg-primary-dark/60 p-8 backdrop-blur-sm"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}

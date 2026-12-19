@@ -787,7 +787,7 @@ export default function ContributionWall3D({ username, colors, muted, visible })
 
       {/* Day detail panel */}
       {selected && (
-        <div className="absolute top-3 right-3 z-30 w-[290px] max-w-[82%] animate-fadeInScale rounded-2xl border border-black/10 dark:border-white/10 bg-primary/95 backdrop-blur-md p-5 shadow-2xl">
+        <div className="absolute top-3 right-3 z-30 w-[290px] max-w-[82%] animate-fadeInScale rounded-2xl border border-black/10 bg-primary/95 backdrop-blur-md p-5 shadow-2xl">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
               <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-muted">
@@ -891,13 +891,12 @@ export default function ContributionWall3D({ username, colors, muted, visible })
       )}
 
       {model && (
-        <div className="flex items-center justify-between gap-4 px-2 mt-1 text-xs">
-          <span className="text-muted">
-            <span className="font-bold text-foreground">{total.toLocaleString(localeOf(language))}</span>{' '}
+        <div className="mt-5 flex items-center justify-between gap-4 border-t border-black/10 px-1 pt-4">
+          <span className="text-[10px] font-bold uppercase tracking-[0.25em] text-muted">
+            <span className="text-foreground">{total.toLocaleString(localeOf(language))}</span>{' '}
             {t('github.lastYear')}
           </span>
-          <span className="hidden sm:block text-muted/70 text-[11px]">{t('github.hint')}</span>
-          <span className="flex items-center gap-1.5 text-muted">
+          <span className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.25em] text-muted">
             {t('github.less')}
             {colors.map(c => (
               <span

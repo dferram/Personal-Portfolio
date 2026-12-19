@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { FaGithub, FaLinkedin, FaEnvelope, FaFilePdf, FaTimes } from 'react-icons/fa';
-import { FiArrowUpRight } from 'react-icons/fi';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useI18n } from '@/i18n/I18nProvider';
 
@@ -77,7 +76,7 @@ export default function Contact() {
 
         {/* Index rows — icono + canal + handle, con flecha diagonal al hover */}
         <motion.ul
-          className="mt-12 border-t border-black/10 dark:border-white/10"
+          className="mt-12 border-t border-black/10"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, margin: '-60px' }}
@@ -90,30 +89,27 @@ export default function Contact() {
                 key={link.key}
                 custom={i}
                 variants={linkVariants}
-                className="border-b border-black/10 dark:border-white/10"
+                className="border-b border-black/10"
               >
                 <a
                   href={link.href}
                   onClick={isCv ? (e) => { e.preventDefault(); setCvLoaded(false); setIsCvOpen(true); } : undefined}
                   target={!isCv && link.href.startsWith('http') ? '_blank' : undefined}
                   rel={!isCv && link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                  className="group flex items-center gap-4 px-2 py-5 -mx-2 rounded-xl transition-colors duration-300 hover:bg-black/[0.03] dark:hover:bg-white/[0.05] cursor-pointer"
+                  className="group flex items-center gap-4 px-2 py-5 -mx-2 rounded-xl transition-colors duration-300 hover:bg-black/[0.03] dark:hover:bg-white/[0.05] cursor-pointer md:gap-6"
                 >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-black/[0.04] dark:bg-white/[0.08] text-foreground transition-colors duration-300 group-hover:bg-accent group-hover:text-white">
+                  <span className="w-8 shrink-0 text-[10px] font-bold tracking-[0.15em] text-muted">
+                    0{i + 1}
+                  </span>
+                  <span className="shrink-0 text-foreground transition-colors duration-300 group-hover:text-accent">
                     {link.icon}
                   </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block text-sm font-bold uppercase tracking-[0.15em] text-foreground transition-colors duration-300 group-hover:text-accent">
-                      {linkLabels?.[link.key] ?? link.key}
-                    </span>
-                    <span className="mt-0.5 block truncate text-sm text-muted">
-                      {link.display}
-                    </span>
+                  <span className="min-w-0 flex-1 truncate text-base font-black uppercase tracking-[0.14em] text-foreground transition-all duration-300 group-hover:translate-x-1 group-hover:text-accent md:text-lg">
+                    {linkLabels?.[link.key] ?? link.key}
                   </span>
-                  <FiArrowUpRight
-                    size={18}
-                    className="shrink-0 text-muted transition-all duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:text-accent"
-                  />
+                  <span className="shrink-0 truncate text-[11px] font-bold uppercase tracking-[0.2em] text-muted transition-colors duration-300 group-hover:text-foreground">
+                    {link.display}
+                  </span>
                 </a>
               </motion.li>
             );
@@ -136,13 +132,13 @@ export default function Contact() {
               animate={{ scale: 1, opacity: 1, y: 0 }}
               exit={{ scale: 0.95, opacity: 0, y: 20 }}
               transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-              className="relative w-full max-w-5xl h-[85vh] bg-primary rounded-2xl overflow-hidden shadow-2xl border border-white/10"
+              className="relative w-full max-w-5xl h-[85vh] bg-primary rounded-2xl overflow-hidden shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Close Button */}
               <button
                 onClick={() => setIsCvOpen(false)}
-                className="absolute top-4 right-8 md:right-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black/50 text-white hover:bg-accent transition-colors backdrop-blur-md border border-white/10 shadow-lg"
+                className="absolute top-4 right-8 md:right-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-black/50 text-white hover:bg-accent transition-colors backdrop-blur-md shadow-lg"
               >
                 <FaTimes size={18} />
               </button>
