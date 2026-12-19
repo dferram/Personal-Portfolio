@@ -27,7 +27,7 @@ export default function About() {
       <div className="relative z-10 mx-auto max-w-6xl px-6">
         
         {/* Main Grid: Content + Photo */}
-        <div className="grid grid-cols-1 lg:grid-cols-[1.5fr_1fr] gap-12 items-start lg:items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-[1.25fr_1fr] gap-12 items-start lg:items-stretch">
           
           {/* Left Column: About + Skills */}
           <div className="space-y-12">
@@ -61,14 +61,14 @@ export default function About() {
             </div>
 
             {/* Skills Section — index rows per category */}
-            <div className="border-t border-black/10 dark:border-white/10">
+            <div className="border-t border-black/10">
               {SKILLS_DATA.map((category, catIndex) => {
                 const isOpen = openCategory === category.id;
                 return (
                   <motion.div
                     key={category.id}
                     {...fadeUp(catIndex * 0.08)}
-                    className="border-b border-black/10 dark:border-white/10"
+                    className="border-b border-black/10"
                   >
                     <button
                       type="button"
@@ -112,11 +112,11 @@ export default function About() {
                                   <SkeletonImage
                                     src={skill.icon}
                                     alt={skill.name}
-                                    className="h-5 w-5 object-contain"
+                                    className={`h-5 w-5 object-contain ${skill.darkInvert ? 'dark:brightness-0 dark:invert' : ''}`}
                                   />
                                 }
                                 title={skill.name}
-                                className="w-full border-b border-black/10 dark:border-white/10 py-3.5"
+                                className="w-full border-b border-black/10 py-3.5"
                                 initial={{ opacity: 0, y: 6 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 transition={{ duration: 0.3, ease: 'easeOut', delay: i * 0.04 }}
@@ -140,10 +140,7 @@ export default function About() {
             viewport={{ once: true, margin: '-80px' }}
             transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1], delay: 0.1 }}
           >
-            <div className="relative w-full max-w-xs sm:max-w-sm">
-              {/* Ambient warm glow */}
-              <div className="absolute -inset-4 rounded-3xl bg-accent/10 blur-2xl opacity-70 pointer-events-none" />
-
+            <div className="relative w-full max-w-sm sm:max-w-md">
               {/* Offset accent frame */}
               <div
                 aria-hidden="true"
@@ -151,7 +148,7 @@ export default function About() {
               />
 
               {/* Frame + caption */}
-              <figure className="relative w-full rounded-3xl border border-black/10 dark:border-white/10 bg-primary p-2.5 shadow-clean-lg">
+              <figure className="relative w-full rounded-3xl border border-black/10 bg-primary p-2.5 shadow-clean-lg">
                 <div className="relative aspect-square w-full overflow-hidden rounded-2xl bg-primary-dark">
                   <SkeletonImage
                     src={getImagePath(PROFILE_PHOTO)}
@@ -159,11 +156,6 @@ export default function About() {
                     wrapperClassName="block h-full w-full"
                     className="h-full w-full object-cover object-[50%_35%]"
                     minHeight={280}
-                  />
-                  {/* Subtle warm vignette for depth */}
-                  <div
-                    aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-transparent pointer-events-none"
                   />
                 </div>
                 <figcaption className="flex items-center justify-between gap-3 px-2.5 pb-1 pt-3 text-[10px] font-bold uppercase tracking-[0.22em] text-muted">
