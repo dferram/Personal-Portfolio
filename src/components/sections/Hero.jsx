@@ -153,16 +153,6 @@ export default function Hero() {
                 'radial-gradient(ellipse 78% 70% at 50% 42%, black 18%, transparent 74%)',
             }}
           />
-          {/* Soft accent glows */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -top-44 right-[-10%] h-[520px] w-[520px] rounded-full bg-accent/10 blur-[130px]"
-          />
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -bottom-52 left-[-12%] h-[420px] w-[420px] rounded-full bg-accent/[0.07] blur-[120px]"
-          />
-
           {/* Main content column */}
           <div className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col justify-center px-6 md:px-10">
 
