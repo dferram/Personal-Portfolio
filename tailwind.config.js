@@ -18,19 +18,34 @@
 
 const { activeTheme } = require('./src/styles/themes/index.js');
 
+// '#8f2440' -> '143 36 64' (triplete RGB para mezclar con <alpha-value>)
+const hexToTriplet = (hex) => {
+  const h = String(hex).replace('#', '');
+  const full = h.length === 3 ? h.split('').map((c) => c + c).join('') : h;
+  const n = parseInt(full, 16);
+  return Number.isNaN(n)
+    ? '0 0 0'
+    : `${(n >> 16) & 255} ${(n >> 8) & 255} ${n & 255}`;
+};
+
+// Con <alpha-value> los modificadores de opacidad (bg-accent/10, border-accent/20)
+// sí generan CSS — con var() plano Tailwind los descarta y el borde cae a gray-200.
+const varColor = (name, fallback) =>
+  `rgb(var(--color-${name}-rgb, ${hexToTriplet(fallback)}) / <alpha-value>)`;
+
 module.exports = {
   darkMode: 'class',
   content: ['./src/**/*.{js,jsx,ts,tsx}'],
   theme: {
     extend: {
-      /* 
+      /*
        * COLORES DEL TEMA (DINAMICOS)
-       * 
+       *
        * Estos colores usan CSS variables que se actualizan en tiempo real.
        * El ThemeContext (src/context/ThemeContext.jsx) gestiona estos valores.
-       * 
+       *
        * Para cambiar el tema, usa el panel en /estilos o el hook useTheme()
-       * 
+       *
        * COMO AGREGAR NUEVOS ELEMENTOS TEMATICOS:
        * 1. Agrega el color en cada archivo de tema (src/styles/themes/*.js)
        * 2. Aplica la variable CSS en ThemeContext.jsx
@@ -39,27 +54,27 @@ module.exports = {
        */
       colors: {
         // Colores base
-        primary: 'var(--color-primary, ' + activeTheme.primary + ')',
-        'primary-dark': 'var(--color-primary-dark, ' + activeTheme['primary-dark'] + ')',
-        accent: 'var(--color-accent, ' + activeTheme.accent + ')',
-        'accent-dark': 'var(--color-accent-dark, ' + activeTheme['accent-dark'] + ')',
-        'accent-light': 'var(--color-accent-light, ' + activeTheme['accent-light'] + ')',
-        muted: 'var(--color-muted, ' + activeTheme.muted + ')',
-        foreground: 'var(--color-foreground, ' + activeTheme.foreground + ')',
-        'foreground-light': 'var(--color-foreground-light, ' + activeTheme['foreground-light'] + ')',
-        
+        primary: varColor('primary', activeTheme.primary),
+        'primary-dark': varColor('primary-dark', activeTheme['primary-dark']),
+        accent: varColor('accent', activeTheme.accent),
+        'accent-dark': varColor('accent-dark', activeTheme['accent-dark']),
+        'accent-light': varColor('accent-light', activeTheme['accent-light']),
+        muted: varColor('muted', activeTheme.muted),
+        foreground: varColor('foreground', activeTheme.foreground),
+        'foreground-light': varColor('foreground-light', activeTheme['foreground-light']),
+
         // Header/Navbar colors (fondo, texto, bordes)
-        'header-bg': 'var(--color-header-bg, ' + activeTheme['header-bg'] + ')',
-        'header-text': 'var(--color-header-text, ' + activeTheme['header-text'] + ')',
-        'header-border': 'var(--color-header-border, ' + activeTheme['header-border'] + ')',
-        
+        'header-bg': varColor('header-bg', activeTheme['header-bg']),
+        'header-text': varColor('header-text', activeTheme['header-text']),
+        'header-border': varColor('header-border', activeTheme['header-border']),
+
         // Hero "portfolio" text layers (5 capas de profundidad)
-        'hero-layer-1': 'var(--color-hero-layer-1, ' + activeTheme['hero-layer-1'] + ')',
-        'hero-layer-2': 'var(--color-hero-layer-2, ' + activeTheme['hero-layer-2'] + ')',
-        'hero-layer-3': 'var(--color-hero-layer-3, ' + activeTheme['hero-layer-3'] + ')',
-        'hero-layer-4': 'var(--color-hero-layer-4, ' + activeTheme['hero-layer-4'] + ')',
-        'hero-layer-5': 'var(--color-hero-layer-5, ' + activeTheme['hero-layer-5'] + ')',
-        'hero-year': 'var(--color-hero-year, ' + activeTheme['hero-year'] + ')',
+        'hero-layer-1': varColor('hero-layer-1', activeTheme['hero-layer-1']),
+        'hero-layer-2': varColor('hero-layer-2', activeTheme['hero-layer-2']),
+        'hero-layer-3': varColor('hero-layer-3', activeTheme['hero-layer-3']),
+        'hero-layer-4': varColor('hero-layer-4', activeTheme['hero-layer-4']),
+        'hero-layer-5': varColor('hero-layer-5', activeTheme['hero-layer-5']),
+        'hero-year': varColor('hero-year', activeTheme['hero-year']),
       },
       /* 
        * SOMBRAS

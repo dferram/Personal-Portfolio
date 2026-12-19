@@ -36,28 +36,31 @@ export const useTheme = () => {
   return context;
 };
 
+const THEME_KEYS = [
+  'primary', 'primary-dark', 'accent', 'accent-dark', 'accent-light',
+  'foreground', 'foreground-light', 'muted',
+  'header-bg', 'header-text', 'header-border',
+  'hero-layer-1', 'hero-layer-2', 'hero-layer-3', 'hero-layer-4', 'hero-layer-5',
+  'hero-year',
+];
+
+// '#8f2440' -> '143 36 64' — triplete que consume el <alpha-value> de tailwind
+// (bg-accent/10, border-accent/20...) y los glows rgba del timeline.
+const hexToTriplet = (hex) => {
+  const h = String(hex ?? '').replace('#', '');
+  const full = h.length === 3 ? h.split('').map((c) => c + c).join('') : h;
+  const n = parseInt(full, 16);
+  return Number.isNaN(n)
+    ? '0 0 0'
+    : `${(n >> 16) & 255} ${(n >> 8) & 255} ${n & 255}`;
+};
+
 function applyThemeVars(theme) {
   const root = document.documentElement;
-
-  root.style.setProperty('--color-primary', theme.primary);
-  root.style.setProperty('--color-primary-dark', theme['primary-dark']);
-  root.style.setProperty('--color-accent', theme.accent);
-  root.style.setProperty('--color-accent-dark', theme['accent-dark']);
-  root.style.setProperty('--color-accent-light', theme['accent-light']);
-  root.style.setProperty('--color-foreground', theme.foreground);
-  root.style.setProperty('--color-foreground-light', theme['foreground-light']);
-  root.style.setProperty('--color-muted', theme.muted);
-
-  root.style.setProperty('--color-header-bg', theme['header-bg']);
-  root.style.setProperty('--color-header-text', theme['header-text']);
-  root.style.setProperty('--color-header-border', theme['header-border']);
-
-  root.style.setProperty('--color-hero-layer-1', theme['hero-layer-1']);
-  root.style.setProperty('--color-hero-layer-2', theme['hero-layer-2']);
-  root.style.setProperty('--color-hero-layer-3', theme['hero-layer-3']);
-  root.style.setProperty('--color-hero-layer-4', theme['hero-layer-4']);
-  root.style.setProperty('--color-hero-layer-5', theme['hero-layer-5']);
-  root.style.setProperty('--color-hero-year', theme['hero-year']);
+  for (const key of THEME_KEYS) {
+    root.style.setProperty(`--color-${key}`, theme[key]);
+    root.style.setProperty(`--color-${key}-rgb`, hexToTriplet(theme[key]));
+  }
 }
 
 export const ThemeProvider = ({ children }) => {

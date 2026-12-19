@@ -39,14 +39,14 @@ export default function JourneyPage() {
           {/* Main vertical line - Mobile */}
           <div className="md:hidden absolute left-6 top-0 bottom-0 w-[3px] bg-accent/15 rounded-full" />
           <motion.div
-            className="md:hidden absolute left-6 top-0 bottom-0 w-[3px] rounded-full bg-gradient-to-b from-accent-light via-accent to-accent-dark shadow-[0_0_12px_rgba(var(--color-accent-rgb),0.6)] z-0"
+            className="md:hidden absolute left-6 top-0 bottom-0 w-[3px] rounded-full bg-gradient-to-b from-accent-light via-accent to-accent-dark shadow-[0_0_12px_rgb(var(--color-accent-rgb)/0.6)] z-0"
             style={{ scaleY, transformOrigin: "top" }}
           />
 
           {/* Main vertical line - Desktop */}
           <div className="hidden md:block absolute left-1/2 -ml-[1.5px] top-0 bottom-0 w-[3px] bg-accent/15 rounded-full" />
           <motion.div
-            className="hidden md:block absolute left-1/2 -ml-[1.5px] top-0 bottom-0 w-[3px] rounded-full bg-gradient-to-b from-accent-light via-accent to-accent-dark shadow-[0_0_12px_rgba(var(--color-accent-rgb),0.6)] z-0"
+            className="hidden md:block absolute left-1/2 -ml-[1.5px] top-0 bottom-0 w-[3px] rounded-full bg-gradient-to-b from-accent-light via-accent to-accent-dark shadow-[0_0_12px_rgb(var(--color-accent-rgb)/0.6)] z-0"
             style={{ scaleY, transformOrigin: "top" }}
           />
 
@@ -76,7 +76,7 @@ export default function JourneyPage() {
                       whileInView={{ scale: 1 }}
                       transition={{ type: "spring", stiffness: 400, damping: 15 }}
                       viewport={{ once: true, margin: "-100px" }}
-                      className="relative z-10 flex h-7 w-7 items-center justify-center rounded-full bg-primary border-[3px] border-accent shadow-[0_0_15px_rgba(var(--color-accent-rgb),0.8)]"
+                      className="relative z-10 flex h-7 w-7 items-center justify-center rounded-full bg-primary border-[3px] border-accent shadow-[0_0_15px_rgb(var(--color-accent-rgb)/0.8)]"
                     >
                       <span className="h-2 w-2 rounded-full bg-accent" />
                     </motion.div>
@@ -191,19 +191,19 @@ function TimelineCard({ item, title, role, date, desc, isLeft, className = '' })
       transition={{ duration: 0.8, type: "spring", stiffness: 70, damping: 20 }}
       viewport={{ once: true, margin: "-100px" }}
     >
-      <div className="group flex flex-col overflow-hidden rounded-3xl bg-primary border border-black/10 dark:border-white/10 shadow-clean transition-all duration-500 hover:shadow-clean-lg hover:border-accent/40 relative z-30">
+      <div className="group flex flex-col overflow-hidden rounded-3xl bg-primary border border-black/10 shadow-clean transition-all duration-500 hover:shadow-clean-lg hover:border-accent/40 relative z-30">
 
         {/* Hover accent gradient top border */}
         <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-accent-light via-accent to-accent-dark opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-40" />
 
         {/* Card Header w/ Image */}
-        <div className={`relative h-48 w-full overflow-hidden flex items-center justify-center p-8 border-b border-black/10 dark:border-white/10 ${item.invertLogo ? 'bg-accent' : 'bg-white dark:bg-[#e9e0d2]'}`}>
+        <div className={`relative h-48 w-full overflow-hidden flex items-center justify-center p-4 border-b border-black/10 ${item.invertLogo ? 'bg-accent' : 'bg-white dark:bg-hero-layer-1'}`}>
           {item.logoPeek ? (
             <SkeletonImage
               src={item.imageUrl}
               alt={title}
               wrapperClassName="absolute inset-x-0 bottom-0 flex items-end justify-center"
-              className="h-44 translate-y-9 object-contain filter drop-shadow-sm relative z-10"
+              className="h-48 translate-y-9 object-contain filter drop-shadow-sm relative z-10"
             />
           ) : (
             <SkeletonImage
