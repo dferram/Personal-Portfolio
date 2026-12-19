@@ -2,7 +2,8 @@ import { useState, useEffect, useLayoutEffect, useRef, Fragment } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useI18n } from '@/i18n/I18nProvider';
 import { useTheme } from '@/context/ThemeContext';
-import { FiMenu, FiX, FiSun, FiMoon, FiSettings } from 'react-icons/fi';
+import { FiMenu, FiX } from 'react-icons/fi';
+import { SettingsIcon, SunIcon, MoonIcon } from '@/components/ui/icons';
 import { AnimatePresence, motion } from 'framer-motion';
 
 const LANG_OPTIONS = ['es', 'en'];
@@ -37,19 +38,17 @@ const SettingsMenu = () => {
 
   return (
     <div className="relative z-50" ref={ref}>
-      <motion.button
+      <button
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-label={s.label ?? 'Ajustes'}
         aria-expanded={open}
         title={s.label ?? 'Ajustes'}
-        animate={{ rotate: open ? 60 : 0 }}
-        transition={{ duration: 0.3, ease: 'easeOut' }}
         className="flex h-9 w-9 items-center justify-center rounded-full border border-accent/20 bg-primary-dark/70 shadow-sm transition-colors duration-300 hover:text-accent"
         style={{ color: 'var(--color-header-text)' }}
       >
-        <FiSettings size={15} />
-      </motion.button>
+        <SettingsIcon size={16} open={open} />
+      </button>
 
       <AnimatePresence>
         {open && (
@@ -71,7 +70,7 @@ const SettingsMenu = () => {
                 aria-pressed={!isDark}
                 className={segmentedBtn(!isDark)}
               >
-                <FiSun size={13} /> {s.light ?? 'Claro'}
+                <SunIcon size={13} /> {s.light ?? 'Claro'}
               </button>
               <button
                 type="button"
@@ -79,7 +78,7 @@ const SettingsMenu = () => {
                 aria-pressed={isDark}
                 className={segmentedBtn(isDark)}
               >
-                <FiMoon size={13} /> {s.dark ?? 'Oscuro'}
+                <MoonIcon size={13} /> {s.dark ?? 'Oscuro'}
               </button>
             </div>
 
