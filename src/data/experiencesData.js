@@ -622,6 +622,7 @@ const experiencesDataRaw = [
     id: 'colgate',
     logo: logoColgate,
     logoBg: 'bg-accent',
+    logoWhite: true,
 
     title: {
       es: 'Colgate-Palmolive',

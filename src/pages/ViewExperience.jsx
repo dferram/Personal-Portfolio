@@ -60,8 +60,7 @@ export default function ViewExperience() {
   return (
     <section className="relative w-full min-h-[100vh] bg-primary overflow-x-hidden overflow-y-auto flex flex-col pt-20">
 
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-accent/5 rounded-full blur-[100px] pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-accent/5 rounded-full blur-[100px] pointer-events-none" />
+      {/* ambient blobs removed — flat dark */}
 
       {/* Botón Volver */}
       <div className="fixed top-28 left-6 md:top-32 md:left-10 z-[2000]">

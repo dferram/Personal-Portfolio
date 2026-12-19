@@ -43,8 +43,6 @@ export default function ExperiencesPage() {
     <section className="relative min-h-screen bg-primary py-24 px-6 text-foreground md:px-10 overflow-hidden">
 
       {/* Background ambient blobs */}
-      <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-accent/5 rounded-full blur-[100px] pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-accent/5 rounded-full blur-[100px] pointer-events-none" />
 
       <div className="relative z-10 mx-auto max-w-6xl">
         {/* Header */}
@@ -97,7 +95,7 @@ function ExperienceCard({ experience, language, index, onOpen, t }) {
       onClick={() => onOpen(experience.id)}
     >
       {/* Hover accent gradient top border */}
-      <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-accent-light via-accent to-accent-dark opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-40" />
+      <div className="absolute top-0 left-0 right-0 h-1.5 bg-accent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-40" />
 
       {/* Cover — logo del organizador (o foto random si no hay) */}
       <div className={`relative h-52 w-full overflow-hidden border-b border-muted dark:border-transparent ${experience.logo ? `${experience.logoBg ?? 'bg-white dark:bg-hero-layer-1'} flex items-center justify-center` : 'bg-primary-dark'}`}>
@@ -105,7 +103,9 @@ function ExperienceCard({ experience, language, index, onOpen, t }) {
           <SkeletonImage
             src={experience.logo}
             alt={localizedTitle}
-            wrapperClassName="flex h-full w-full items-center justify-center"
+            wrapperClassName={experience.logoBg || experience.logoWhite
+              ? 'flex h-full w-full items-center justify-center'
+              : 'flex items-center justify-center dark:rounded-2xl dark:bg-white dark:px-6 dark:py-4 dark:shadow-lg'}
             className={`${experience.logoBig ? 'h-40 md:h-44 max-w-[85%]' : 'h-32 max-w-[75%]'} w-auto object-contain relative z-10 ${experience.logoWhite ? 'brightness-0 invert' : ''}`}
             minWidth={168}
             loading="lazy"

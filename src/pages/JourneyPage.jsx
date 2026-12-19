@@ -26,8 +26,6 @@ export default function JourneyPage() {
     <section className="relative min-h-screen bg-primary py-24 px-6 text-foreground md:px-10 overflow-hidden">
 
       {/* Subtle background ambient elements */}
-      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-accent/5 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-accent/5 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="relative z-10 mx-auto max-w-6xl">
         {/* Header */}
@@ -39,14 +37,14 @@ export default function JourneyPage() {
           {/* Main vertical line - Mobile */}
           <div className="md:hidden absolute left-6 top-0 bottom-0 w-[3px] bg-accent/15 rounded-full" />
           <motion.div
-            className="md:hidden absolute left-6 top-0 bottom-0 w-[3px] rounded-full bg-gradient-to-b from-accent-light via-accent to-accent-dark shadow-[0_0_12px_rgb(var(--color-accent-rgb)/0.6)] z-0"
+            className="md:hidden absolute left-6 top-0 bottom-0 w-[3px] rounded-full bg-accent z-0"
             style={{ scaleY, transformOrigin: "top" }}
           />
 
           {/* Main vertical line - Desktop */}
           <div className="hidden md:block absolute left-1/2 -ml-[1.5px] top-0 bottom-0 w-[3px] bg-accent/15 rounded-full" />
           <motion.div
-            className="hidden md:block absolute left-1/2 -ml-[1.5px] top-0 bottom-0 w-[3px] rounded-full bg-gradient-to-b from-accent-light via-accent to-accent-dark shadow-[0_0_12px_rgb(var(--color-accent-rgb)/0.6)] z-0"
+            className="hidden md:block absolute left-1/2 -ml-[1.5px] top-0 bottom-0 w-[3px] rounded-full bg-accent z-0"
             style={{ scaleY, transformOrigin: "top" }}
           />
 
@@ -67,16 +65,11 @@ export default function JourneyPage() {
                   {/* Timeline node (Mobile: left, Desktop: center) — ring + core */}
                   <div className="absolute left-6 md:left-1/2 transform -translate-x-1/2 top-16 md:top-1/2 md:-translate-y-1/2 z-20 flex items-center justify-center">
                     <motion.div
-                      className="absolute w-14 h-14 rounded-full bg-accent/15"
-                      animate={{ scale: [1, 1.35, 1], opacity: [0.7, 0, 0.7] }}
-                      transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut", delay: index * 0.2 }}
-                    />
-                    <motion.div
                       initial={{ scale: 0 }}
                       whileInView={{ scale: 1 }}
                       transition={{ type: "spring", stiffness: 400, damping: 15 }}
                       viewport={{ once: true, margin: "-100px" }}
-                      className="relative z-10 flex h-7 w-7 items-center justify-center rounded-full bg-primary border-[3px] border-accent shadow-[0_0_15px_rgb(var(--color-accent-rgb)/0.8)]"
+                      className="relative z-10 flex h-7 w-7 items-center justify-center rounded-full bg-primary border-[3px] border-accent"
                     >
                       <span className="h-2 w-2 rounded-full bg-accent" />
                     </motion.div>
@@ -194,7 +187,7 @@ function TimelineCard({ item, title, role, date, desc, isLeft, className = '' })
       <div className="group flex flex-col overflow-hidden rounded-3xl bg-primary border border-black/10 shadow-clean transition-all duration-500 hover:shadow-clean-lg hover:border-accent/40 relative z-30">
 
         {/* Hover accent gradient top border */}
-        <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-accent-light via-accent to-accent-dark opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-40" />
+        <div className="absolute top-0 left-0 right-0 h-1.5 bg-accent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-40" />
 
         {/* Card Header w/ Image */}
         <div className={`relative h-48 w-full overflow-hidden flex items-center justify-center p-4 border-b border-black/10 ${item.invertLogo ? 'bg-accent' : 'bg-white dark:bg-hero-layer-1'}`}>
@@ -209,7 +202,9 @@ function TimelineCard({ item, title, role, date, desc, isLeft, className = '' })
             <SkeletonImage
               src={item.imageUrl}
               alt={title}
-              wrapperClassName="flex h-full w-full items-center justify-center"
+              wrapperClassName={item.invertLogo
+                ? 'flex items-center justify-center'
+                : 'flex items-center justify-center dark:rounded-2xl dark:bg-white dark:px-6 dark:py-4 dark:shadow-lg'}
               className={`max-h-full max-w-full object-contain filter drop-shadow-sm relative z-10 ${item.invertLogo ? 'brightness-0 invert' : ''}`}
             />
           )}
