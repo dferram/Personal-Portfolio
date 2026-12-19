@@ -37,9 +37,7 @@ const cloudUrl = (publicId, transforms = 'f_auto,q_auto') =>
 // ----------------------------------------------------------------------------
 // Ruta lista para usar en <img src>: URL de CDN o ruta bajo public/ ('images/…')
 // a_exif aplica la rotación guardada en el EXIF de la cámara
-export const PROFILE_PHOTO = CLOUDINARY_CLOUD_NAME
-  ? cloudUrl('portfolio/profile/DSC04906', 'a_exif,f_auto,q_auto')
-  : 'images/profile/foto.png';
+export const PROFILE_PHOTO = 'images/profile/195159818.jpeg';
 
 // ----------------------------------------------------------------------------
 // IMÁGENES DE HABILIDADES (íconos de tecnologías)
