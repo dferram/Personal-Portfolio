@@ -234,7 +234,7 @@ function ProjectCard({ repo, index, isEs }) {
     >
       <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-muted dark:border-transparent bg-primary shadow-clean transition-all duration-500 hover:border-accent/40 hover:shadow-clean-lg">
         {/* Hover accent gradient top border */}
-        <div className="absolute left-0 right-0 top-0 z-40 h-1.5 bg-gradient-to-r from-accent-light via-accent to-accent-dark opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+        <div className="absolute left-0 right-0 top-0 z-40 h-1.5 bg-accent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
         {/* Cover — foto del proyecto o logo (GitHub si no tiene propio) */}
         <div
@@ -329,7 +329,6 @@ function ProjectCard({ repo, index, isEs }) {
             {isOngoing ? (
               <span className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-accent">
                 <span className="relative flex h-1.5 w-1.5">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
                   <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
                 </span>
                 {isEs ? 'En curso' : 'Ongoing'}
