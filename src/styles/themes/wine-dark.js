@@ -13,9 +13,9 @@ export const wineDarkTheme = {
   'primary-dark': '#21171c',       // Superficie ciruela elevada (secciones alternas)
 
   // Colores de acento
-  accent: '#ca5871',               // Rosa vino levantado (contraste sobre oscuro)
-  'accent-dark': '#a03a52',        // Vino profundo para hover
-  'accent-light': '#e28a9c',       // Rosa claro para destacados/gradientes
+  accent: '#b5485f',               // Vino profundo levantado (burdeos sobre oscuro)
+  'accent-dark': '#8f2f47',        // Burdeos oscuro para hover
+  'accent-light': '#d67a90',       // Rosa vino para destacados/gradientes
 
   // Colores de texto
   foreground: '#f4eaea',           // Blanco rosado suave para texto principal
@@ -27,12 +27,12 @@ export const wineDarkTheme = {
   'header-text': '#f4eaea',        // Texto del header
   'header-border': '#322027',      // Borde inferior del header
 
-  // Hero "portfolio" text layers (rampa ciruela→rosa)
+  // Hero "portfolio" text layers (rampa ciruela→vino)
   'hero-layer-1': '#2c1a20',       // Capa mas atras (casi fondo)
-  'hero-layer-2': '#552a38',       // Capa trasera media
-  'hero-layer-3': '#85394e',       // Capa media
-  'hero-layer-4': '#ad4a62',       // Capa cercana
-  'hero-layer-5': '#ca5871',       // Capa frontal (rosa vino)
+  'hero-layer-2': '#4f2434',       // Capa trasera media
+  'hero-layer-3': '#7c3148',       // Capa media
+  'hero-layer-4': '#9d3d56',       // Capa cercana
+  'hero-layer-5': '#b5485f',       // Capa frontal (vino profundo)
   'hero-year': '#f4eaea',          // Color del año
 
   // Nombre del tema
