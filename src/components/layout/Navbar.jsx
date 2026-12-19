@@ -63,7 +63,7 @@ const SettingsMenu = () => {
             <p className="mb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-muted">
               {s.appearance ?? 'Apariencia'}
             </p>
-            <div className="grid grid-cols-2 gap-1 rounded-xl border border-black/10 bg-black/[0.03] p-1 dark:border-white/10 dark:bg-white/[0.05]">
+            <div className="grid grid-cols-2 gap-1 rounded-xl border border-black/10 bg-black/[0.03] p-1 dark:bg-white/[0.05]">
               <button
                 type="button"
                 onClick={() => isDark && toggleDarkMode()}
@@ -85,7 +85,7 @@ const SettingsMenu = () => {
             <p className="mb-2 mt-4 text-[10px] font-bold uppercase tracking-[0.2em] text-muted">
               {s.language ?? 'Idioma'}
             </p>
-            <div className="grid grid-cols-2 gap-1 rounded-xl border border-black/10 bg-black/[0.03] p-1 dark:border-white/10 dark:bg-white/[0.05]">
+            <div className="grid grid-cols-2 gap-1 rounded-xl border border-black/10 bg-black/[0.03] p-1 dark:bg-white/[0.05]">
               {LANG_OPTIONS.map((lang) => (
                 <button
                   key={lang}

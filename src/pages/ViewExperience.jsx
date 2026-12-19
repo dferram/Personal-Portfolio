@@ -92,7 +92,7 @@ export default function ViewExperience() {
               className="group mb-4 md:mb-5 block w-full break-inside-avoid cursor-pointer"
               onClick={() => setLightboxIndex(i)}
             >
-              <div className="overflow-hidden rounded-lg md:rounded-xl border-[3px] md:border-4 border-white dark:border-[#e9e0d2] bg-white dark:bg-[#e9e0d2] shadow-md transition-shadow duration-300 group-hover:shadow-xl">
+              <div className="overflow-hidden rounded-lg md:rounded-xl border-[3px] md:border-4 border-white dark:border-transparent bg-white dark:bg-white/[0.08] shadow-md transition-shadow duration-300 group-hover:shadow-xl">
                 <SkeletonImage
                   src={photoUrl}
                   alt={`${localizedTitle} photo ${i + 1}`}
@@ -125,7 +125,7 @@ export default function ViewExperience() {
             <button
               type="button"
               onClick={closeLightbox}
-              className="absolute top-6 right-6 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-md border border-white/20 hover:bg-white/20 transition-colors"
+              className="absolute top-6 right-6 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-md hover:bg-white/20 transition-colors"
               aria-label="Close"
             >
               <FaTimes size={18} />
@@ -136,7 +136,7 @@ export default function ViewExperience() {
                 <button
                   type="button"
                   onClick={(e) => { e.stopPropagation(); stepLightbox(-1); }}
-                  className="absolute left-4 md:left-8 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-md border border-white/20 hover:bg-white/20 transition-colors"
+                  className="absolute left-4 md:left-8 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-md hover:bg-white/20 transition-colors"
                   aria-label="Previous photo"
                 >
                   <FaChevronLeft size={18} />
@@ -144,7 +144,7 @@ export default function ViewExperience() {
                 <button
                   type="button"
                   onClick={(e) => { e.stopPropagation(); stepLightbox(1); }}
-                  className="absolute right-4 md:right-8 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-md border border-white/20 hover:bg-white/20 transition-colors"
+                  className="absolute right-4 md:right-8 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-md hover:bg-white/20 transition-colors"
                   aria-label="Next photo"
                 >
                   <FaChevronRight size={18} />

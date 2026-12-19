@@ -71,18 +71,18 @@ function CertificateCard({ certificate, language, variants }) {
   return (
     <motion.article
       variants={variants}
-      className="group relative flex h-full flex-col overflow-hidden rounded-2xl bg-primary border border-muted shadow-clean transition-all duration-500 hover:shadow-clean-lg hover:border-accent/40 z-30"
+      className="group relative flex h-full flex-col overflow-hidden rounded-2xl bg-primary border border-muted dark:border-transparent shadow-clean transition-all duration-500 hover:shadow-clean-lg hover:border-accent/40 z-30"
       style={{ perspective: 1000 }}
     >
       {/* Hover accent gradient top border */}
       <div className="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-accent-light via-accent to-accent-dark opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-40" />
 
-      <div className="relative h-56 w-full overflow-hidden bg-white dark:bg-[#e9e0d2] flex items-center justify-center border-b border-muted">
+      <div className="relative h-56 w-full overflow-hidden bg-white dark:bg-hero-layer-1 flex items-center justify-center border-b border-muted dark:border-transparent">
         <SkeletonImage
           src={certificate.imageUrl}
           alt={`${localizedTitle} - ${localizedIssuer}`}
           wrapperClassName="h-full w-full"
-          className="h-full w-full object-contain p-6 filter drop-shadow-sm relative z-10"
+          className="h-full w-full object-contain p-3 filter drop-shadow-sm relative z-10"
         />
         {/* Subtle inner overlay on hover */}
         <div className="absolute inset-0 bg-accent/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
