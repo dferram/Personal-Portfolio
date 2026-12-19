@@ -7,7 +7,7 @@ import SkeletonImage from '@/components/ui/SkeletonImage';
 import TechChip from '@/components/ui/TechChip';
 import AccentTitle from '@/components/ui/AccentTitle';
 import { FaStar } from 'react-icons/fa';
-import { FiArrowUpRight, FiLock } from 'react-icons/fi';
+import { FiArrowUpRight } from 'react-icons/fi';
 import { SiJavascript, SiGoogleappsscript, SiGooglesheets, SiSap } from 'react-icons/si';
 import { TbSql } from 'react-icons/tb';
 
@@ -112,7 +112,7 @@ export default function CurrentRole() {
 
         {/* Main block — spec-sheet layout */}
         <motion.article
-          className="mt-12 grid gap-12 border-t border-black/10 dark:border-white/10 pt-14 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-20"
+          className="mt-12 grid gap-12 border-t border-black/10 pt-14 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-20"
           {...fadeUp(0.12)}
         >
           {/* Left rail — logo + meta spec sheet */}
@@ -130,17 +130,17 @@ export default function CurrentRole() {
                   src={getImagePath('/work/colgate-palmolive.png')}
                   alt="Colgate-Palmolive"
                   wrapperClassName="flex items-center justify-center"
-                  className="h-16 w-auto object-contain brightness-0 invert"
+                  className="h-16 w-auto object-contain"
                   minWidth={120}
                 />
               </div>
             </motion.div>
 
-            <dl className="mt-12 border-t border-black/10 dark:border-white/10">
+            <dl className="mt-12 border-t border-black/10">
               {meta.map(([label, value]) => (
                 <div
                   key={label}
-                  className="flex items-baseline justify-between gap-6 border-b border-black/10 dark:border-white/10 py-3.5"
+                  className="flex items-baseline justify-between gap-6 border-b border-black/10 py-3.5"
                 >
                   <dt className="text-[10px] font-bold uppercase tracking-[0.28em] text-muted">
                     {label}
@@ -183,7 +183,7 @@ export default function CurrentRole() {
             </motion.p>
 
             <motion.div
-              className="mt-10 border-t border-black/10 dark:border-white/10 pt-6"
+              className="mt-10 border-t border-black/10 pt-6"
               {...fadeUp(0.3)}
             >
               <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-muted">
@@ -219,8 +219,16 @@ export default function CurrentRole() {
           {...fadeUp(0.2)}
         >
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
-            <div className="flex items-center gap-4">
-              <div className="h-2 w-12 rounded-full bg-accent" />
+            <div className="flex items-center gap-3.5">
+              <span className="inline-flex items-center rounded-lg bg-accent px-2.5 py-1.5 shadow-sm">
+                <SkeletonImage
+                  src={getImagePath('/work/colgate-palmolive.png')}
+                  alt="Colgate-Palmolive"
+                  wrapperClassName="flex items-center justify-center"
+                  className="h-4 w-auto"
+                  minWidth={48}
+                />
+              </span>
               <h3 className="text-2xl font-black uppercase tracking-tight text-foreground">
                 {isEs ? 'Proyectos Destacados' : 'Featured Projects'}
               </h3>
@@ -238,7 +246,7 @@ export default function CurrentRole() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: 0.5, ease: 'easeOut', delay: (i % 3) * 0.08 }}
-                className="group relative flex flex-col rounded-3xl border border-black/10 dark:border-white/10 bg-primary-dark/60 backdrop-blur-sm p-6 overflow-hidden transition-all duration-300 hover:border-accent/50 hover:shadow-clean-lg"
+                className="group relative flex flex-col rounded-3xl border border-black/10 bg-primary-dark/60 backdrop-blur-sm p-6 overflow-hidden transition-all duration-300 hover:border-accent/50 hover:shadow-clean-lg"
               >
                 {/* Top line accent */}
                 <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent" />
@@ -248,23 +256,14 @@ export default function CurrentRole() {
                     {project.title}
                   </h4>
                   <span className="flex shrink-0 items-center gap-2">
-                    <span
-                      className="inline-flex items-center gap-1 rounded-full border border-black/10 dark:border-white/10 bg-black/[0.03] dark:bg-white/[0.06] px-2 py-0.5 text-[9px] font-bold uppercase tracking-widest text-muted"
-                      title={isEs ? 'Detalles internos bajo NDA' : 'Internal details under NDA'}
-                    >
-                      <FiLock size={9} />
-                      NDA
-                    </span>
                     <span className="text-[10px] font-bold tracking-[0.2em] text-muted">
                       0{i + 1}
                     </span>
                     {project.featured && (
-                      <span
-                        className="rounded-full border border-accent/30 bg-accent/10 p-1.5 text-accent"
+                      <FaStar
+                        className="w-3.5 h-3.5 text-accent"
                         title={isEs ? 'Proyecto Destacado' : 'Featured Project'}
-                      >
-                        <FaStar className="w-3 h-3" />
-                      </span>
+                      />
                     )}
                   </span>
                 </div>
@@ -273,30 +272,12 @@ export default function CurrentRole() {
                   {renderRich(project.description)}
                 </p>
 
-                <ul className="mt-3 space-y-1.5 flex-1">
-                  {project.highlights?.map((item) => (
-                    <li key={item} className="flex items-start gap-2 text-[13px] text-muted leading-snug">
-                      <span className="mt-[5px] h-1.5 w-1.5 rounded-full bg-accent shrink-0" />
-                      {renderRich(item)}
-                    </li>
-                  ))}
-                </ul>
+                <div className="flex-1" />
 
-                {/* Footer — brand logos + region */}
-                <div className="mt-5 pt-4 border-t border-black/10 dark:border-white/10 flex items-center justify-between gap-2 flex-wrap">
-                  <span
-                    className="inline-flex items-center gap-2.5"
-                    title="Colgate-Palmolive"
-                  >
-                    <span className="rounded-md bg-accent px-1.5 py-1 inline-flex">
-                      <SkeletonImage
-                        src={getImagePath('/work/colgate-palmolive.png')}
-                        alt="Colgate-Palmolive"
-                        wrapperClassName="flex items-center justify-center"
-                        className="h-4 w-auto brightness-0 invert"
-                        minWidth={48}
-                      />
-                    </span>
+                {/* Footer — tipo de herramienta + región */}
+                <div className="mt-6 pt-4 border-t border-black/10 flex items-center justify-between gap-2 flex-wrap">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-black/[0.03] dark:bg-white/[0.06] px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-muted">
+                    {project.type}
                   </span>
                   {project.region && (
                     <span className="rounded-full border border-accent/25 bg-accent/5 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest text-accent">
