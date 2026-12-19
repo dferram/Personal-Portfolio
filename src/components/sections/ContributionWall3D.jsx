@@ -882,7 +882,7 @@ export default function ContributionWall3D({ username, colors, muted, visible })
               </p>
             )}
             {unaccounted > 0 && (
-              <p className="rounded-lg bg-black/5 dark:bg-white/[0.07] px-2.5 py-1.5 text-muted italic">
+              <p className="rounded-lg bg-black/5 dark:bg-white/[0.07] px-2.5 py-1.5 text-muted">
                 {t(insideWindow ? 'github.privateMore' : 'github.privateUncertain').replace('{n}', unaccounted)}
               </p>
             )}

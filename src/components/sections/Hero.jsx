@@ -208,7 +208,7 @@ export default function Hero() {
           <div className="relative border-t border-black/10 dark:border-white/10">
             <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-6 py-4 text-[10px] font-bold uppercase tracking-[0.25em] text-muted md:px-10 md:text-[11px]">
               <span>{isEs ? 'México' : 'Mexico'}</span>
-              <span>©2027</span>
+              <span>©{new Date().getFullYear()}</span>
             </div>
           </div>
         </motion.div>

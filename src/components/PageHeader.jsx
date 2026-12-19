@@ -2,7 +2,7 @@
 // COMPONENTE: PageHeader
 // Header editorial compartido por las páginas (experiencias, certificados,
 // recorrido): ornamentos de regla + diamante, título con la última palabra
-// acentuada en itálica + subrayado curvo, y subtítulo en muted.
+// acentuada en terracota + subrayado curvo, y subtítulo en muted.
 // ============================================================================
 import { motion } from 'framer-motion';
 
@@ -43,7 +43,7 @@ export default function PageHeader({ title, subtitle, className = '' }) {
         {last ? (
           <>
             {words.join(' ')}{' '}
-            <span className="relative inline-block font-display text-accent italic">
+            <span className="relative inline-block text-accent">
               {last}
               {/* Subrayado curvo dibujado a mano */}
               <svg

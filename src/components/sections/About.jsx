@@ -7,6 +7,7 @@ import { PROFILE_PHOTO } from '@/data/config';
 import { getImagePath } from '@/utils/paths';
 import SkeletonImage from '@/components/ui/SkeletonImage';
 import TechChip from '@/components/ui/TechChip';
+import AccentTitle from '@/components/ui/AccentTitle';
 
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 24 },
@@ -20,11 +21,6 @@ export default function About() {
   const title = t('about.title') ?? 'Sobre Mí';
   const paragraphs = t('about.paragraphs') ?? [];
   const [openCategory, setOpenCategory] = useState(null);
-
-  // Última palabra del título en itálica serif terracota
-  const titleWords = title.split(' ');
-  const titleLast = titleWords.pop();
-  const titleFirst = titleWords.join(' ');
 
   return (
     <section id="sobre-mí" className="relative py-24 bg-primary-dark">
@@ -49,10 +45,7 @@ export default function About() {
                 className="text-4xl font-black uppercase tracking-tight text-foreground md:text-6xl"
                 {...fadeUp(0.08)}
               >
-                {titleFirst}{' '}
-                <span className="font-display normal-case italic text-accent">
-                  {titleLast}
-                </span>
+                <AccentTitle text={title} />
               </motion.h2>
 
               <motion.div className="border-l-2 border-accent/50 pl-6 space-y-4" {...fadeUp(0.16)}>

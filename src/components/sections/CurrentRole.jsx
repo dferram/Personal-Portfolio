@@ -5,6 +5,7 @@ import { getImagePath } from '@/utils/paths';
 import { colpalProjects } from '@/data/colpalProjects';
 import SkeletonImage from '@/components/ui/SkeletonImage';
 import TechChip from '@/components/ui/TechChip';
+import AccentTitle from '@/components/ui/AccentTitle';
 import { FaStar } from 'react-icons/fa';
 import { FiArrowUpRight, FiLock } from 'react-icons/fi';
 import { SiJavascript, SiGoogleappsscript, SiGooglesheets, SiSap } from 'react-icons/si';
@@ -87,21 +88,9 @@ export default function CurrentRole() {
               </span>
             </div>
             <h2 className="mt-6 text-4xl font-black uppercase tracking-tight text-foreground md:text-6xl">
-              {isEs ? (
-                <>
-                  Experiencia{' '}
-                  <span className="font-display normal-case italic text-accent">
-                    Profesional
-                  </span>
-                </>
-              ) : (
-                <>
-                  Professional{' '}
-                  <span className="font-display normal-case italic text-accent">
-                    Experience
-                  </span>
-                </>
-              )}
+              <AccentTitle
+                text={isEs ? 'Experiencia Profesional' : 'Professional Experience'}
+              />
             </h2>
           </div>
           <div className="hidden items-center gap-3 pb-2 text-[11px] font-bold uppercase tracking-[0.25em] text-muted md:flex">

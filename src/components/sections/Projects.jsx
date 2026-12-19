@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { FaGithub, FaExternalLinkAlt, FaStar } from 'react-icons/fa';
 import { motion } from 'framer-motion';
 import { useI18n } from '@/i18n/I18nProvider';
@@ -6,6 +6,7 @@ import { PROJECTS_DATA } from '@/data/projects';
 import { getImagePath } from '@/utils/paths';
 import Skeleton from '@/components/ui/Skeleton';
 import SkeletonImage from '@/components/ui/SkeletonImage';
+import AccentTitle from '@/components/ui/AccentTitle';
 
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 22 },
@@ -47,11 +48,6 @@ export default function Projects() {
   const sectionTag = t('projects.tag');
   const sectionTitle = t('projects.title');
   const sectionDescription = t('projects.description');
-
-  // Última palabra del título en itálica serif terracota
-  const titleWords = (sectionTitle ?? '').split(' ');
-  const titleLast = titleWords.pop();
-  const titleFirst = titleWords.join(' ');
 
   const [repos, setRepos] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -138,10 +134,7 @@ export default function Projects() {
               className="mt-6 text-4xl font-black uppercase tracking-tight text-foreground md:text-6xl"
               {...fadeUp(0.08)}
             >
-              {titleFirst}{' '}
-              <span className="font-display normal-case italic text-accent">
-                {titleLast}
-              </span>
+              <AccentTitle text={sectionTitle} />
             </motion.h2>
           </div>
           {!loading && (
@@ -208,7 +201,6 @@ function ProjectCard({ repo, index, isEs }) {
 
   const photoUrl = localMatch?.images?.hero || localMatch?.images?.gallery?.[0];
   const logoUrl = photoUrl || getRepoLogo(repo.name);
-  const isGenericLogo = logoUrl === getImagePath('/logos/github.png');
   const demoUrl =
     repo.homepage || localMatch?.links?.demo || localMatch?.links?.visit_store;
 
@@ -242,38 +234,31 @@ function ProjectCard({ repo, index, isEs }) {
         {/* Hover accent gradient top border */}
         <div className="absolute left-0 right-0 top-0 z-40 h-1.5 bg-gradient-to-r from-accent-light via-accent to-accent-dark opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
-        {/* Cover — foto del proyecto, logo o monograma */}
+        {/* Cover — foto del proyecto o logo (GitHub si no tiene propio) */}
         <div
           className={`relative h-40 w-full overflow-hidden border-b border-muted ${
             photoUrl ? 'bg-primary-dark' : 'flex items-center justify-center bg-white dark:bg-[#e9e0d2]'
           }`}
         >
-          {isGenericLogo ? (
-            /* Sin logo propio → monograma con la inicial del proyecto */
-            <span className="flex h-20 w-20 items-center justify-center rounded-3xl border border-accent/20 bg-accent/10 text-4xl font-black text-accent transition-transform duration-700 group-hover:scale-110">
-              {title.charAt(0).toUpperCase()}
-            </span>
-          ) : (
-            <SkeletonImage
-              src={logoUrl}
-              alt={title}
-              wrapperClassName={
-                photoUrl
-                  ? 'h-full w-full'
-                  : 'flex h-full w-full items-center justify-center'
-              }
-              className={
-                photoUrl
-                  ? 'relative z-10 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105'
-                  : 'relative z-10 h-20 w-auto max-w-[70%] object-contain transition-transform duration-700 group-hover:scale-110'
-              }
-              minWidth={photoUrl ? undefined : 112}
-              loading="lazy"
-              onError={(e) => {
-                e.currentTarget.src = getRepoLogo(repo.name);
-              }}
-            />
-          )}
+          <SkeletonImage
+            src={logoUrl}
+            alt={title}
+            wrapperClassName={
+              photoUrl
+                ? 'h-full w-full'
+                : 'flex h-full w-full items-center justify-center'
+            }
+            className={
+              photoUrl
+                ? 'relative z-10 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105'
+                : 'relative z-10 h-20 w-auto max-w-[70%] object-contain transition-transform duration-700 group-hover:scale-110'
+            }
+            minWidth={photoUrl ? undefined : 112}
+            loading="lazy"
+            onError={(e) => {
+              e.currentTarget.src = getRepoLogo(repo.name);
+            }}
+          />
           {/* Subtle inner overlay on hover */}
           <div className="absolute inset-0 bg-accent/5 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
 
