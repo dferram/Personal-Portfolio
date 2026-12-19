@@ -18,8 +18,8 @@ export const JOURNEY_DATA = [
       en: 'June 2026 - Present',
     },
     description: {
-      es: 'Planta Mission Hills, división Oral Care. Construyo las herramientas internas de Procurement y Quality: apps web serverless con Vue + Apps Script (reportes ejecutivos, monitoreo de calidad y automatización de procesos regulatorios) y pipelines Snowflake/SQL hacia Domo.',
-      en: 'Mission Hills plant, Oral Care division. I build the Procurement & Quality teams\' internal tooling: serverless Vue + Apps Script web apps (executive reporting, quality monitoring and regulatory-process automation) and Snowflake/SQL pipelines into Domo.',
+      es: 'Planta Mission Hills · División Oral Care. Análisis de datos y automatización de procesos para los equipos de Procurement y Quality.',
+      en: 'Mission Hills plant · Oral Care division. Data analysis and process automation for the Procurement & Quality teams.',
     },
     imageUrl: getImagePath('/work/colgate-palmolive.png'),
     invertLogo: true,
@@ -33,8 +33,8 @@ export const JOURNEY_DATA = [
       en: 'NASA Space Apps Challenge',
     },
     role: {
-      es: 'Proyecto Heimdall · Top 12 de 98 equipos',
-      en: 'Project Heimdall · Top 12 of 98 teams',
+      es: 'Frontend & Backend · Heimdall — Top 12 de 98 equipos',
+      en: 'Frontend & Backend · Heimdall — Top 12 of 98 teams',
     },
     date: {
       es: 'Noviembre 2026',
@@ -55,8 +55,8 @@ export const JOURNEY_DATA = [
       en: 'Freelance',
     },
     role: {
-      es: 'Desarrollador Web para clientes',
-      en: 'Web Developer for clients',
+      es: 'Full-Stack Developer para clientes',
+      en: 'Full-Stack Developer for clients',
     },
     date: {
       es: 'Octubre 2026',
@@ -77,8 +77,8 @@ export const JOURNEY_DATA = [
       en: 'DevPal',
     },
     role: {
-      es: 'Registro de propiedad intelectual',
-      en: 'Intellectual property registration',
+      es: 'Frontend Developer · Registro de propiedad intelectual',
+      en: 'Frontend Developer · IP registration',
     },
     date: {
       es: 'Agosto 2026',
@@ -99,8 +99,8 @@ export const JOURNEY_DATA = [
       en: 'FIF Hackathon · Vision Feast',
     },
     role: {
-      es: 'Equipo Vision Feast',
-      en: 'Team Vision Feast',
+      es: 'Backend & DevOps · Equipo Cocktail',
+      en: 'Backend & DevOps · Team Cocktail',
     },
     date: {
       es: 'Abril 2026',

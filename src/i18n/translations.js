@@ -29,7 +29,7 @@ export const translations = {
     },
     hero: {
       title: 'Fernando Ramírez',
-      subtitle: 'Desarrollador Fullstack · Ing. Software',
+      subtitle: 'Ingeniero de Software',
       description: 'Estudiante de 7º semestre con gusto por construir soluciones digitales y resolver problemas',
     },
     about: {
@@ -155,7 +155,7 @@ export const translations = {
     },
     hero: {
       title: 'Fernando Ramírez',
-      subtitle: 'Fullstack Developer · Software Engineering',
+      subtitle: 'Software Engineer',
       description: 'Seventh-semester Software Engineering student. I like building things that actually work, from UI to database.',
     },
     about: {
