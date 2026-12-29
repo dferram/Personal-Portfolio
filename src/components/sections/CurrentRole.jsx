@@ -18,16 +18,6 @@ const fadeUp = (delay = 0) => ({
   transition: { duration: 0.7, ease: 'easeOut', delay },
 });
 
-// Renderiza marcadores **negrita** dentro de los textos de los proyectos
-const renderRich = (text) =>
-  text.split('**').map((part, i) =>
-    i % 2 ? (
-      <strong key={i} className="font-bold text-foreground">{part}</strong>
-    ) : (
-      part
-    )
-  );
-
 const STACK = [
   { name: 'JavaScript',        color: '#b8a900', Icon: SiJavascript },
   { name: 'Google Apps Script', color: '#4285F4', Icon: SiGoogleappsscript },
@@ -242,45 +232,33 @@ export default function CurrentRole() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: 0.5, ease: 'easeOut', delay: (i % 3) * 0.08 }}
-                className="group relative flex flex-col rounded-3xl border border-black/10 bg-primary-dark/60 backdrop-blur-sm p-6 overflow-hidden transition-all duration-300 hover:border-accent/50 hover:shadow-clean-lg"
+                className="relative rounded-3xl border border-black/10 bg-primary-dark/60 backdrop-blur-sm p-6 overflow-hidden transition-all duration-300 hover:border-accent/50 hover:shadow-clean-lg"
               >
                 {/* Top line accent */}
                 <div className="absolute top-0 left-0 right-0 h-px bg-accent/40" />
 
-                <div className="flex items-start justify-between gap-3 mb-3">
-                  <h4 className="text-lg font-black text-foreground leading-snug">
-                    {project.title}
-                  </h4>
-                  <span className="flex shrink-0 items-center gap-2">
-                    <span className="text-[10px] font-bold tracking-[0.2em] text-muted">
-                      0{i + 1}
-                    </span>
-                    {project.featured && (
-                      <FaStar
-                        className="w-3.5 h-3.5 text-accent"
-                        title={isEs ? 'Proyecto Destacado' : 'Featured Project'}
-                      />
-                    )}
-                  </span>
-                </div>
-
-                <p className="text-sm text-muted leading-relaxed">
-                  {renderRich(project.description)}
-                </p>
-
-                <div className="flex-1" />
-
-                {/* Footer — tipo de herramienta + región */}
-                <div className="mt-6 pt-4 border-t border-black/10 flex items-center justify-between gap-2 flex-wrap">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-black/10 bg-black/[0.03] dark:bg-white/[0.06] px-2.5 py-1 text-[10px] font-bold uppercase tracking-widest text-muted">
+                <div className="mb-4 flex items-center justify-between gap-3">
+                  <span className="text-[11px] font-bold uppercase tracking-widest text-accent">
                     {project.type}
                   </span>
-                  {project.region && (
-                    <span className="rounded-full border border-accent/25 bg-accent/5 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-widest text-accent">
-                      {project.region}
-                    </span>
+                  {project.featured && (
+                    <FaStar
+                      className="w-3.5 h-3.5 shrink-0 text-accent"
+                      title={isEs ? 'Proyecto Destacado' : 'Featured Project'}
+                    />
                   )}
                 </div>
+
+                <h4 className="text-lg font-black text-foreground leading-snug">
+                  {project.title}
+                </h4>
+                {project.suite && (
+                  <p className="mt-1 text-xs font-bold text-muted">{project.suite}</p>
+                )}
+
+                <p className="mt-3 text-sm text-muted leading-relaxed">
+                  {project.problem}
+                </p>
               </motion.article>
             ))}
           </div>
