@@ -36,7 +36,7 @@ export const translations = {
     about: {
       title: 'Sobre Mí',
       paragraphs: [
-        'Estudiante de Ingeniería de Software en la UAQ y practicante de Procurement Data Analyst en Colgate-Palmolive. Construyo aplicaciones web y automatizaciones que reemplazan trabajo manual, diseño bases de datos y escribo SQL, y desarrollo aplicaciones full-stack con Node.js, React y Python. También construí RazoConnect, una plataforma B2B de e-commerce y ERP que está por lanzarse.',
+        'Estudiante de Ingeniería de Software en la UAQ y practicante de Procurement Data Analyst en Colgate-Palmolive. Construyo aplicaciones web y automatizaciones que reemplazan trabajo manual, diseño bases de datos y escribo SQL, y desarrollo aplicaciones full-stack con Node.js, React y Python. También construí RazoConnect, una plataforma B2B activa de e-commerce y ERP.',
       ],
     },
     skills: {
@@ -163,7 +163,7 @@ export const translations = {
     about: {
       title: 'About Me',
       paragraphs: [
-        'Software Engineering student at UAQ, currently working as a Procurement Data Analyst Intern at Colgate-Palmolive. I build web apps and automations that replace manual work, design databases and write SQL, and build full-stack apps with Node.js, React and Python. I also built RazoConnect, a B2B e-commerce and ERP platform that is launching soon.',
+        'Software Engineering student at UAQ, currently working as a Procurement Data Analyst Intern at Colgate-Palmolive. I build web apps and automations that replace manual work, design databases and write SQL, and build full-stack apps with Node.js, React and Python. I also built RazoConnect, an active B2B e-commerce and ERP platform.',
       ],
     },
     skills: {

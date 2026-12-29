@@ -39,8 +39,8 @@ const projectsDataRaw = [
       en: "ERP Ecosystem and E-commerce for Wholesale Center",
     },
     status: {
-      es: "Próximo lanzamiento",
-      en: "Launching soon",
+      es: "Activo",
+      en: "Active",
     },
     isOngoing: false,
     year: "2025",

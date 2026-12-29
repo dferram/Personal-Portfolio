@@ -151,8 +151,8 @@ export const JOURNEY_DATA = [
       en: 'October 2025 - March 2026',
     },
     description: {
-      es: 'ERP y e-commerce B2B/B2C para Centro Mayorista. Próximo lanzamiento.',
-      en: 'ERP and B2B/B2C e-commerce for Centro Mayorista. Launching soon.',
+      es: 'ERP y e-commerce B2B/B2C para Centro Mayorista. Proyecto activo.',
+      en: 'ERP and B2B/B2C e-commerce for Centro Mayorista. Active project.',
     },
     imageUrl: getImagePath('/work/Logo_Razo.png'),
   },
