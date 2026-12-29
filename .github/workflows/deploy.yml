@@ -37,6 +37,10 @@ jobs:
           # Actions → Secrets → VITE_CLOUDINARY_CLOUD_NAME
           VITE_CLOUDINARY_CLOUD_NAME: ${{ secrets.VITE_CLOUDINARY_CLOUD_NAME }}
 
+      # Las rutas conocidas necesitan su propio index.html para responder 200
+      - name: Copy index.html to static routes
+        run: node scripts/copy-static-routes.mjs
+
       # GitHub Pages no tiene fallback SPA: sin 404.html, cualquier refresh o
       # URL directa (/experiencias, /experiencia/x, ...) muestra el 404 de GH.
       - name: Add SPA fallback (404.html)

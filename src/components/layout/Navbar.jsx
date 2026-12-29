@@ -1,7 +1,7 @@
 import { useState, useEffect, useLayoutEffect, useRef, Fragment } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { useI18n } from '@/i18n/I18nProvider';
-import { useTheme } from '@/context/ThemeContext';
+import { useI18n } from '@/i18n/useI18n';
+import { useTheme } from '@/context/useTheme';
 import { FiMenu, FiX } from 'react-icons/fi';
 import { SettingsIcon, SunIcon, MoonIcon } from '@/components/ui/icons';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -115,33 +115,6 @@ export default function Navbar() {
 
   const [activeSection, setActiveSection] = useState(location.hash || '#inicio');
 
-  // Hero visibility gate:
-  // The Hero track is 200vh. Personal info finishes revealing at scrollYProgress=0.72
-  // → absolute threshold = 200vh * 0.72 = 144vh = window.innerHeight * 1.44
-  // Navbar is hidden below that threshold only on the home route.
-  // Initialize synchronously so there is zero flash on first paint.
-  const [navVisible, setNavVisible] = useState(() => {
-    if (location.pathname !== '/') return true;
-    return window.scrollY >= window.innerHeight * 1.44;
-  });
-
-  useEffect(() => {
-    if (location.pathname !== '/') {
-      setNavVisible(true);
-      return;
-    }
-
-    // On SPA navigation to '/', snap to correct state before scroll listener fires
-    setNavVisible(window.scrollY >= window.innerHeight * 1.44);
-
-    const onScroll = () => {
-      setNavVisible(window.scrollY >= window.innerHeight * 1.44);
-    };
-
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, [location.pathname]);
-
   // Spy scroll
   useEffect(() => {
     if (location.pathname !== '/') return;
@@ -179,9 +152,11 @@ export default function Navbar() {
   }, [location.pathname, activeSection]);
 
   // Close menu when route changes
-  useEffect(() => {
+  const [menuLocation, setMenuLocation] = useState(location);
+  if (menuLocation !== location) {
+    setMenuLocation(location);
     setIsMenuOpen(false);
-  }, [location]);
+  }
 
   // Lock body scroll when menu is open
   useEffect(() => {
@@ -232,15 +207,11 @@ export default function Navbar() {
   }, [location]);
 
   return (
-    <motion.nav
+    <nav
       className="fixed top-0 w-full backdrop-blur border-b z-50 shadow-clean"
-      initial={{ opacity: navVisible ? 1 : 0, y: navVisible ? 0 : -24 }}
-      animate={{ opacity: navVisible ? 1 : 0, y: navVisible ? 0 : -24 }}
-      transition={{ duration: 0.35, ease: [0.25, 0.1, 0.25, 1] }}
       style={{
         backgroundColor: 'var(--color-header-bg)',
         borderColor: 'var(--color-header-border)',
-        pointerEvents: navVisible ? 'auto' : 'none',
       }}
     >
       <div className="grid w-full grid-cols-[1fr_auto_1fr] items-center px-4 py-3 md:px-8">
@@ -325,7 +296,7 @@ export default function Navbar() {
         </div>
 
         {/* Settings (idioma + apariencia) + Mobile Toggle */}
-        <div className="flex items-center justify-end gap-1">
+        <div className="col-start-3 flex items-center justify-end gap-1">
           <SettingsMenu />
           <button
             className="lg:hidden z-50 p-2 focus:outline-none"
@@ -401,6 +372,6 @@ export default function Navbar() {
           )}
         </AnimatePresence>
       </div>
-    </motion.nav>
+    </nav>
   );
 }

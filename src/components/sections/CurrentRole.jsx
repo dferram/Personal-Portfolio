@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { useI18n } from '@/i18n/I18nProvider';
+import { useI18n } from '@/i18n/useI18n';
 import { getImagePath } from '@/utils/paths';
 import { colpalProjects } from '@/data/colpalProjects';
 import SkeletonImage from '@/components/ui/SkeletonImage';
@@ -8,7 +8,7 @@ import TechChip from '@/components/ui/TechChip';
 import AccentTitle from '@/components/ui/AccentTitle';
 import { FaStar } from 'react-icons/fa';
 import { FiArrowUpRight } from 'react-icons/fi';
-import { SiJavascript, SiGoogleappsscript, SiGooglesheets, SiSap } from 'react-icons/si';
+import { SiJavascript, SiGoogleappsscript, SiGooglesheets, SiSap, SiSnowflake } from 'react-icons/si';
 import { TbSql } from 'react-icons/tb';
 
 const fadeUp = (delay = 0) => ({
@@ -18,11 +18,18 @@ const fadeUp = (delay = 0) => ({
   transition: { duration: 0.7, ease: 'easeOut', delay },
 });
 
+// react-icons no incluye Domo: se usa el mismo SVG que en About
+const DomoIcon = ({ size, className }) => (
+  <img src={getImagePath('/images/skills/domo.svg')} alt="" width={size} height={size} className={className} />
+);
+
 const STACK = [
   { name: 'JavaScript',        color: '#b8a900', Icon: SiJavascript },
   { name: 'Google Apps Script', color: '#4285F4', Icon: SiGoogleappsscript },
   { name: 'Google Sheets',     color: '#34A853', Icon: SiGooglesheets },
   { name: 'SQL',               color: '#F29111', Icon: TbSql },
+  { name: 'Snowflake',         color: '#29B5E8', Icon: SiSnowflake },
+  { name: 'Domo',              Icon: DomoIcon },
   { name: 'SAP',               color: '#0FAAFF', Icon: SiSap },
 ];
 

@@ -1,9 +1,11 @@
-import { useState } from 'react';
-import ContributionWall3D from './ContributionWall3D';
+import { lazy, Suspense, useState } from 'react';
 import { motion } from 'framer-motion';
-import { useI18n } from '@/i18n/I18nProvider';
-import { useTheme } from '@/context/ThemeContext';
+import { useI18n } from '@/i18n/useI18n';
+import { useTheme } from '@/context/useTheme';
 import AccentTitle from '@/components/ui/AccentTitle';
+import Skeleton from '@/components/ui/Skeleton';
+
+const ContributionWall3D = lazy(() => import('./ContributionWall3D'));
 
 export default function GitHubStats({ username = 'dferram' }) {
   const { t } = useI18n();
@@ -94,12 +96,14 @@ export default function GitHubStats({ username = 'dferram' }) {
           transition={{ duration: 0.7, ease: 'easeOut', delay: 0.1 }}
           onViewportEnter={() => setCalVisible(true)}
         >
-          <ContributionWall3D
-            username={username}
-            colors={wallColors}
-            muted={theme.muted}
-            visible={calVisible}
-          />
+          <Suspense fallback={<Skeleton className="mx-auto !block h-[300px] w-full max-w-5xl rounded-2xl" />}>
+            <ContributionWall3D
+              username={username}
+              colors={wallColors}
+              muted={theme.muted}
+              visible={calVisible}
+            />
+          </Suspense>
         </motion.div>
       </div>
     </section>

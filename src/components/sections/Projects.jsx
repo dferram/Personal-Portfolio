@@ -1,10 +1,10 @@
 import { useState, useEffect } from 'react';
 import { FaGithub, FaExternalLinkAlt, FaStar } from 'react-icons/fa';
 import { motion } from 'framer-motion';
-import { useI18n } from '@/i18n/I18nProvider';
+import { useI18n } from '@/i18n/useI18n';
 import { PROJECTS_DATA } from '@/data/projects';
 import { getImagePath } from '@/utils/paths';
-import Skeleton from '@/components/ui/Skeleton';
+import { getLocalizedValue } from '@/i18n/utils';
 import SkeletonImage from '@/components/ui/SkeletonImage';
 import AccentTitle from '@/components/ui/AccentTitle';
 
@@ -24,6 +24,26 @@ const cardVariants = {
     transition: { duration: 0.55, ease: 'easeOut', delay: (i % 3) * 0.08 },
   }),
 };
+
+const CACHE_KEY = 'gh_repos_dferram';
+const TTL = 12 * 3600e3; // the unauthenticated API allows only 60 req/h
+const RETRY_AFTER = 3600e3;
+
+const readCache = () => {
+  try {
+    const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || 'null');
+    return Array.isArray(cached?.data) ? cached : null;
+  } catch {
+    return null;
+  }
+};
+
+const writeCache = (ts, data) => {
+  try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts, data })); } catch { /* quota */ }
+};
+
+const toCardRepo = ({ id, name, html_url, description, homepage, language, topics, stargazers_count, created_at }) =>
+  ({ id, name, html_url, description, homepage, language, topics, stargazers_count, created_at });
 
 const getRepoLogo = (repoName) => {
   const name = repoName.toLowerCase().replace(/[-_\s]/g, '');
@@ -50,69 +70,39 @@ export default function Projects() {
   const sectionTitle = t('projects.title');
   const sectionDescription = t('projects.description');
 
-  const [repos, setRepos] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [repos, setRepos] = useState(() => readCache()?.data ?? []);
 
   useEffect(() => {
-    const CACHE_KEY = 'gh_repos_dferram';
-    const TTL = 3600e3; // 1h — the unauthenticated API allows only 60 req/h
-    const readCache = () => {
-      try { return JSON.parse(localStorage.getItem(CACHE_KEY) || 'null'); }
-      catch { return null; }
-    };
+    const cached = readCache();
+    if (cached && Date.now() - cached.ts < TTL) return undefined;
 
+    let active = true;
     const fetchRepos = async () => {
-      const cached = readCache();
-      if (cached?.data?.length && Date.now() - cached.ts < TTL) {
-        setRepos(cached.data);
-        setLoading(false);
-        return;
-      }
       try {
-        setLoading(true);
         const response = await fetch('https://api.github.com/users/dferram/repos?sort=updated&per_page=15');
         if (!response.ok) throw new Error('Error fetching repos');
-        let data = await response.json();
+        const data = (await response.json()).filter(r => !r.fork).map(toCardRepo);
 
-        // Filter out forks and sort by stars/updated
-        data = data.filter(r => !r.fork);
-
-        // Heimdall is a fork of the team repo but a flagship project — include it explicitly
-        if (!data.some(r => r.name.toLowerCase() === 'heimdall')) {
-          try {
-            const heimdallRes = await fetch('https://api.github.com/repos/dferram/Heimdall');
-            if (heimdallRes.ok) data.unshift(await heimdallRes.json());
-          } catch { /* best-effort — keep the main list */ }
-        }
-
-        try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data })); } catch { /* quota */ }
-        setRepos(data);
-      } catch (error) {
-        console.error('Error loading projects:', error);
-        // Rate-limited/offline: stale cache beats the local fallback
-        if (cached?.data?.length) {
-          setRepos(cached.data);
-        } else {
-          // Offline fallback: render cards from local project data
-          setRepos(
-            PROJECTS_DATA.filter((p) => p.links?.github && p.links.github !== '#').map((p) => ({
-              id: p.id,
-              name: p.title?.en ?? p.id,
-              html_url: p.links.github,
-              __local: p,
-              stargazers_count: null,
-              language: null,
-              topics: p.technologies?.slice(0, 3) ?? [],
-              homepage: p.links?.demo ?? p.links?.visit_store ?? null,
-            }))
-          );
-        }
-      } finally {
-        setLoading(false);
+        writeCache(Date.now(), data);
+        if (active) setRepos(data);
+      } catch {
+        // The browser logs every failed request, so back off instead of retrying on each visit
+        writeCache(Date.now() - TTL + RETRY_AFTER, cached?.data ?? []);
       }
     };
     fetchRepos();
+    return () => { active = false; };
   }, []);
+
+  const localCards = PROJECTS_DATA.map((project) => {
+    const githubUrl = project.links?.github?.toLowerCase();
+    return { project, repo: repos.find((r) => r.html_url?.toLowerCase() === githubUrl) };
+  });
+  const matched = new Set(localCards.map((card) => card.repo));
+  const cards = [
+    ...localCards,
+    ...repos.filter((repo) => !matched.has(repo)).map((repo) => ({ repo })),
+  ];
 
   return (
     <section id="proyectos" className="relative pt-16 pb-14 bg-primary-dark overflow-hidden">
@@ -138,15 +128,13 @@ export default function Projects() {
               <AccentTitle text={sectionTitle} />
             </motion.h2>
           </div>
-          {!loading && (
-            <div className="hidden items-center gap-3 pb-2 text-[11px] font-bold uppercase tracking-[0.25em] text-muted md:flex">
-              <span className="text-accent">
-                ( {String(repos.length).padStart(2, '0')} )
-              </span>
-              <span className="h-px w-10 bg-foreground/20" />
-              <span>{isEs ? 'Repos públicos' : 'Public repos'}</span>
-            </div>
-          )}
+          <div className="hidden items-center gap-3 pb-2 text-[11px] font-bold uppercase tracking-[0.25em] text-muted md:flex">
+            <span className="text-accent">
+              ( {String(cards.length).padStart(2, '0')} )
+            </span>
+            <span className="h-px w-10 bg-foreground/20" />
+            <span>{isEs ? 'Proyectos' : 'Projects'}</span>
+          </div>
         </motion.div>
         {sectionDescription && (
           <motion.p className="text-base text-muted md:text-lg -mt-6 mb-10 max-w-2xl" {...fadeUp(0.12)}>
@@ -154,74 +142,48 @@ export default function Projects() {
           </motion.p>
         )}
 
-        {loading ? (
-          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {Array.from({ length: 6 }).map((_, i) => (
-              <li
-                key={i}
-                className="flex h-full flex-col overflow-hidden rounded-2xl border border-muted dark:border-transparent bg-primary shadow-clean"
-              >
-                <Skeleton className="h-40 w-full" delay={i * 90} />
-                <div className="flex flex-1 flex-col gap-3 p-6">
-                  <Skeleton className="h-5 w-3/5 rounded-full" delay={i * 90} />
-                  <Skeleton className="h-3.5 w-full rounded-full" delay={i * 90 + 40} />
-                  <Skeleton className="h-3.5 w-4/5 rounded-full" delay={i * 90 + 40} />
-                  <div className="mt-2 flex gap-2">
-                    <Skeleton className="h-6 w-16 rounded-full" delay={i * 90 + 80} />
-                    <Skeleton className="h-6 w-20 rounded-full" delay={i * 90 + 120} />
-                    <Skeleton className="h-6 w-14 rounded-full" delay={i * 90 + 160} />
-                  </div>
-                  <Skeleton className="mt-4 h-8 w-28 rounded-full" delay={i * 90 + 200} />
-                </div>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <motion.ul
-            {...fadeUp(0.14)}
-            className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
-          >
-            {repos.map((repo, i) => (
-              <ProjectCard key={repo.id} repo={repo} index={i} isEs={isEs} />
-            ))}
-          </motion.ul>
-        )}
+        <motion.ul
+          {...fadeUp(0.14)}
+          className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
+        >
+          {cards.map(({ project, repo }, i) => (
+            <ProjectCard key={project?.id ?? repo.id} project={project} repo={repo} index={i} isEs={isEs} />
+          ))}
+        </motion.ul>
       </div>
     </section>
   );
 }
 
-function ProjectCard({ repo, index, isEs }) {
-  const localMatch =
-    repo.__local ??
-    PROJECTS_DATA.find(
-      (p) =>
-        p.links?.github?.toLowerCase() === repo.html_url?.toLowerCase() ||
-        p.id === repo.name.toLowerCase()
-    );
+function ProjectCard({ project, repo, index, isEs }) {
+  const language = isEs ? 'es' : 'en';
+  const localize = (value) => getLocalizedValue(value, language);
 
-  const photoUrl = localMatch?.images?.hero || localMatch?.images?.gallery?.[0];
-  const logo = getRepoLogo(repo.name);
+  const repoUrl = project?.links?.github ?? repo?.html_url;
+  const siteUrl = project?.links?.visit_store || project?.links?.demo || repo?.homepage;
+  const siteLabel = project?.links?.visit_store ? (isEs ? 'Sitio' : 'Site') : 'Demo';
+
+  const photoUrl = project?.images?.hero || project?.images?.gallery?.[0];
+  const logo = getRepoLogo(`${project?.id ?? ''} ${repoUrl ?? ''} ${repo?.name ?? ''}`);
   const logoUrl = photoUrl || logo.src;
-  const demoUrl =
-    repo.homepage || localMatch?.links?.demo || localMatch?.links?.visit_store;
 
-  const title =
-    (isEs ? localMatch?.title?.es : localMatch?.title?.en) ?? repo.name;
-  const subtitle = isEs ? localMatch?.subtitle?.es : localMatch?.subtitle?.en;
+  const title = localize(project?.title) ?? repo?.name;
+  const subtitle = localize(project?.subtitle);
   const desc =
-    (isEs ? localMatch?.overview?.es : localMatch?.overview?.en) ||
-    repo.description ||
+    localize(project?.overview) ||
+    repo?.description ||
     (isEs ? 'Sin descripción disponible.' : 'No description available.');
-  const year = localMatch?.year ?? repo.created_at?.slice(0, 4);
-  const isOngoing = localMatch?.isOngoing;
+  const year = project?.year ?? repo?.created_at?.slice(0, 4);
+  const role = localize(project?.role);
+  const facts = [localize(project?.period), localize(project?.team)].filter(Boolean).join(' · ');
+  const status = localize(project?.status);
 
   const techs = (
-    localMatch?.technologies ??
-    [repo.language, ...(repo.topics ?? [])].filter(Boolean)
+    project?.technologies ??
+    [repo?.language, ...(repo?.topics ?? [])].filter(Boolean)
   ).slice(0, 4);
 
-  const stars = repo.stargazers_count ?? 0;
+  const stars = repo?.stargazers_count ?? 0;
 
   return (
     <motion.li
@@ -285,6 +247,12 @@ function ProjectCard({ repo, index, isEs }) {
               {subtitle}
             </p>
           )}
+          {role && (
+            <p className="mt-2 text-xs font-semibold text-muted">
+              {role}
+              {facts && <span className="mt-0.5 block font-medium">{facts}</span>}
+            </p>
+          )}
 
           <p className="mt-3 line-clamp-3 flex-none text-sm leading-relaxed text-muted">
             {desc}
@@ -304,37 +272,39 @@ function ProjectCard({ repo, index, isEs }) {
           )}
 
           {/* Footer — links + stars + status */}
-          <div className="mt-auto flex items-center justify-between gap-3 pt-5">
+          <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5">
             <div className="flex items-center gap-2">
-              <a
-                href={repo.html_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-black/10 dark:border-transparent dark:bg-white/[0.05] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-widest text-foreground transition-all duration-300 hover:border-accent hover:bg-accent/5 hover:text-accent"
-              >
-                <FaGithub size={13} /> Repo
-              </a>
-              {demoUrl && (
+              {repoUrl && (
                 <a
-                  href={demoUrl}
+                  href={repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-black/10 dark:border-transparent dark:bg-white/[0.05] px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-widest text-foreground transition-all duration-300 hover:border-accent hover:bg-accent/5 hover:text-accent"
+                >
+                  <FaGithub size={13} /> Repo
+                </a>
+              )}
+              {siteUrl && (
+                <a
+                  href={siteUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-full border border-accent/25 bg-accent/5 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-widest text-accent transition-all duration-300 hover:bg-accent hover:text-white"
                 >
-                  <FaExternalLinkAlt size={11} /> Demo
+                  <FaExternalLinkAlt size={11} /> {siteLabel}
                 </a>
               )}
             </div>
 
-            {isOngoing ? (
-              <span className="flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-accent">
+            {project ? (
+              <span className="ml-auto flex shrink-0 items-center gap-1.5 text-right text-[10px] font-bold uppercase tracking-widest text-accent">
                 <span className="relative flex h-1.5 w-1.5">
                   <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
                 </span>
-                {isEs ? 'En curso' : 'Ongoing'}
+                {status}
               </span>
             ) : stars > 0 ? (
-              <span className="flex items-center gap-1.5 text-xs font-bold text-muted">
+              <span className="ml-auto flex items-center gap-1.5 text-xs font-bold text-muted">
                 <FaStar size={11} className="text-accent" />
                 {stars}
               </span>

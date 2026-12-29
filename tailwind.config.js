@@ -4,7 +4,7 @@
  * Este archivo ahora usa CSS variables para permitir cambios de tema dinamicos.
  * 
  * IMPORTANTE: Los colores ahora se gestionan a traves del ThemeContext.
- * Para cambiar el tema visualmente, ve a la URL /estilos en tu navegador.
+ * Para cambiar el tema visualmente, corre `npm run dev` y abre /estilos.
  * 
  * COMO FUNCIONA:
  * - Los colores se definen como variables CSS (--color-primary, etc.)

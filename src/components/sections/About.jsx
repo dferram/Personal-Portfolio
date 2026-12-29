@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaChevronDown } from 'react-icons/fa';
-import { useI18n } from '@/i18n/I18nProvider';
+import { useI18n } from '@/i18n/useI18n';
 import { SKILLS_DATA } from '@/data/skillsData';
 import { PROFILE_PHOTO } from '@/data/config';
 import { getImagePath } from '@/utils/paths';

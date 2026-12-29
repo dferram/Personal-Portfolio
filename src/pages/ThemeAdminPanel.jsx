@@ -5,7 +5,7 @@
  * Para activar un tema, edita UNA SOLA LÍNEA en:
  *   src/styles/themes/index.js
  *
- * Acceso: escribe /estilos en la URL del navegador.
+ * Acceso: /estilos, solo en desarrollo (npm run dev).
  */
 
 import React from 'react';

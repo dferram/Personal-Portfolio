@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { useI18n } from '@/i18n/I18nProvider';
+import { useI18n } from '@/i18n/useI18n';
 import { FaTimes } from 'react-icons/fa';
 
 const API_URL = 'https://github-contributions-api.jogruber.de/v4/';
@@ -333,7 +333,7 @@ export default function ContributionWall3D({ username, colors, muted, visible })
     // Projection: grid point -> screen point (rotation around the grid center)
     const proj = (gx, gy, z) => {
       const m = R.model;
-      if (!R.base && m) R.base = fitBase(m, R.cssW, R.cssH);
+      if (!R.base && m) R.base = fitBase(m, R.cssW);
       const b = R.base;
       if (!b) return [0, 0];
       const gcx = (m?.weeks ?? 53) / 2;
@@ -386,7 +386,7 @@ export default function ContributionWall3D({ username, colors, muted, visible })
       return { minX, maxX, minY, maxY: maxY + 44 }; // +44 room for labels
     };
 
-    const fitBase = (m, w, h) => {
+    const fitBase = (m, w) => {
       const e = extents(m, view.yaw, view.tilt);
       const extW = e.maxX - e.minX;
       const extH = e.maxY - e.minY;
@@ -502,7 +502,7 @@ export default function ContributionWall3D({ username, colors, muted, visible })
       ctx.clearRect(0, 0, w, h);
       const m = R.model;
       if (!m) return;
-      if (!R.base) R.base = fitBase(m, w, h);
+      if (!R.base) R.base = fitBase(m, w);
 
       const now = performance.now();
 

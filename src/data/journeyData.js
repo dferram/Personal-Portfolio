@@ -33,8 +33,8 @@ export const JOURNEY_DATA = [
       en: 'NASA Space Apps Challenge',
     },
     role: {
-      es: 'Frontend & Backend · Heimdall — Top 12 de 98 equipos',
-      en: 'Frontend & Backend · Heimdall — Top 12 of 98 teams',
+      es: 'Frontend & Backend · Heimdall — Top 12 de 97 equipos',
+      en: 'Frontend & Backend · Heimdall — Top 12 of 97 teams',
     },
     date: {
       es: 'Noviembre 2026',
@@ -137,22 +137,22 @@ export const JOURNEY_DATA = [
   {
     id: 'razo-connect',
     marker: { es: '2025', en: '2025' },
-    markerSub: { es: 'Dic', en: 'Dec' },
+    markerSub: { es: 'Oct', en: 'Oct' },
     title: {
-      es: 'Razo Connect',
-      en: 'Razo Connect',
+      es: 'RazoConnect',
+      en: 'RazoConnect',
     },
     role: {
-      es: 'Full-Stack Developer & Data Architect',
-      en: 'Full-Stack Developer & Data Architect',
+      es: 'Full Stack Developer & System Architect',
+      en: 'Full Stack Developer & System Architect',
     },
     date: {
-      es: 'Diciembre 2025 - En desarrollo',
-      en: 'December 2025 - In development',
+      es: 'Octubre 2025 - Marzo 2026',
+      en: 'October 2025 - March 2026',
     },
     description: {
-      es: 'ERP y e-commerce B2B/B2C para Centro Mayorista.',
-      en: 'ERP and B2B/B2C e-commerce for Centro Mayorista.',
+      es: 'ERP y e-commerce B2B/B2C para Centro Mayorista. En producción.',
+      en: 'ERP and B2B/B2C e-commerce for Centro Mayorista. Running in production.',
     },
     imageUrl: getImagePath('/work/Logo_Razo.png'),
   },
@@ -165,16 +165,16 @@ export const JOURNEY_DATA = [
       en: 'TaskKey',
     },
     role: {
-      es: 'Ganador · Llamado Troyano FIF',
-      en: 'Winner · Llamado Troyano FIF',
+      es: 'Desarrollador Backend · Ganador del Llamado Troyano',
+      en: 'Backend Developer · Llamado Troyano winner',
     },
     date: {
       es: 'Octubre 2025',
       en: 'October 2025',
     },
     description: {
-      es: 'App de control parental gamificado — FastAPI, PostgreSQL en Azure y React Native. Ganadora del concurso Llamado Troyano de la FIF, UAQ.',
-      en: 'Gamified parental-control app — FastAPI, PostgreSQL on Azure and React Native. Winner of the FIF Llamado Troyano contest, UAQ.',
+      es: 'App de control parental gamificado, hecha en un equipo de 7 con FastAPI, PostgreSQL en Azure y React Native. Ganadora del concurso Llamado Troyano de la FIF, UAQ.',
+      en: 'Gamified parental-control app, built by a team of 7 with FastAPI, PostgreSQL on Azure and React Native. Winner of the FIF Llamado Troyano contest, UAQ.',
     },
     imageUrl: getImagePath('/logos/taskkey.png'),
     logoPeek: true,

@@ -1,19 +1,13 @@
-import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { translations } from './translations';
-
-const DEFAULT_LANGUAGE = 'en';
-
-const I18nContext = createContext({
-  language: DEFAULT_LANGUAGE,
-  setLanguage: () => {},
-  t: () => ({}),
-});
+import { DEFAULT_LANGUAGE, I18nContext } from './useI18n';
 
 export function I18nProvider({ children }) {
   const [language, setLanguage] = useState(DEFAULT_LANGUAGE);
 
   useEffect(() => {
     document.documentElement.lang = language;
+    document.title = translations[language].common.documentTitle;
   }, [language]);
 
   const value = useMemo(() => {
@@ -33,12 +27,4 @@ export function I18nProvider({ children }) {
   }, [language]);
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
-}
-
-export function useI18n() {
-  const context = useContext(I18nContext);
-  if (!context) {
-    throw new Error('useI18n must be used within an I18nProvider');
-  }
-  return context;
 }

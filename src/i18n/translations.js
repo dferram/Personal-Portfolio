@@ -6,10 +6,11 @@ export const translations = {
   es: {
     common: {
       brand: 'Fernando Ramírez',
+      documentTitle: 'Fernando Ramírez — Ingeniero de Software',
       languageLabel: 'Idioma',
       languageOptions: { es: 'ES', en: 'EN' },
-      portfolioBadge: 'Portafolio 2025',
-      viewProjects: 'Ver Proyectos',
+      portfolioBadge: 'Portafolio 2026',
+      viewProjects: 'Ver proyectos',
       backToProjects: '← Volver a Proyectos',
       notFoundTitle: 'Proyecto no encontrado',
       notFoundDescription: 'No pudimos encontrar un proyecto con el identificador proporcionado.',
@@ -35,7 +36,7 @@ export const translations = {
     about: {
       title: 'Sobre Mí',
       paragraphs: [
-        'Estudiante de Ingeniería de Software con enfoque en desarrollo fullstack y con interes en el analísis de datos, me apasiona resolver problemas usando mis conociemientos en el desarrollo de software y experiencias de usuario, para no solo desarrollar algo que funcione si no que también se vea bien.',
+        'Estudiante de Ingeniería de Software en la UAQ y practicante de Procurement Data Analyst en Colgate-Palmolive. Construyo aplicaciones web y automatizaciones que reemplazan trabajo manual, diseño bases de datos y escribo SQL, y desarrollo aplicaciones full-stack con Node.js, React y Python. También construí RazoConnect, una plataforma B2B de e-commerce y ERP que está en producción.',
       ],
     },
     skills: {
@@ -50,7 +51,7 @@ export const translations = {
       },
     },
     projects: {
-      tag: 'Open Source',
+      tag: 'Portafolio',
       title: 'Proyectos Personales',
       viewDetail: 'Ver Detalle',
     },
@@ -61,7 +62,7 @@ export const translations = {
       stats: 'Métricas de Desarrollo',
       topRepos: 'Repositorios Destacados',
       languages: 'Lenguajes Predominantes',
-      activity: 'Estadisticas de Actividad',
+      activity: 'Estadísticas de Actividad',
       viewAll: 'Ver Perfil Completo',
       viewMore: 'Ver más métricas',
       stars: 'Estrellas',
@@ -105,7 +106,7 @@ export const translations = {
     },
     experiences: {
       title: 'Mis Experiencias',
-      subtitle: 'Viajes, hackathones y conferencias.',
+      subtitle: 'Viajes, hackathons y conferencias.',
       categories: { travel: 'Viaje', hackathon: 'Hackathon', conference: 'Conferencia', workshop: 'Taller', internship: 'Práctica Profesional', other: 'Otro' },
       instagram: { viewButton: 'Ver en Instagram', relatedPost: 'Publicación relacionada' },
     },
@@ -132,10 +133,11 @@ export const translations = {
   en: {
     common: {
       brand: 'Fernando Ramírez',
+      documentTitle: 'Fernando Ramírez — Software Engineer',
       languageLabel: 'Language',
       languageOptions: { es: 'ES', en: 'EN' },
-      portfolioBadge: 'Portfolio 2025',
-      viewProjects: 'See Projects',
+      portfolioBadge: 'Portfolio 2026',
+      viewProjects: 'See projects',
       backToProjects: '← Back to Projects',
       notFoundTitle: 'Project not found',
       notFoundDescription: 'We could not find a project with the provided identifier.',
@@ -161,7 +163,7 @@ export const translations = {
     about: {
       title: 'About Me',
       paragraphs: [
-        'Software Engineering student with a focus on fullstack development and an interest in data analysis. I am passionate about solving problems using my knowledge in software development and user experience, to not only build something that works but also looks good.',
+        'Software Engineering student at UAQ, currently working as a Procurement Data Analyst Intern at Colgate-Palmolive. I build web apps and automations that replace manual work, design databases and write SQL, and build full-stack apps with Node.js, React and Python. I also built RazoConnect, a B2B e-commerce and ERP platform running in production.',
       ],
     },
     skills: {
@@ -176,7 +178,7 @@ export const translations = {
       },
     },
     projects: {
-      tag: 'Open Source',
+      tag: 'Portfolio',
       title: 'Personal Projects',
       viewDetail: 'View Detail',
     },

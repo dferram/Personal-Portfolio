@@ -5,11 +5,11 @@
 // posición de scroll para que el usuario caiga sobre la misma card.
 // ============================================================================
 
-import React, { useEffect, useMemo } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { EXPERIENCES_DATA } from '@/data/experiencesData';
-import { useI18n } from '@/i18n/I18nProvider';
+import { useI18n } from '@/i18n/useI18n';
 import { getLocalizedValue } from '@/i18n/utils';
 import PageHeader from '@/components/PageHeader';
 import SkeletonImage from '@/components/ui/SkeletonImage';
@@ -71,19 +71,19 @@ export default function ExperiencesPage() {
   );
 }
 
+// Shuffle → la foto de portada y la del rincón cambian en cada visita
+const shuffledPhotos = ({ images, imageUrl }) => {
+  const p = [images?.hero, ...(images?.gallery ?? [])].filter(Boolean);
+  if (p.length === 0 && imageUrl) p.push(imageUrl);
+  return [...new Set(p)].sort(() => Math.random() - 0.5);
+};
+
 function ExperienceCard({ experience, language, index, onOpen, t }) {
   const localizedTitle = getLocalizedValue(experience.title, language) || experience.title;
   const localizedDesc = getLocalizedValue(experience.description, language) || experience.description;
   const category = t(`experiences.categories.${experience.category}`) || experience.category;
 
-  const photos = useMemo(() => {
-    const p = [];
-    if (experience.images?.hero) p.push(experience.images.hero);
-    if (experience.images?.gallery) p.push(...experience.images.gallery);
-    if (p.length === 0 && experience.imageUrl) p.push(experience.imageUrl);
-    // Shuffle → la foto de portada y la del rincón cambian en cada visita
-    return [...new Set(p)].sort(() => Math.random() - 0.5);
-  }, [experience]);
+  const [photos] = useState(() => shuffledPhotos(experience));
 
   return (
     <motion.article

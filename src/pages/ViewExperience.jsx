@@ -5,7 +5,7 @@ import React, { useMemo, useState, useEffect, useCallback } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { EXPERIENCES_DATA } from '@/data/experiencesData';
-import { useI18n } from '@/i18n/I18nProvider';
+import { useI18n } from '@/i18n/useI18n';
 import { getLocalizedValue } from '@/i18n/utils';
 import { FaChevronLeft, FaChevronRight, FaTimes } from 'react-icons/fa';
 import PageHeader from '@/components/PageHeader';

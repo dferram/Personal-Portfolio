@@ -1,13 +1,20 @@
-import React, { useEffect, useRef } from 'react';
+import React, { lazy, Suspense, useEffect, useRef } from 'react';
 import { Routes, Route, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
 import Navbar from '@/components/layout/Navbar';
 import PortfolioHome from '@/pages/HomePortfolio';
-import CertificatesPage from '@/pages/CertificatesPage';
-import ExperiencesPage from '@/pages/ExperiencesPage';
-import ViewExperience from '@/pages/ViewExperience';
-import JourneyPage from '@/pages/JourneyPage';
-import ThemeAdminPanel from '@/pages/ThemeAdminPanel';
+
+// Las páginas secundarias (y sus datos) se cargan al visitarlas, no en el home
+const CertificatesPage = lazy(() => import('@/pages/CertificatesPage'));
+const ExperiencesPage = lazy(() => import('@/pages/ExperiencesPage'));
+const ViewExperience = lazy(() => import('@/pages/ViewExperience'));
+const JourneyPage = lazy(() => import('@/pages/JourneyPage'));
+
+// Solo en desarrollo: en el build de producción la rama se elimina y el panel
+// no llega a dist/.
+const ThemeAdminPanel = import.meta.env.DEV
+  ? lazy(() => import('@/pages/ThemeAdminPanel'))
+  : null;
 
 // Al cambiar de ruta, volver arriba. React Router conserva el scroll anterior,
 // así que sin esto cada página nueva se abre a media página.
@@ -26,7 +33,8 @@ function ScrollToTop() {
     // El restore solo aplica al volver a /experiencias DESDE un detalle.
     // Una key vieja (detalle → otra página → experiencias) ya no debe
     // secuestrar la visita: se consume aquí y se sube a 0.
-    if (pathname === '/experiencias') {
+    // GitHub Pages redirige /experiencias a /experiencias/
+    if (pathname.replace(/\/$/, '') === '/experiencias') {
       const fromDetail = prevPath.current?.startsWith('/experiencia/');
       if (fromDetail && sessionStorage.getItem('experiences:scrollY')) {
         prevPath.current = pathname;
@@ -67,18 +75,22 @@ export default function App() {
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.3, ease: 'easeOut' }}
           >
-            <Routes location={location}>
+            <Suspense fallback={<div className="min-h-screen" />}>
+              <Routes location={location}>
 
-              <Route path="/" element={<PortfolioHome />} />
+                <Route path="/" element={<PortfolioHome />} />
 
-              <Route path="/certificados" element={<CertificatesPage />} />
-              <Route path="/experiencias" element={<ExperiencesPage />} />
-              <Route path="/experiencia/:id" element={<ViewExperience />} />
-              <Route path="/recorrido" element={<JourneyPage />} />
-              <Route path="/estilos" element={<ThemeAdminPanel />} />
-              <Route path="*" element={<PortfolioHome />} />
+                <Route path="/certificados" element={<CertificatesPage />} />
+                <Route path="/experiencias" element={<ExperiencesPage />} />
+                <Route path="/experiencia/:id" element={<ViewExperience />} />
+                <Route path="/recorrido" element={<JourneyPage />} />
+                {ThemeAdminPanel && (
+                  <Route path="/estilos" element={<ThemeAdminPanel />} />
+                )}
+                <Route path="*" element={<PortfolioHome />} />
 
-            </Routes>
+              </Routes>
+            </Suspense>
           </motion.main>
         </AnimatePresence>
       </div>

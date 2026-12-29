@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import { useI18n } from '@/i18n/I18nProvider';
+import { useI18n } from '@/i18n/useI18n';
 import { FaRocket, FaAward, FaTrophy } from 'react-icons/fa';
 import { FiArrowUpRight } from 'react-icons/fi';
 import AccentTitle from '@/components/ui/AccentTitle';
@@ -26,7 +26,7 @@ export default function Achievements() {
       ? 'Heimdall — dashboard de monitoreo de seguridad contra incendios en naves espaciales, construido para el hackathon global de NASA.'
       : 'Heimdall — a spacecraft fire-safety monitoring dashboard built for NASA\u2019s global hackathon.',
       stat: 'Top 12',
-      statSub: isEs ? 'de 98 equipos' : 'of 98 teams',
+      statSub: isEs ? 'de 97 equipos' : 'of 97 teams',
     },
     {
       Icon: FaAward,
@@ -34,8 +34,8 @@ export default function Achievements() {
       title: 'Llamado Troyano',
       date: 'Oct 2025',
       desc: isEs
-        ? 'TaskKey — app de control parental gamificado, construida con FastAPI, PostgreSQL en Azure y React Native.'
-        : 'TaskKey — a gamified parental-control app built with FastAPI, PostgreSQL on Azure and React Native.',
+        ? 'TaskKey — app de control parental gamificado, construida con FastAPI, PostgreSQL en Azure y React Native por un equipo de 7. Trabajé en el backend.'
+        : 'TaskKey — a gamified parental-control app a team of 7 built with FastAPI, PostgreSQL on Azure and React Native. I worked on the backend.',
       stat: isEs ? 'Ganador' : 'Winner',
       statSub: isEs ? 'del concurso' : 'of the contest',
     },

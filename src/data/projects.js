@@ -29,6 +29,83 @@ import { processImagePaths } from '@/utils/paths';
 
 const projectsDataRaw = [
   {
+    id: "razo-connect",
+    title: {
+      es: "RazoConnect",
+      en: "RazoConnect",
+    },
+    subtitle: {
+      es: "Ecosistema ERP y E-commerce para Centro Mayorista",
+      en: "ERP Ecosystem and E-commerce for Wholesale Center",
+    },
+    status: {
+      es: "En producción",
+      en: "In production",
+    },
+    isOngoing: false,
+    year: "2025",
+    period: {
+      es: "Oct 2025 – Mar 2026",
+      en: "Oct 2025 – Mar 2026",
+    },
+    team: {
+      es: "1 desarrollador",
+      en: "1 developer",
+    },
+    role: {
+      es: "Full Stack Developer & System Architect",
+      en: "Full Stack Developer & System Architect",
+    },
+    overview: {
+      es: "Plataforma integral Full-Stack desarrollada para centralizar y optimizar la operación de una empresa mayorista. El sistema unifica la gestión comercial (B2B/B2C) con la administración interna, eliminando la dependencia de hojas de cálculo dispersas y proporcionando inteligencia de negocios en tiempo real.",
+      en: "Comprehensive Full-Stack platform developed to centralize and optimize wholesale business operations. The system unifies commercial management (B2B/B2C) with internal administration, eliminating scattered spreadsheet dependencies and providing real-time business intelligence.",
+    },
+    objectives: {
+      es: [
+        "Implementar gestión de inventarios ciegos con módulos de auditoría que garanticen la integridad del stock y reduzcan pérdidas.",
+        "Desarrollar tableros de inteligencia financiera con cálculo de márgenes de ganancia por unidad y proyecciones basadas en datos.",
+        "Crear experiencia de usuario dinámica (Seasonal UX) que adapte la identidad visual automáticamente según la temporada comercial.",
+        "Establecer sistema robusto de trazabilidad con bitácora de movimientos para auditoría forense completa.",
+      ],
+      en: [
+        "Implement blind inventory management with audit modules to ensure stock integrity and reduce losses.",
+        "Develop financial intelligence dashboards with unit profit margin calculations and data-based projections.",
+        "Create dynamic user experience (Seasonal UX) that automatically adapts visual identity according to commercial season.",
+        "Establish robust traceability system with movement logs for complete forensic auditing.",
+      ],
+    },
+    responsibilities: {
+      es: [
+        "Diseño de arquitectura modular React + Node.js desplegada en Azure, escalable con las operaciones del cliente.",
+        'Implementación de algoritmos backend para cálculo automático de "Unit Economics" (Costo vs. Precio vs. Margen) con alertas en tiempo real.',
+        "Desarrollo de sistema de generación de reportes automatizados exportables a Excel para contabilidad y gerencia.",
+        "Construcción de arquitectura de autenticación JWT con separación estricta de roles y registro inmutable de actividades.",
+        "Creación de módulo de proyección de stock que calcula capacidades de empaquetado y ventas potenciales basándose en materia prima disponible.",
+      ],
+      en: [
+        "Designed modular React + Node.js architecture deployed on Azure, scalable with client operations.",
+        'Implemented backend algorithms for automatic "Unit Economics" calculation (Cost vs. Price vs. Margin) with real-time alerts.',
+        "Developed automated report generation system exportable to Excel for accounting and management.",
+        "Built JWT authentication architecture with strict role separation and immutable activity logging.",
+        "Created stock projection module that calculates packaging capacities and potential sales based on available raw materials.",
+      ],
+    },
+    technologies: [
+      "React",
+      "Node.js",
+      "PostgreSQL",
+      "Azure",
+      "Full-Stack",
+      "ERP",
+      "E-commerce",
+    ],
+    links: {
+      visit_store: "https://razo.com.mx",
+      github: "https://github.com/dferram/RazoConnect-Architecture",
+      instagram: "https://www.instagram.com/razoconnect/",
+    },
+  },
+  {
     id: "heimdall",
     title: {
       es: "Heimdall",
@@ -39,7 +116,7 @@ const projectsDataRaw = [
       en: "NASA Space Apps Challenge — Top 12 of 97 teams",
     },
     status: {
-      es: "Terminado",
+      es: "Completado",
       en: "Completed",
     },
     isOngoing: false,
@@ -103,6 +180,63 @@ const projectsDataRaw = [
     },
   },
   {
+    id: "task-key",
+    title: {
+      es: "TaskKey",
+      en: "TaskKey",
+    },
+    subtitle: {
+      es: "Ganador del Llamado Troyano (FIF UAQ)",
+      en: "Winner of the Llamado Troyano (FIF UAQ)",
+    },
+    status: {
+      es: "Completado",
+      en: "Completed",
+    },
+    isOngoing: false,
+    year: "2025",
+    period: {
+      es: "Oct 2025",
+      en: "Oct 2025",
+    },
+    team: {
+      es: "7 desarrolladores",
+      en: "7 developers",
+    },
+    role: {
+      es: "Desarrollador Backend",
+      en: "Backend Developer",
+    },
+    overview: {
+      es: "Aplicación móvil orientada a tutores para gestionar permisos y hábitos digitales de niños mediante un backend seguro y escalable.",
+      en: "Mobile application for guardians to manage children’s digital habits through a secure and scalable backend.",
+    },
+    objectives: {
+      es: [
+        "Crear endpoints REST seguros para registrar dispositivos, roles y actividades monitoreadas.",
+        "Ofrecer herramientas de administración para configurar horarios y restricciones personalizadas.",
+      ],
+      en: [
+        "Create secure REST endpoints to register devices, roles, and monitored activities.",
+        "Provide administration tools to configure schedules and personalized restrictions.",
+      ],
+    },
+    responsibilities: {
+      es: [
+        "Implementación de lógica de negocio en Python con FastAPI y pruebas automatizadas.",
+        "Gestión de autenticación basada en tokens y orquestación de notificaciones push.",
+        "Monitoreo de métricas de rendimiento y ajuste de consultas para mantener SLAs.",
+      ],
+      en: [
+        "Implemented business logic in Python with FastAPI and automated tests.",
+        "Managed token-based authentication and orchestrated push notifications.",
+        "Monitored performance metrics and tuned queries to meet SLAs.",
+      ],
+    },
+    technologies: ["Python", "Backend", "API"],
+    links: {},
+  },
+  {
     id: "analisis-spark-sql",
     title: {
       es: "Análisis de Datos con Spark y SQL",
@@ -113,7 +247,7 @@ const projectsDataRaw = [
       en: "Big Data Project (ANIEI Conference)",
     },
     status: {
-      es: "Terminado",
+      es: "Completado",
       en: "Completed",
     },
     isOngoing: false,
@@ -161,141 +295,6 @@ const projectsDataRaw = [
       github: "https://github.com/dferram/ANIEI-Data-Analysis-SPARK-SQL-",
     },
   },
-  {
-    id: "razo-connect",
-    title: {
-      es: "RazoConnect",
-      en: "RazoConnect",
-    },
-    subtitle: {
-      es: "Ecosistema ERP y E-commerce para Centro Mayorista",
-      en: "ERP Ecosystem and E-commerce for Wholesale Center",
-    },
-    status: {
-      es: "En desarrollo",
-      en: "In progress",
-    },
-    isOngoing: true,
-    year: "2025",
-    duration: {
-      es: "En desarrollo",
-      en: "In progress",
-    },
-    team: {
-      es: "1 desarrollador",
-      en: "1 developer",
-    },
-    role: {
-      es: "Desarrollador Full-Stack & Arquitecto de Datos",
-      en: "Full-Stack Developer & Data Architect",
-    },
-    overview: {
-      es: "Plataforma integral Full-Stack desarrollada para centralizar y optimizar la operación de una empresa mayorista. El sistema unifica la gestión comercial (B2B/B2C) con la administración interna, eliminando la dependencia de hojas de cálculo dispersas y proporcionando inteligencia de negocios en tiempo real.",
-      en: "Comprehensive Full-Stack platform developed to centralize and optimize wholesale business operations. The system unifies commercial management (B2B/B2C) with internal administration, eliminating scattered spreadsheet dependencies and providing real-time business intelligence.",
-    },
-    objectives: {
-      es: [
-        "Implementar gestión de inventarios ciegos con módulos de auditoría que garanticen la integridad del stock y reduzcan pérdidas.",
-        "Desarrollar tableros de inteligencia financiera con cálculo de márgenes de ganancia por unidad y proyecciones basadas en datos.",
-        "Crear experiencia de usuario dinámica (Seasonal UX) que adapte la identidad visual automáticamente según la temporada comercial.",
-        "Establecer sistema robusto de trazabilidad con bitácora de movimientos para auditoría forense completa.",
-      ],
-      en: [
-        "Implement blind inventory management with audit modules to ensure stock integrity and reduce losses.",
-        "Develop financial intelligence dashboards with unit profit margin calculations and data-based projections.",
-        "Create dynamic user experience (Seasonal UX) that automatically adapts visual identity according to commercial season.",
-        "Establish robust traceability system with movement logs for complete forensic auditing.",
-      ],
-    },
-    responsibilities: {
-      es: [
-        "Diseño de arquitectura modular React + Node.js desplegada en Azure, escalable con las operaciones del cliente.",
-        'Implementación de algoritmos backend para cálculo automático de "Unit Economics" (Costo vs. Precio vs. Margen) con alertas en tiempo real.',
-        "Desarrollo de sistema de generación de reportes automatizados exportables a Excel para contabilidad y gerencia.",
-        "Construcción de arquitectura de autenticación JWT con separación estricta de roles y registro inmutable de actividades.",
-        "Creación de módulo de proyección de stock que calcula capacidades de empaquetado y ventas potenciales basándose en materia prima disponible.",
-      ],
-      en: [
-        "Designed modular React + Node.js architecture deployed on Azure, scalable with client operations.",
-        'Implemented backend algorithms for automatic "Unit Economics" calculation (Cost vs. Price vs. Margin) with real-time alerts.',
-        "Developed automated report generation system exportable to Excel for accounting and management.",
-        "Built JWT authentication architecture with strict role separation and immutable activity logging.",
-        "Created stock projection module that calculates packaging capacities and potential sales based on available raw materials.",
-      ],
-    },
-    technologies: [
-      "React",
-      "Node.js",
-      "PostgreSQL",
-      "Azure",
-      "Full-Stack",
-      "ERP",
-      "E-commerce",
-    ],
-    links: {
-      visit_store: "https://razo.com.mx/",
-      instagram: "https://www.instagram.com/razoconnect/",
-    },
-  },
-  {
-    id: "task-key",
-    title: {
-      es: "Task Key",
-      en: "Task Key",
-    },
-    subtitle: {
-      es: "Aplicación de Control Parental",
-      en: "Parental Control Application",
-    },
-    status: {
-      es: "En desarrollo",
-      en: "In development",
-    },
-    isOngoing: true,
-    year: "2025",
-    duration: {
-      es: "En desarrollo",
-      en: "In development",
-    },
-    team: {
-      es: "7 desarrolladores",
-      en: "7 developers",
-    },
-    role: {
-      es: "Desarrollador Backend",
-      en: "Backend Developer",
-    },
-    overview: {
-      es: "Aplicación móvil orientada a tutores para gestionar permisos y hábitos digitales de niños mediante un backend seguro y escalable.",
-      en: "Mobile application for guardians to manage children’s digital habits through a secure and scalable backend.",
-    },
-    objectives: {
-      es: [
-        "Crear endpoints REST seguros para registrar dispositivos, roles y actividades monitoreadas.",
-        "Ofrecer herramientas de administración para configurar horarios y restricciones personalizadas.",
-      ],
-      en: [
-        "Create secure REST endpoints to register devices, roles, and monitored activities.",
-        "Provide administration tools to configure schedules and personalized restrictions.",
-      ],
-    },
-    responsibilities: {
-      es: [
-        "Implementación de lógica de negocio en Python con FastAPI y pruebas automatizadas.",
-        "Gestión de autenticación basada en tokens y orquestación de notificaciones push.",
-        "Monitoreo de métricas de rendimiento y ajuste de consultas para mantener SLAs.",
-      ],
-      en: [
-        "Implemented business logic in Python with FastAPI and automated tests.",
-        "Managed token-based authentication and orchestrated push notifications.",
-        "Monitored performance metrics and tuned queries to meet SLAs.",
-      ],
-    },
-    technologies: ["Python", "Backend", "API"],
-    links: {
-      github: "#",
-    },
-  },
 ];
 
 export const PROJECTS_DATA = processImagePaths(projectsDataRaw);
@@ -340,6 +339,8 @@ export const PROJECTS_DATA = processImagePaths(projectsDataRaw);
   
   // Año en que lo hiciste
   year: "2025",
+  
+  // Opcional: period: { es: "Oct 2025", en: "Oct 2025" }  (fecha que muestra la tarjeta)
   
   // Cuánto tiempo te tomó
   duration: {

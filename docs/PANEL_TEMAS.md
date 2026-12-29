@@ -10,10 +10,10 @@ Este es un **panel oculto** que te permite cambiar el tema visual de tu portafol
 
 ## 🔐 Acceso al Panel
 
-El panel está **completamente oculto** del público. Solo tú puedes acceder a él:
+El panel **solo existe en desarrollo**. No se incluye en el sitio publicado:
 
-1. Abre tu portafolio en el navegador
-2. En la barra de direcciones, escribe: `tudominio.com/estilos`
+1. Corre `npm run dev`
+2. Abre `http://localhost:5000/Personal-Portfolio/estilos`
 3. ¡Listo! Verás el panel de administración
 
 **Importante**: No hay enlaces visibles en el portafolio que lleven a este panel. Solo se accede escribiendo la URL directamente.
@@ -152,24 +152,7 @@ const {
 
 ### ¿Pueden otros acceder al panel?
 
-**Técnicamente sí, pero**:
-
-- 🔍 No hay enlaces visibles en el portafolio
-- 🤫 Solo quien conozca la URL `/estilos` puede acceder
-- 🎨 Cada usuario solo cambia SU propia vista (localStorage)
-- 🔐 Si quieres más seguridad, puedes cambiar la URL (ver abajo)
-
-### Cambiar la URL del Panel
-
-Si quieres mayor privacidad, cambia la ruta en `src/App.jsx`:
-
-```javascript
-// Antes:
-<Route path="/estilos" element={<ThemeAdminPanel />} />
-
-// Después (usa cualquier ruta que quieras):
-<Route path="/mi-panel-secreto-123" element={<ThemeAdminPanel />} />
-```
+No. `src/App.jsx` registra la ruta `/estilos` solo si `import.meta.env.DEV`, así que el build de producción no incluye el panel.
 
 ## 🐛 Solución de Problemas
 

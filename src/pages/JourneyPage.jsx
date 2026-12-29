@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { useI18n } from '@/i18n/I18nProvider';
+import { useI18n } from '@/i18n/useI18n';
 import { JOURNEY_DATA } from '@/data/journeyData';
 import { motion, useScroll, useSpring } from 'framer-motion';
 import PageHeader from '@/components/PageHeader';

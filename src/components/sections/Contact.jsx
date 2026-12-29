@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { FaGithub, FaLinkedin, FaEnvelope, FaFilePdf, FaTimes } from 'react-icons/fa';
 import { motion, AnimatePresence } from 'framer-motion';
-import { useI18n } from '@/i18n/I18nProvider';
+import { useI18n } from '@/i18n/useI18n';
 
 import { getImagePath } from '@/utils/paths';
 import Skeleton from '@/components/ui/Skeleton';
@@ -39,7 +39,7 @@ const CONTACT_LINKS = [
   {
     key: 'cv',
     icon: <FaFilePdf size={19} />,
-    href: getImagePath('/cv/CV-01.pdf'),
+    href: getImagePath('/cv/Fernando-Ramirez-CV.pdf'),
     display: 'PDF',
   },
   {

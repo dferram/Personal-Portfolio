@@ -17,24 +17,14 @@
  */
 
 import React, {
-  createContext,
-  useContext,
   useEffect,
   useLayoutEffect,
   useState,
 } from 'react';
 import { activeTheme, activeDarkTheme } from '@/styles/themes';
+import { ThemeContext } from './useTheme';
 
-const ThemeContext = createContext();
 const MODE_KEY = 'theme-mode';
-
-export const useTheme = () => {
-  const context = useContext(ThemeContext);
-  if (!context) {
-    throw new Error('useTheme debe usarse dentro de un ThemeProvider');
-  }
-  return context;
-};
 
 const THEME_KEYS = [
   'primary', 'primary-dark', 'accent', 'accent-dark', 'accent-light',
