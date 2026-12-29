@@ -192,8 +192,8 @@ export const JOURNEY_DATA = [
       en: 'Software Engineering',
     },
     date: {
-      es: 'Ago 2023 — Dic 2027',
-      en: 'Aug 2023 — Dec 2027',
+      es: 'Ago 2023 — Ago 2027',
+      en: 'Aug 2023 — Aug 2027',
     },
     description: {
       es: 'Backend para drones autónomos, análisis de datos con PySpark y hackathons.',

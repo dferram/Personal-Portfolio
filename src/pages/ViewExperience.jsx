@@ -56,6 +56,7 @@ export default function ViewExperience() {
   }
 
   const localizedTitle = getLocalizedValue(experience.title, language);
+  const photoAlt = (i) => `${localizedTitle}: ${t('viewExperience.photo')} ${i + 1}`;
 
   return (
     <section className="relative w-full min-h-[100vh] bg-primary overflow-x-hidden overflow-y-auto flex flex-col pt-20">
@@ -94,7 +95,7 @@ export default function ViewExperience() {
               <div className="overflow-hidden rounded-lg md:rounded-xl border-[3px] md:border-4 border-white dark:border-transparent bg-white dark:bg-white/[0.08] shadow-md transition-shadow duration-300 group-hover:shadow-xl">
                 <SkeletonImage
                   src={photoUrl}
-                  alt={`${localizedTitle} photo ${i + 1}`}
+                  alt={photoAlt(i)}
                   className="w-full h-auto block"
                   minHeight={220}
                   loading="lazy"
@@ -125,7 +126,7 @@ export default function ViewExperience() {
               type="button"
               onClick={closeLightbox}
               className="absolute top-6 right-6 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-md hover:bg-white/20 transition-colors"
-              aria-label="Close"
+              aria-label={t('viewProject.lightboxClose')}
             >
               <FaTimes size={18} />
             </button>
@@ -136,7 +137,7 @@ export default function ViewExperience() {
                   type="button"
                   onClick={(e) => { e.stopPropagation(); stepLightbox(-1); }}
                   className="absolute left-4 md:left-8 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-md hover:bg-white/20 transition-colors"
-                  aria-label="Previous photo"
+                  aria-label={t('viewProject.previousImage')}
                 >
                   <FaChevronLeft size={18} />
                 </button>
@@ -144,7 +145,7 @@ export default function ViewExperience() {
                   type="button"
                   onClick={(e) => { e.stopPropagation(); stepLightbox(1); }}
                   className="absolute right-4 md:right-8 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white backdrop-blur-md hover:bg-white/20 transition-colors"
-                  aria-label="Next photo"
+                  aria-label={t('viewProject.nextImage')}
                 >
                   <FaChevronRight size={18} />
                 </button>
@@ -161,7 +162,7 @@ export default function ViewExperience() {
             >
               <SkeletonImage
                 src={allPhotos[lightboxIndex]}
-                alt={`${localizedTitle} photo ${lightboxIndex + 1}`}
+                alt={photoAlt(lightboxIndex)}
                 className="max-h-[85vh] max-w-full rounded-lg shadow-2xl object-contain"
                 wrapperClassName="rounded-lg"
                 minHeight={320}
