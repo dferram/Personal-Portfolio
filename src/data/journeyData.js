@@ -33,8 +33,8 @@ export const JOURNEY_DATA = [
       en: 'NASA Space Apps Challenge',
     },
     role: {
-      es: 'Frontend & Backend · Heimdall — Top 12 de 97 equipos',
-      en: 'Frontend & Backend · Heimdall — Top 12 of 97 teams',
+      es: 'Lead Full-Stack · Heimdall — Top 12 de 97 equipos',
+      en: 'Lead Full-Stack · Heimdall — Top 12 of 97 teams',
     },
     date: {
       es: 'Noviembre 2026',
