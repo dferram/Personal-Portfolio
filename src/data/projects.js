@@ -39,8 +39,8 @@ const projectsDataRaw = [
       en: "ERP Ecosystem and E-commerce for Wholesale Center",
     },
     status: {
-      es: "En producción",
-      en: "In production",
+      es: "Próximo lanzamiento",
+      en: "Launching soon",
     },
     isOngoing: false,
     year: "2025",
@@ -76,14 +76,14 @@ const projectsDataRaw = [
     },
     responsibilities: {
       es: [
-        "Diseño de arquitectura modular React + Node.js desplegada en Azure, escalable con las operaciones del cliente.",
+        "Diseño de arquitectura modular con HTML, CSS, JavaScript y Node.js desplegada en Azure, escalable con las operaciones del cliente.",
         'Implementación de algoritmos backend para cálculo automático de "Unit Economics" (Costo vs. Precio vs. Margen) con alertas en tiempo real.',
         "Desarrollo de sistema de generación de reportes automatizados exportables a Excel para contabilidad y gerencia.",
         "Construcción de arquitectura de autenticación JWT con separación estricta de roles y registro inmutable de actividades.",
         "Creación de módulo de proyección de stock que calcula capacidades de empaquetado y ventas potenciales basándose en materia prima disponible.",
       ],
       en: [
-        "Designed modular React + Node.js architecture deployed on Azure, scalable with client operations.",
+        "Designed a modular HTML, CSS, JavaScript and Node.js architecture deployed on Azure, scalable with client operations.",
         'Implemented backend algorithms for automatic "Unit Economics" calculation (Cost vs. Price vs. Margin) with real-time alerts.',
         "Developed automated report generation system exportable to Excel for accounting and management.",
         "Built JWT authentication architecture with strict role separation and immutable activity logging.",
@@ -91,7 +91,9 @@ const projectsDataRaw = [
       ],
     },
     technologies: [
-      "React",
+      "HTML",
+      "CSS",
+      "JavaScript",
       "Node.js",
       "PostgreSQL",
       "Azure",
@@ -100,7 +102,6 @@ const projectsDataRaw = [
       "E-commerce",
     ],
     links: {
-      visit_store: "https://razo.com.mx",
       github: "https://github.com/dferram/RazoConnect-Architecture",
       instagram: "https://www.instagram.com/razoconnect/",
     },
