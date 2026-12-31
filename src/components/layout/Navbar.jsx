@@ -8,6 +8,9 @@ import { AnimatePresence, motion } from 'framer-motion';
 
 const LANG_OPTIONS = ['es', 'en'];
 
+// Mismo punto (0.4 del recorrido) en el que el nombre empieza a entrar en Hero
+const isOnPortfolioScreen = () => window.scrollY < window.innerHeight * 0.4;
+
 const SettingsMenu = () => {
   const { t, language, setLanguage } = useI18n();
   const { isDark, toggleDarkMode } = useTheme();
@@ -115,6 +118,19 @@ export default function Navbar() {
 
   const [activeSection, setActiveSection] = useState(location.hash || '#inicio');
 
+  const [onPortfolioScreen, setOnPortfolioScreen] = useState(isOnPortfolioScreen);
+  const isHidden = location.pathname === '/' && onPortfolioScreen && !isMenuOpen;
+
+  useEffect(() => {
+    const update = () => setOnPortfolioScreen(isOnPortfolioScreen());
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, []);
+
   // Spy scroll
   useEffect(() => {
     if (location.pathname !== '/') return;
@@ -208,7 +224,10 @@ export default function Navbar() {
 
   return (
     <nav
-      className="fixed top-0 w-full backdrop-blur border-b z-50 shadow-clean"
+      // Oculto sigue siendo alcanzable con Tab: reaparece al recibir foco de teclado
+      className={`fixed top-0 w-full backdrop-blur border-b z-50 shadow-clean transition-opacity duration-300 has-[:focus-visible]:pointer-events-auto has-[:focus-visible]:opacity-100 ${
+        isHidden ? 'pointer-events-none opacity-0' : ''
+      }`}
       style={{
         backgroundColor: 'var(--color-header-bg)',
         borderColor: 'var(--color-header-border)',
